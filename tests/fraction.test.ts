@@ -8,7 +8,7 @@ const TODAY = new Date(2026, 10, 24);
 async function session() {
   let n = 0;
   const ctx: Ctx = { repo: makeRepo(memoryStore()), today: TODAY, newId: () => `id${++n}` };
-  let st: EngineState = (await startSession(ctx, { id: "c1", name: "Priya", phone: "9876543210", consent: false, at: "" })).state;
+  let st: EngineState = (await startSession(ctx, { name: "Priya", phone: "9876543210", consent: false })).state;
   const say = async (t: string): Promise<Result> => {
     const r = await handle(st, t, ctx);
     st = r.state;

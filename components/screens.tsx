@@ -1,11 +1,11 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { Repo } from "@/lib/repo";
 import { displayDate, toISO } from "@/lib/dates";
 import { fmtInches } from "@/lib/whatsapp";
 import { NOISY_DB } from "@/lib/vad";
-import { BLOUSE_FIELDS, CheckIn, Customer, FIELD_LABELS, FieldKey, isCore, Order, Session } from "@/lib/types";
-import { Icon, L, PhonePad, TopBar } from "./ui";
+import { BLOUSE_FIELDS, Customer, FIELD_LABELS, FieldKey, isCore, NUMERIC_FIELDS, Order, Session } from "@/lib/types";
+import { fmtPhone, Icon, L, PhonePad, Sheet, SpeakButton, TopBar, useT } from "./ui";
 
 export const PRACTICE_SCRIPT = [
   "chest 34 arai",
@@ -17,130 +17,227 @@ export const PRACTICE_SCRIPT = [
   "sari",
 ];
 
+export type Prompt = { text: string; spoken: boolean } | undefined;
+export type Delivery = { order: Order; customer?: Customer };
+
+/** What Alavu said (speaker icon) or only shows (info icon). */
+export function PromptLine({ prompt }: { prompt: Prompt }) {
+  if (!prompt?.text) return null;
+  return (
+    <div className={`prompt ${prompt.spoken ? "spoken" : ""}`} aria-live="polite">
+      <span className="pi">{prompt.spoken ? Icon.speaker() : Icon.info()}</span>
+      <span>{prompt.text}</span>
+    </div>
+  );
+}
+
+/* ---------------- gear menu ---------------- */
+
+/** The gear in the top bar: small things that don't belong on a screen. */
+export function GearSheet({ busy, note, onTour, onPractice, onAccuracy, onClose }: { busy: boolean; note?: React.ReactNode; onTour: () => void; onPractice: () => void; onAccuracy: () => void; onClose: () => void }) {
+  return (
+    <Sheet title={<L ta="அமைப்பு" en="Settings" />} onClose={onClose}>
+      {busy ? (
+        <p className="hint-warn">{Icon.info(18)} <L ta="முதலில் இந்த ஆர்டரை முடிக்கவும் அல்லது நீக்கவும்." en="Finish or discard the current order first." /></p>
+      ) : (
+      <ul className="group">
+        <li><button className="grow" onClick={onPractice}><span className="gicon">{Icon.mic(22)}</span><L ta="பயிற்சி" en="Practice" /><span className="chev" aria-hidden="true">›</span></button></li>
+        <li><button className="grow" onClick={onTour}><span className="gicon">{Icon.info(22)}</span><L ta="சுற்றுலாவை மீண்டும் காட்டு" en="Replay tour" /><span className="chev" aria-hidden="true">›</span></button></li>
+      </ul>
+      )}
+      {note}
+      <p className="quiet small"><L ta="எல்லாம் இந்த போனில் சேமிக்கப்படும். பேச்சுக்கு மட்டும் இணையம் தேவை." en="Everything is saved on this phone. Only speech needs internet." /></p>
+      {!busy && <button className="textbtn small center-self quiet" onClick={onAccuracy}><L ta="துல்லிய சோதனை" en="Accuracy test" /></button>}
+    </Sheet>
+  );
+}
+
+/* ---------------- guided tour (coach marks) ---------------- */
+
+const TOUR: [string, string, string][] = [
+  ["new-order", "புதிய ஆர்டர் இங்கே தொடங்கும்.", "Start every order here."],
+  ["deliveries", "இன்று கொடுக்க வேண்டியவை. தொட்டு தயார் என குறிக்கலாம்.", "Today's deliveries. Tap one to mark it ready."],
+  ["search", "பழைய வாடிக்கையாளரை பெயர் அல்லது நம்பரால் தேடுங்கள்.", "Find a customer by name or phone."],
+  ["settings", "தமிழ் | English மாற்றம் அருகில். பயிற்சியும் சுற்றுலாவும் இங்கே.", "Switch தமிழ் | English beside it. Practice and this tour are here."],
+];
+
+export function Tour({ onDone, onSkip }: { onDone: () => void; onSkip: () => void }) {
+  const [i, setI] = useState(0);
+  const [box, setBox] = useState<DOMRect | null>(null);
+  const t = useT();
+  useLayoutEffect(() => {
+    const el = document.querySelector(`[data-tour="${TOUR[i][0]}"]`) as HTMLElement | null;
+    if (!el) return setBox(null);
+    el.scrollIntoView({ block: "center" });
+    // Overlay lives inside the phone frame (.app), so measure relative to it.
+    const place = () => {
+      const r = el.getBoundingClientRect();
+      const a = document.querySelector(".app")?.getBoundingClientRect() ?? new DOMRect(0, 0, window.innerWidth, window.innerHeight);
+      setBox(new DOMRect(r.left - a.left, r.top - a.top, r.width, r.height));
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [i]);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onSkip();
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [onSkip]);
+  const last = i === TOUR.length - 1;
+  const frameH = typeof document !== "undefined" ? document.querySelector(".app")?.clientHeight ?? window.innerHeight : 800;
+  const below = box ? box.bottom + 190 < frameH : true;
+  return (
+    <div className="tour" role="dialog" aria-modal="true" aria-label={t("வழிகாட்டி", "Guided tour")}>
+      {box && <div key={i} className="spot" style={{ top: box.top - 8, left: box.left - 8, width: box.width + 16, height: box.height + 16 }} />}
+      <div key={`c${i}`} className="coach" style={box ? (below ? { top: box.bottom + 18 } : { top: Math.max(12, box.top - 178) }) : { top: "40%" }}>
+        <p className="coachline"><L ta={TOUR[i][1]} en={TOUR[i][2]} /></p>
+        <div className="coachrow">
+          <button className="textbtn" onClick={onSkip}><L ta="தவிர்" en="Skip" /></button>
+          <span className="quiet small" aria-live="polite">{i + 1} / {TOUR.length}</span>
+          <button className="btn primary" autoFocus onClick={() => (last ? onDone() : setI(i + 1))}>
+            {last ? <L ta="பயிற்சி தொடங்கு" en="Start practice" /> : <L ta="அடுத்து" en="Next" />}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ---------------- Home ---------------- */
 
-export type Delivery = { order: Order; customer?: Customer };
+export type HomeStats = { today: number; pending: number; ready: number };
 
 export function Home(props: {
   repo: Repo;
   today: Delivery[];
+  stats: HomeStats;
+  note?: React.ReactNode;
   resume: Session | null;
+  status: React.ReactNode;
   onResume: (yes: boolean) => void;
-  onNewOrder: () => void;
   onDelivery: (d: Delivery) => void;
   onCustomer: (id: string) => void;
-  onPractice: () => void;
   install?: () => void;
-  online: boolean;
 }) {
+  const t = useT();
+  const d = new Date();
   return (
     <>
-      <header className="top" style={{ gridTemplateColumns: "1fr auto" }}>
-        <div className="brandmark">அளவு <span style={{ fontSize: "0.8rem", color: "var(--ink-2)", fontWeight: 600 }}>Alavu</span></div>
-        <span className="muted">{props.online ? "" : "Offline · saved on phone"}</span>
-      </header>
+      <TopBar brand title={<span className="wordmark">{t("அளவு", "Alavu")}</span>} status={props.status} />
+      <p className="greet">{d.toLocaleDateString(t("ta-IN", "en-IN"), { weekday: "long", day: "numeric", month: "long" })}</p>
+      {props.note}
 
       {props.resume && (
-        <div className="banner stack">
-          <p>
-            <b>{props.resume.customerName ?? "Customer"} — ஆர்டர் முடியவில்லை</b>
-            <br />
-            <span className="muted">Unfinished order. Continue?</span>
-          </p>
-          <div className="row">
-            <button className="btn primary" onClick={() => props.onResume(true)}><L ta="தொடர்" en="Continue" /></button>
-            <button className="btn" onClick={() => props.onResume(false)}><L ta="நீக்கு" en="Discard" /></button>
+        <div className="resume" role="region" aria-label={t("முடியாத ஆர்டர்", "Unfinished order")}>
+          <span className="resumeicon">{Icon.resume()}</span>
+          <div className="resumetext">
+            <b><L ta={`${props.resume.customerName ?? "வாடிக்கையாளர்"} — ஆர்டர் முடியவில்லை`} en={`${props.resume.customerName ?? "An"} order isn't finished`} /></b>
+            <div className="row">
+              <button className="btn primary small" onClick={() => props.onResume(true)}><L ta="தொடர்" en="Continue" /></button>
+              <button className="textbtn" onClick={() => props.onResume(false)}><L ta="நீக்கு" en="Discard" /></button>
+            </div>
           </div>
         </div>
       )}
 
-      <button className="btn primary block huge" onClick={props.onNewOrder}>
-        {Icon.plus()}
-        <L ta="புதிய ஆர்டர்" en="New order" />
-      </button>
+      <div className="hero" aria-label={t("இன்று", "Today")}>
+        <span className="heroLabel"><L ta="இன்று" en="Today" /></span>
+        <strong className="heroValue">{props.stats.today}</strong>
+        <span className="heroSub"><L ta="டெலிவரி இன்று" en={props.stats.today === 1 ? "delivery due" : "deliveries due"} /></span>
+        <div className="heroSplit">
+          <div><span><L ta="தைக்கணும்" en="To stitch" /></span><b>{props.stats.pending}</b></div>
+          <div><span><L ta="தயார்" en="Ready" /></span><b>{props.stats.ready}</b></div>
+        </div>
+      </div>
 
-      <h2 className="section-title"><L ta="இன்றைய டெலிவரி" en="Today's deliveries" /></h2>
-      <div className="card" style={{ padding: "4px 14px" }}>
+      <section data-tour="deliveries">
+        <h2 className="sechead"><L ta="இன்றைய டெலிவரி" en="Today's deliveries" /></h2>
         {props.today.length === 0 ? (
-          <p className="empty">இன்று டெலிவரி இல்லை · None today</p>
+          <div className="emptycard"><span className="emptyicon">{Icon.tick(22)}</span><p><L ta="இன்று டெலிவரி இல்லை" en="Nothing due today" /></p></div>
         ) : (
-          <ul className="list">
-            {props.today.map((d) => (
-              <li key={d.order.id}>
-                <button className="item" onClick={() => props.onDelivery(d)}>
-                  <span>
-                    <span className="big">{d.customer?.name ?? "?"}</span>
-                    <br />
-                    <span className="muted">{d.order.garment} · balance ₹{d.order.balance}</span>
+          <ul className="group">
+            {props.today.map((x) => (
+              <li key={x.order.id}>
+                <button className="grow" onClick={() => props.onDelivery(x)}>
+                  <span className="avatar" aria-hidden="true">{(x.customer?.name ?? "?").slice(0, 1).toUpperCase()}</span>
+                  <span className="lines">
+                    <span className="name">{x.customer?.name ?? "?"}</span>
+                    <span className="sub">{x.order.garment} · ₹{x.order.balance}</span>
                   </span>
-                  <StatusPill s={d.order.status} />
+                  <StatusPill s={x.order.status} />
                 </button>
               </li>
             ))}
           </ul>
         )}
-      </div>
+      </section>
 
-      <h2 className="section-title"><L ta="வாடிக்கையாளர் தேடு" en="Find a customer" /></h2>
-      <CustomerSearch repo={props.repo} onPick={props.onCustomer} />
+      <section data-tour="search">
+        <h2 className="sechead"><L ta="வாடிக்கையாளர் தேடு" en="Find a customer" /></h2>
+        <CustomerSearch repo={props.repo} onPick={props.onCustomer} />
+      </section>
 
-      <div className="row" style={{ justifyContent: "center", marginTop: 26, flexWrap: "wrap" }}>
-        <button className="btn link" onClick={props.onPractice}>பயிற்சி · Practice</button>
-        {props.install && <button className="btn link" onClick={props.install}>Install app</button>}
-      </div>
+      {props.install && <div className="center" style={{ marginTop: 18 }}><button className="textbtn" onClick={props.install}><L ta="ஆப்பாக நிறுவு" en="Install app" /></button></div>}
+    </>
+  );
+}
+
+/** Customers tab: everyone, newest search first. */
+export function CustomersScreen({ repo, status, onPick }: { repo: Repo; status: React.ReactNode; onPick: (id: string) => void }) {
+  return (
+    <>
+      <TopBar title={<L ta="வாடிக்கையாளர்கள்" en="Customers" />} status={status} />
+      <CustomerSearch repo={repo} onPick={onPick} showAll />
     </>
   );
 }
 
 export function StatusPill({ s }: { s: Order["status"] }) {
-  const t = { pending: ["தைக்கணும்", "Pending"], ready: ["தயார்", "Ready"], delivered: ["கொடுத்தாச்சு", "Delivered"] }[s];
-  return <span className={`pill ${s}`}><L ta={t[0]} en={t[1]} /></span>;
+  const t: Record<Order["status"], [string, string]> = { pending: ["தைக்கணும்", "To stitch"], ready: ["தயார்", "Ready"], delivered: ["கொடுத்தாச்சு", "Delivered"] };
+  return (
+    <span className={`pill ${s}`}>
+      {s === "ready" && Icon.tick(16)}
+      <L ta={t[s][0]} en={t[s][1]} />
+    </span>
+  );
 }
 
-export function CustomerSearch({ repo, onPick, autoFocus }: { repo: Repo; onPick: (id: string) => void; autoFocus?: boolean }) {
+export function CustomerSearch({ repo, onPick, showAll }: { repo: Repo; onPick: (id: string) => void; showAll?: boolean }) {
   const [q, setQ] = useState("");
   const [all, setAll] = useState<Customer[]>([]);
+  const t = useT();
   useEffect(() => {
     repo.customers().then(setAll);
   }, [repo]);
   const hits = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    if (!t) return [];
-    const digits = t.replace(/\D/g, "");
-    return all.filter((c) => c.name.toLowerCase().includes(t) || (digits.length >= 3 && c.phone?.includes(digits))).slice(0, 8);
+    const s = q.trim().toLowerCase();
+    if (!s) return showAll ? all : [];
+    const digits = s.replace(/\D/g, "");
+    return all.filter((c) => c.name.toLowerCase().includes(s) || (digits.length >= 3 && c.phone?.includes(digits))).slice(0, 8);
   }, [q, all]);
   return (
-    <div className="stack">
-      <div style={{ position: "relative" }}>
-        <span style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--ink-2)" }}>{Icon.search(26)}</span>
-        <input
-          className="input"
-          style={{ paddingLeft: 52 }}
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="பெயர் / நம்பர்"
-          aria-label="Search customers by name or phone"
-          autoFocus={autoFocus}
-          autoComplete="off"
-        />
-      </div>
-      {q.trim() && (
-        <div className="card" style={{ padding: "4px 14px" }}>
-          {hits.length === 0 ? (
-            <p className="empty">யாரும் இல்லை · No match</p>
-          ) : (
-            <ul className="list">
-              {hits.map((c) => (
-                <li key={c.id}>
-                  <button className="item" onClick={() => onPick(c.id)}>
-                    <span className="big">{c.name}</span>
-                    <span className="muted">{c.phone ? `…${c.phone.slice(-4)}` : "no phone"}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+    <div>
+      <label className="search">
+        <span className="si">{Icon.search()}</span>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("பெயர் / நம்பர்", "Name or phone", true)} aria-label={t("வாடிக்கையாளர் தேடு", "Search customers")} autoComplete="off" />
+      </label>
+      {(q.trim() || showAll) && (
+        hits.length === 0 ? (
+          <p className="quiet" style={{ marginTop: 10 }}><L ta="யாரும் இல்லை" en="No match" /></p>
+        ) : (
+          <ul className="group" style={{ marginTop: 12 }}>
+            {hits.map((c) => (
+              <li key={c.id}>
+                <button className="grow" onClick={() => onPick(c.id)}>
+                  <span className="avatar" aria-hidden="true">{c.name.slice(0, 1).toUpperCase()}</span>
+                  <span className="lines"><span className="name">{c.name}</span><span className="sub">{c.phone ? `…${c.phone.slice(-4)}` : ""}</span></span>
+                  <span className="chev" aria-hidden="true">›</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )
       )}
     </div>
   );
@@ -150,149 +247,71 @@ export function CustomerSearch({ repo, onPick, autoFocus }: { repo: Repo; onPick
 
 export function CustomerScreen(props: {
   session: Session;
-  step: "name" | "pick" | "phone";
   repo: Repo;
-  qr: string;
-  checkins: CheckIn[];
-  prompt?: string;
-  onCheckin: (c: CheckIn) => void;
-  onName: (name: string) => void;
-  onPhone: (d: string) => void;
+  prompt: Prompt;
+  status: React.ReactNode;
   onPick: (id: string) => void;
-  onNew: () => void;
-  onChangeName: () => void;
+  onNext: (c: { name: string; phone: string; consent: boolean }) => void;
   onBack: () => void;
 }) {
-  const { session: s, step } = props;
-  const [open, setOpen] = useState<"qr" | "type" | "find" | null>(step === "name" ? null : "type");
-  const [name, setName] = useState("");
-  // Option A: while the QR is up, the next customer to check in is attached automatically.
-  const seen = useRef(new Set(props.checkins.map((c) => c.id)));
-  useEffect(() => {
-    if (open !== "qr") {
-      props.checkins.forEach((c) => seen.current.add(c.id));
-      return;
-    }
-    const fresh = props.checkins.find((c) => !seen.current.has(c.id));
-    if (fresh) props.onCheckin(fresh);
-  }, [open, props.checkins]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const bad = props.prompt?.startsWith("Phone number sariya illa");
-  const toggle = (k: "qr" | "type" | "find") => setOpen((o) => (o === k ? null : k));
-
-  if (step === "phone" || step === "pick") {
-    return (
-      <>
-        <TopBar title={<L ta="வாடிக்கையாளர்" en="Customer" />} onBack={props.onChangeName} step={1} />
-        {step === "pick" && s.awaiting?.k === "whichCustomer" && (
-          <div className="stack">
-            <p style={{ fontSize: "1.2rem" }}>
-              <b>{s.awaiting.name}</b> ஏற்கனவே இருக்காங்க. அதே ஆளா?
-              <br />
-              <span className="muted">Already a customer. Same person?</span>
-            </p>
-            <PickList repo={props.repo} ids={s.awaiting.candidateIds} onPick={props.onPick} />
-            <button className="btn block" onClick={props.onNew}><L ta={`புதியவர்: ${s.awaiting.name}`} en="No, a new customer" /></button>
-          </div>
-        )}
-        {step === "phone" && (
-          <div className="stack">
-            <p style={{ fontSize: "1.25rem" }}>
-              <b>{s.customerName}</b> · <L ta="கைபேசி எண்" en="Phone number" />
-            </p>
-            <PhonePad onDone={props.onPhone} bad={bad} />
-          </div>
-        )}
-      </>
-    );
-  }
-
+  const t = useT();
+  const [name, setName] = useState(props.session.customerName ?? "");
+  const [phone, setPhone] = useState(props.session.customerPhone ?? "");
+  const [consent, setConsent] = useState(false);
+  const badStart = phone.length > 0 && !/^[6-9]/.test(phone);
+  const ok = name.trim().length > 0 && /^[6-9]\d{9}$/.test(phone);
   return (
     <>
-      <TopBar title={<L ta="யாருக்கு?" en="Who is it for?" />} onBack={props.onBack} step={1} />
-      {props.checkins.length > 0 && (
-        <div className="card stack" style={{ marginBottom: 14 }}>
-          <b><L ta="வந்து பதிவு செய்தவர்" en="Checked in just now" /></b>
-          {props.checkins.map((c) => (
-            <button key={c.id} className="btn block" style={{ justifyContent: "space-between" }} onClick={() => props.onCheckin(c)}>
-              <span className="big">{c.name}</span>
-              <span className="muted">…{c.phone.slice(-4)} {c.consent ? "· WhatsApp ✓" : ""}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="tiles">
-        <button className={`tile ${open === "qr" ? "open" : ""}`} onClick={() => toggle("qr")} aria-expanded={open === "qr"}>
-          <span className="ic">{Icon.qr()}</span>
-          <L ta="QR ஸ்கேன் செய்யட்டும்" en="Customer scans the shop QR" />
-          <span className="chev">{open === "qr" ? "▾" : "›"}</span>
-        </button>
-        {open === "qr" && (
-          <div className="panel qr">
-            {props.qr ? <img src={props.qr} alt="Shop check-in QR code" /> : <p>…</p>}
-            <p style={{ textAlign: "center" }}>
-              <b>காத்திருக்கிறது…</b>
-              <br />
-              <span className="muted">Waiting. She enters name, phone and WhatsApp consent on her phone; it fills in here.</span>
-            </p>
-          </div>
-        )}
-        <button className={`tile ${open === "type" ? "open" : ""}`} onClick={() => toggle("type")} aria-expanded={open === "type"}>
-          <span className="ic">{Icon.keypad()}</span>
-          <L ta="பெயர், நம்பர் டைப் செய்" en="Type name and phone" />
-          <span className="chev">{open === "type" ? "▾" : "›"}</span>
-        </button>
-        {open === "type" && (
-          <form className="panel stack" onSubmit={(e) => { e.preventDefault(); if (name.trim()) props.onName(name.trim()); }}>
-            <label htmlFor="custname" className="field-label"><L ta="பெயர்" en="Name" /></label>
-            <input id="custname" className="input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" autoCapitalize="words" autoFocus />
-            <button className="btn primary block" disabled={!name.trim()}><L ta="அடுத்து: நம்பர்" en="Next: phone" /></button>
-          </form>
-        )}
-        <button className={`tile ${open === "find" ? "open" : ""}`} onClick={() => toggle("find")} aria-expanded={open === "find"}>
-          <span className="ic">{Icon.search()}</span>
-          <L ta="பழைய வாடிக்கையாளர்" en="Returning customer" />
-          <span className="chev">{open === "find" ? "▾" : "›"}</span>
-        </button>
-        {open === "find" && (
-          <div className="panel">
-            <CustomerSearch repo={props.repo} onPick={props.onPick} autoFocus />
-          </div>
-        )}
-      </div>
-    </>
-  );
-}
+      <TopBar title={<L ta="யாருக்கு?" en="Who is it for?" />} onBack={props.onBack} step={1} status={props.status} />
+      <PromptLine prompt={props.prompt} />
 
-function PickList({ repo, ids, onPick }: { repo: Repo; ids: string[]; onPick: (id: string) => void }) {
-  const [list, setList] = useState<Customer[]>([]);
-  useEffect(() => {
-    Promise.all(ids.map((id) => repo.getCustomer(id))).then((l) => setList(l.filter(Boolean) as Customer[]));
-  }, [repo, ids]);
-  return (
-    <div className="stack">
-      {list.map((c) => (
-        <button key={c.id} className="btn block" style={{ justifyContent: "space-between", minHeight: 72 }} onClick={() => onPick(c.id)}>
-          <span className="big">{c.name}</span>
-          <span className="muted">{c.phone ? `…${c.phone.slice(-4)}` : "no phone"} · {displayDate(c.createdAt.slice(0, 10))}</span>
+      <section>
+        <h2 className="label"><L ta="பழைய வாடிக்கையாளர்" en="Returning customer" /></h2>
+        <CustomerSearch repo={props.repo} onPick={props.onPick} />
+      </section>
+
+      <section className="section">
+        <h2 className="label"><L ta="புதிய வாடிக்கையாளர்" en="New customer" /></h2>
+        <label className="field">
+          <span className="fl"><L ta="பெயர்" en="Name" /></span>
+          <input className="input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" autoCapitalize="words" />
+        </label>
+        <div className="field">
+          <span className="fl" id="phonelbl"><L ta="கைபேசி எண்" en="Phone number" /></span>
+          <output className={`phonebig ${phone ? "" : "empty"}`} aria-labelledby="phonelbl" aria-live="polite">
+            {phone ? fmtPhone(phone) : t("10 எண்கள்", "10 digits")}
+          </output>
+          {badStart && <p className="hint-warn" role="alert">{Icon.question(18)} <L ta="6, 7, 8 அல்லது 9-ல் தொடங்கணும்" en="Mobile numbers start with 6, 7, 8 or 9" /></p>}
+          <PhonePad value={phone} onChange={setPhone} />
+        </div>
+        <label className="checkbox">
+          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+          <span className="box" aria-hidden="true">{consent && Icon.tick(20)}</span>
+          <span className="lbl"><span className="ta"><L ta="WhatsApp-la anuppalama?" en="Send on WhatsApp?" /></span><span className="en"><L ta="வாடிக்கையாளரிடம் கேட்டு டிக் செய்யுங்கள்" en="Ask the customer, then tick." /></span></span>
+        </label>
+      </section>
+
+      <div className="dock"><div className="in">
+        <button className="btn primary block" disabled={!ok} onClick={() => props.onNext({ name, phone, consent })}>
+          <L ta="அடுத்து" en="Next" />
         </button>
-      ))}
-    </div>
+      </div></div>
+    </>
   );
 }
 
 /* ---------------- 2. Garment ---------------- */
 
-export function GarmentScreen({ name, onPick, onBack }: { name?: string; onPick: (g: string) => void; onBack: () => void }) {
+export function GarmentScreen({ name, status, onPick, onBack }: { name?: string; status: React.ReactNode; onPick: (g: string) => void; onBack: () => void }) {
   return (
     <>
-      <TopBar title={<L ta="என்ன தைக்கணும்?" en="Which garment?" />} onBack={onBack} step={2} />
-      <p className="muted" style={{ marginBottom: 12 }}>{name}</p>
-      <button className="tile garment" onClick={() => onPick("blouse")}>
-        <span className="ic">{Icon.blouse()}</span>
+      <TopBar title={<L ta="என்ன தைக்கணும்?" en="Which garment?" />} onBack={onBack} step={2} status={status} />
+      <p className="quiet">{name}</p>
+      <button className="garment" onClick={() => onPick("blouse")}>
+        <span className="gi">{Icon.blouse()}</span>
         <L ta="ரவிக்கை" en="Blouse" />
       </button>
-      <p className="muted" style={{ textAlign: "center", marginTop: 14 }}>மற்ற உடைகள் விரைவில் · More garments later</p>
+      <p className="quiet small center" style={{ marginTop: 16 }}><L ta="மற்ற உடைகள் விரைவில்" en="More garments later" /></p>
     </>
   );
 }
@@ -301,9 +320,12 @@ export function GarmentScreen({ name, onPick, onBack }: { name?: string; onPick:
 
 export function MeasureScreen(props: {
   session: Session;
-  prompt?: { text: string; spoken: boolean };
+  prompt: Prompt;
+  status: React.ReactNode;
   onBack: () => void;
-  onCancel: () => void;
+  onEdit: (f: FieldKey) => void;
+  onDiscard: () => void;
+  note?: React.ReactNode;
   dock: React.ReactNode;
   debug: React.ReactNode;
 }) {
@@ -311,23 +333,27 @@ export function MeasureScreen(props: {
   const asking = s.awaiting?.k === "field" ? s.awaiting.field : undefined;
   return (
     <>
-      <TopBar
-        title={<L ta={s.customerName ?? "?"} en={s.mode === "practice" ? "Practice · blouse" : "Blouse measurements"} />}
-        onBack={props.onBack}
-        step={3}
-        right={<button className="btn ghost" onClick={props.onCancel} aria-label="Cancel order">✕</button>}
-      />
-      {props.prompt?.text && <div className={`prompt ${props.prompt.spoken ? "" : "warn"}`} aria-live="polite">{props.prompt.spoken ? "🔊" : "ℹ︎"} {props.prompt.text}</div>}
-      {s.fitHint && <div className="hint">⚠ {s.fitHint}</div>}
-      {s.mode === "practice" && (
-        <div className="card" style={{ marginBottom: 12 }}>
-          <b><L ta="இதைச் சொல்லுங்கள்" en="Say this" /></b>
-          <ol className="script">{PRACTICE_SCRIPT.map((l) => <li key={l}>{l}</li>)}</ol>
+      <TopBar title={<span className="lbl"><span className="ta">{s.customerName ?? "?"}</span><span className="en">{s.mode === "practice" ? <L ta="பயிற்சி" en="Practice" /> : <L ta="ரவிக்கை" en="Blouse" />}</span></span>} onBack={props.onBack} step={3} status={props.status} />
+      {props.note}
+      <PromptLine prompt={props.prompt} />
+      {!!s.fitNotes?.length && (
+        <div className="fitnotes">
+          <h2 className="label">{Icon.note(18)} <L ta="முன் பொருத்தக் குறிப்பு" en="Earlier fit notes" /></h2>
+          <ul>{s.fitNotes.map((n) => <li key={n}>{n}</li>)}</ul>
         </div>
       )}
-      <div className="legend"><span><span className="core" />அவசியம் · required</span></div>
-      <div className="notebook" role="table" aria-label="Measurements">
-        {BLOUSE_FIELDS.map((f) => <NoteRow key={f} f={f} s={s} asking={asking === f} />)}
+      {s.mode === "practice" && (
+        <div className="practice">
+          <h2 className="label"><L ta="இதைச் சொல்லுங்கள்" en="Say this" /></h2>
+          <ol>{PRACTICE_SCRIPT.map((l) => <li key={l}>{l}</li>)}</ol>
+        </div>
+      )}
+      <p className="legend"><span className="req" aria-hidden="true">*</span> <L ta="அவசியம்" en="Required" /> <span className="quiet">·</span> <L ta="தொட்டு மாற்றலாம்" en="Tap a field to edit" /></p>
+      <ul className="fields" aria-label="Measurements">
+        {BLOUSE_FIELDS.map((f) => <FieldRow key={f} f={f} s={s} asking={asking === f} onEdit={props.onEdit} />)}
+      </ul>
+      <div className="center" style={{ marginTop: 18 }}>
+        <button className="textbtn" onClick={props.onDiscard}><L ta="ஆர்டரை நீக்கு" en="Discard order" /></button>
       </div>
       {props.debug}
       {props.dock}
@@ -335,92 +361,137 @@ export function MeasureScreen(props: {
   );
 }
 
-function NoteRow({ f, s, asking }: { f: FieldKey; s: Session; asking: boolean }) {
+function FieldRow({ f, s, asking, onEdit }: { f: FieldKey; s: Session; asking: boolean; onEdit: (f: FieldKey) => void }) {
   const e = s.fields[f];
   const skipped = !e && s.skipped?.includes(f as never);
   const last = s.previous?.[f];
-  let val: React.ReactNode = "—";
-  let cls = "";
-  let sub: string | undefined;
-  if (e) {
-    cls = e.status;
-    val = e.options ? e.options.map(fmtInches).join(" / ") : fmtInches(e.value);
-    if (e.status === "check") sub = e.suggest !== undefined ? `${fmtInches(e.suggest)}-ஆ? · say "aamaa"` : "சரி பாருங்க · check";
-  } else if (skipped) {
-    cls = "blank";
-    val = "காலி · blank";
-  }
-  if (last !== undefined && (skipped || e?.status === "check")) sub = `Last time ${fmtInches(last)} · say "same"`;
-  const label = FIELD_LABELS[f];
+  const lbl = FIELD_LABELS[f];
+  const core = isCore(f);
+  const check = e?.status === "check";
+  const value = e ? (e.options ? e.options.map(fmtInches).join(" / ") : fmtInches(e.value)) : undefined;
+  let sub: React.ReactNode = null;
+  if (check && e?.suggest !== undefined) sub = <L ta={`${fmtInches(e.suggest)}-ஆ? "ஆமா" சொல்லுங்க`} en={`${fmtInches(e.suggest)}? Say "aamaa"`} />;
+  if (last !== undefined && (skipped || check)) sub = <L ta={`போன முறை ${fmtInches(last)} · "same"`} en={`Last time ${fmtInches(last)} · say "same"`} />;
+  const state = check ? "check" : e ? "done" : skipped ? "blank" : "empty";
   return (
-    <div className={`nrow ${cls} ${asking ? "ask" : ""}`} role="row">
-      <span role="cell">{isCore(f) ? <span className="core" title="Required" aria-label="Required" /> : null}</span>
-      <span className="name" role="cell"><L ta={label.ta} en={label.en} /></span>
-      <span role="cell" className={`val ${typeof e?.value === "string" ? "txt" : ""} ${!e && !skipped ? "none" : ""}`}>
-        {val}
-        {sub && <span className="sub">{sub}</span>}
-      </span>
-    </div>
+    <li>
+      <button className={`frow ${state} ${asking ? "asking" : ""}`} onClick={() => onEdit(f)} aria-label={`${lbl.en}${core ? ", required" : ""}: ${value ?? (skipped ? "blank" : "empty")}${check ? ", check" : ""}. Edit`}>
+        <span className="fname">
+          <span className="lblrow"><L ta={lbl.ta} en={lbl.en} />{core && <span className="req" aria-hidden="true">*</span>}</span>
+          {core && !e && <span className="reqtag"><L ta="அவசியம்" en="Required" /></span>}
+        </span>
+        <span className="fval">
+          {state === "done" && <span className="ico done">{Icon.tick()}</span>}
+          {state === "check" && <span className="ico check">{Icon.question()}</span>}
+          <span key={value ?? state} className={`v ${typeof e?.value === "string" ? "txt" : ""} ${value ? "fill" : ""}`}>
+            {value ?? (skipped ? <L ta="காலி" en="Blank" /> : "—")}
+          </span>
+        </span>
+        {(check || sub) && (
+          <span className="fsub">
+            {check && <span className="checklbl"><L ta="சரிபாருங்க" en="Check" /></span>}
+            {sub}
+          </span>
+        )}
+      </button>
+    </li>
   );
 }
 
-/** Mic + noise meter + main action, fixed at the bottom of Measure. */
+/** Tap a field: type a value, or say just this field's number while the sheet is open. */
+export function FieldSheet({ f, s, listening, onSave, onClose }: { f: FieldKey; s: Session; listening: boolean; onSave: (v: string) => void; onClose: () => void }) {
+  const e = s.fields[f];
+  const numeric = (NUMERIC_FIELDS as readonly string[]).includes(f);
+  const [v, setV] = useState(e ? String(e.value) : "");
+  const lbl = FIELD_LABELS[f];
+  return (
+    <Sheet title={<L ta={lbl.ta} en={lbl.en} />} onClose={onClose}>
+      <form onSubmit={(ev) => { ev.preventDefault(); onSave(v); }} className="stack">
+        <input
+          className="input xl"
+          inputMode={numeric ? "decimal" : "text"}
+          value={v}
+          onChange={(ev) => setV(ev.target.value)}
+          aria-label={lbl.en}
+          autoComplete="off"
+        />
+        {numeric && listening && (
+          <p className="quiet small">{Icon.listening(18)} <L ta="அல்லது இந்த அளவை மட்டும் சொல்லுங்க" en="Or just say this number now" /></p>
+        )}
+        <button className="btn primary block"><L ta="சேமி" en="Save" /></button>
+        <div className="row between">
+          {!isCore(f) && e ? (
+            <button type="button" className="textbtn" onClick={() => onSave("")}><L ta="காலியாக்கு" en="Clear" /></button>
+          ) : <span />}
+          <button type="button" className="textbtn" onClick={onClose}><L ta="ரத்து" en="Cancel" /></button>
+        </div>
+      </form>
+    </Sheet>
+  );
+}
+
+/** Mic (the one primary action on Measure), noise meter, and quiet Undo / Next. */
 export function MicDock(props: {
   listening: boolean;
   talking: boolean;
   holding: boolean;
   mode: "auto" | "hold";
   enabled: boolean;
+  canHold?: boolean;
+  canUndo: boolean;
   noise: { levelDb: number; floorDb: number } | null;
   onMic: () => void;
   onHoldStart: (e: React.PointerEvent) => void;
   onHoldEnd: () => void;
   onMode: (m: "auto" | "hold") => void;
   onMicOff: () => void;
-  action: React.ReactNode;
+  onUndo: () => void;
+  onNext: () => void;
 }) {
-  const state = !props.enabled
-    ? ["மைக் இல்லை", "Speech not set up – use debug typing"]
+  const word: [string, string] = !props.enabled
+    ? ["பேச்சு இல்லை", "Speech off"]
     : !props.listening
-      ? ["தொட்டு பேசுங்க", "Tap the mic to start"]
+      ? ["பேச தொடுங்க", "Tap to talk"]
       : props.mode === "hold"
-        ? props.holding ? ["கேட்கிறது…", "Listening – let go to send"] : ["அழுத்திப் பேசுங்க", "Too noisy: hold while speaking"]
-        : ["கேட்கிறது", "Listening – tap to stop"];
+        ? props.holding ? ["கேட்கிறது", "Listening"] : ["அழுத்திப் பேசுங்க", "Hold to talk"]
+        : ["கேட்கிறது", "Listening"];
+  const live = props.listening && (props.mode === "auto" || props.holding);
   return (
     <div className="dock">
       <div className="in">
         {props.listening && props.noise && <NoiseMeter {...props.noise} />}
-        {props.listening && (
-          <div className="holdbar">
+        <div className="dockrow">
+          <button className="textbtn" onClick={props.onUndo} disabled={!props.canUndo}>{Icon.undo()} <L ta="பின்வாங்கு" en="Undo" /></button>
+          <div className="micwrap">
+            <button
+              className={`mic ${live ? "live" : ""} ${props.listening && props.mode === "hold" && !props.holding ? "hold" : ""} ${props.talking || props.holding ? "talking" : ""}`}
+              onClick={props.onMic}
+              onPointerDown={props.onHoldStart}
+              onPointerUp={props.onHoldEnd}
+              onPointerCancel={props.onHoldEnd}
+              onContextMenu={(e) => props.mode === "hold" && e.preventDefault()}
+              disabled={!props.enabled}
+              aria-pressed={props.listening}
+              aria-label={word[1]}
+            >
+              {live ? Icon.listening() : props.listening && props.mode === "hold" ? Icon.hand() : Icon.mic()}
+            </button>
+            <span className="micword" aria-live="polite"><L ta={word[0]} en={word[1]} /></span>
+          </div>
+          <button className="textbtn strong" onClick={props.onNext}><span className="flip">{Icon.back(22)}</span><L ta="அடுத்து" en="Next" /></button>
+        </div>
+        {props.listening && props.canHold !== false && (
+          <div className="row center">
             {props.mode === "hold" ? (
               <>
-                <button className="btn link" onClick={() => props.onMode("auto")}>Back to auto-listen</button>
-                <button className="btn link" onClick={props.onMicOff}>Mic off</button>
+                <button className="textbtn small" onClick={() => props.onMode("auto")}><L ta="தானாகக் கேள்" en="Back to auto-listen" /></button>
+                <button className="textbtn small" onClick={props.onMicOff}><L ta="மைக் நிறுத்து" en="Mic off" /></button>
               </>
             ) : (
-              <button className="btn link" onClick={() => props.onMode("hold")}>Use hold-to-talk</button>
+              <button className="textbtn small" onClick={() => props.onMode("hold")}><L ta="அழுத்திப் பேசு முறை" en="Use hold-to-talk" /></button>
             )}
           </div>
         )}
-        <div className="actions">
-          <button
-            className={`mic ${props.listening ? (props.mode === "hold" ? "hold" : "on") : ""} ${props.talking || props.holding ? "talking" : ""}`}
-            onClick={props.onMic}
-            onPointerDown={props.onHoldStart}
-            onPointerUp={props.onHoldEnd}
-            onPointerCancel={props.onHoldEnd}
-            onContextMenu={(e) => props.mode === "hold" && e.preventDefault()}
-            disabled={!props.enabled}
-            aria-label={state[1]}
-            aria-pressed={props.listening}
-          >
-            {Icon.mic()}
-          </button>
-          <div className="stack" style={{ gap: 8 }}>
-            <span className="micstate"><L ta={state[0]} en={state[1]} /></span>
-            {props.action}
-          </div>
-        </div>
       </div>
     </div>
   );
@@ -432,24 +503,24 @@ function NoiseMeter({ levelDb, floorDb }: { levelDb: number; floorDb: number }) 
   const pct = (db: number) => `${Math.max(0, Math.min(100, ((db - lo) / (hi - lo)) * 100))}%`;
   const loud = floorDb > NOISY_DB;
   return (
-    <div className="meter" aria-label={`Background noise ${Math.round(floorDb)} dB`}>
-      <span className="meterlabel">சத்தம்</span>
+    <div className="meter" aria-label={`Background noise ${Math.round(floorDb)} dB${loud ? ", too loud" : ""}`}>
+      <span className="meterlabel"><L ta="சத்தம்" en="Noise" /></span>
       <div className="meterbar">
         <div className="meterfill" style={{ width: pct(levelDb) }} />
         <div className="meterfloor" style={{ left: pct(floorDb) }} />
         <div className="meterlimit" style={{ left: pct(NOISY_DB) }} />
       </div>
-      <span className={loud ? "meterlabel loud" : "meterlabel"}>Noise {Math.round(floorDb)} dB{loud ? " · too loud" : ""}</span>
+      <span className={loud ? "meterlabel loud" : "meterlabel"}>{loud && Icon.question(16)}{Math.round(floorDb)} dB{loud ? " · too loud" : ""}</span>
     </div>
   );
 }
 
-/** Small mic toggle for the top bar on Order details / Review (voice still works there). */
-export function MicChip({ on, onClick, enabled }: { on: boolean; onClick: () => void; enabled: boolean }) {
+/** Small mic toggle (icon + word) on Order details / Review, where voice still works. */
+export function MicToggle({ on, onClick, enabled }: { on: boolean; onClick: () => void; enabled: boolean }) {
   if (!enabled) return null;
   return (
-    <button className={`micchip ${on ? "on" : ""}`} onClick={onClick} aria-pressed={on} aria-label={on ? "Mic on, tap to stop" : "Mic off, tap to listen"}>
-      <span className="dot" /> {on ? "🎤 On" : "🎤 Off"}
+    <button className={`textbtn ${on ? "is-listening" : ""}`} onClick={onClick} aria-pressed={on}>
+      {on ? Icon.listening(22) : Icon.mic(22)} {on ? <L ta="கேட்கிறது" en="Listening" /> : <L ta="பேசவும் செய்யலாம்" en="Speak instead" />}
     </button>
   );
 }
@@ -458,15 +529,15 @@ export function MicChip({ on, onClick, enabled }: { on: boolean; onClick: () => 
 
 function nextWeekday(today: Date, wd: number): Date {
   const d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const add = (wd - d.getDay() + 7) % 7 || 7;
-  d.setDate(d.getDate() + add);
+  d.setDate(d.getDate() + ((wd - d.getDay() + 7) % 7 || 7));
   return d;
 }
 
 export function DetailsScreen(props: {
   session: Session;
-  prompt?: { text: string; spoken: boolean };
-  micChip: React.ReactNode;
+  prompt: Prompt;
+  status: React.ReactNode;
+  mic: React.ReactNode;
   onBack: () => void;
   onChange: (d: { deliveryDate?: string; total?: number; advance?: number }) => void;
   onNext: () => void;
@@ -481,56 +552,52 @@ export function DetailsScreen(props: {
   const isChip = chips.some((c) => c[2] === o.deliveryDate);
   const [total, setTotal] = useState(o.total?.toString() ?? "");
   const [adv, setAdv] = useState(o.advance?.toString() ?? "");
-  // Voice may fill these too.
   useEffect(() => setTotal(o.total?.toString() ?? ""), [o.total]);
   useEffect(() => setAdv(o.advance?.toString() ?? ""), [o.advance]);
   const num = (v: string) => (v.trim() === "" ? Number.NaN : Number(v));
   const bal = o.total !== undefined ? o.total - (o.advance ?? 0) : undefined;
   return (
     <>
-      <TopBar title={<L ta="ஆர்டர் விவரம்" en="Order details" />} onBack={props.onBack} step={4} right={props.micChip} />
-      {props.prompt?.text && <div className={`prompt ${props.prompt.spoken ? "" : "warn"}`} aria-live="polite">{props.prompt.spoken ? "🔊" : "ℹ︎"} {props.prompt.text}</div>}
-      <h2 className="section-title" style={{ marginTop: 0 }}><L ta="டெலிவரி தேதி" en="Delivery date" /></h2>
+      <TopBar title={<L ta="ஆர்டர் விவரம்" en="Order details" />} onBack={props.onBack} step={4} status={props.status} />
+      <PromptLine prompt={props.prompt} />
+      <h2 className="label"><L ta="டெலிவரி தேதி" en="Delivery date" /></h2>
       <div className="chips" role="radiogroup" aria-label="Delivery date">
         {chips.map(([ta, en, iso]) => (
-          <button key={en} className={`chip ${o.deliveryDate === iso ? "on" : ""}`} role="radio" aria-checked={o.deliveryDate === iso} onClick={() => props.onChange({ deliveryDate: iso })}>
-            <L ta={ta} en={`${en} · ${displayDate(iso)}`} />
+          <button key={en} className={`chip ${o.deliveryDate === iso ? "on" : ""}`} role="radio" aria-checked={o.deliveryDate === iso} aria-label={`${en}, ${displayDate(iso)}`} onClick={() => props.onChange({ deliveryDate: iso })}>
+            {o.deliveryDate === iso && <span className="chiptick">{Icon.tick(18)}</span>}
+            <L ta={ta} en={en} />
+            <span className="quiet small">{displayDate(iso)}</span>
           </button>
         ))}
-        <label className={`chip ${o.deliveryDate && !isChip ? "on" : ""}`} style={{ display: "grid", placeItems: "center" }}>
-          <L ta="தேதி தேர்வு" en={o.deliveryDate && !isChip ? displayDate(o.deliveryDate) : "Pick date"} />
-          <input
-            type="date"
-            aria-label="Pick a delivery date"
-            min={toISO(today)}
-            value={o.deliveryDate && !isChip ? o.deliveryDate : ""}
-            onChange={(e) => e.target.value && props.onChange({ deliveryDate: e.target.value })}
-          />
+        <label className={`chip ${o.deliveryDate && !isChip ? "on" : ""}`}>
+          {o.deliveryDate && !isChip && <span className="chiptick">{Icon.tick(18)}</span>}
+          <L ta="வேறு தேதி" en="Pick date" />
+          <input type="date" aria-label="Pick a delivery date" min={toISO(today)} value={o.deliveryDate && !isChip ? o.deliveryDate : ""} onChange={(e) => e.target.value && props.onChange({ deliveryDate: e.target.value })} />
         </label>
       </div>
 
-      <h2 className="section-title"><L ta="மொத்தம் · முன்பணம்" en="Total and advance" /></h2>
-      <div className="card stack">
-        <label>
-          <span className="field-label"><L ta="மொத்தம்" en="Total" /></span>
-          <div className="money"><span>₹</span>
-            <input className="input" inputMode="numeric" value={total} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setTotal(v); props.onChange({ total: num(v) }); }} placeholder="0" />
-          </div>
+      <section className="section">
+        <label className="field">
+          <span className="fl"><L ta="மொத்தம்" en="Total" /></span>
+          <span className="money"><span aria-hidden="true">₹</span>
+            <input className="input" inputMode="numeric" aria-label="Total, rupees" value={total} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setTotal(v); props.onChange({ total: num(v) }); }} />
+          </span>
         </label>
-        <label>
-          <span className="field-label"><L ta="முன்பணம்" en="Advance" /></span>
-          <div className="money"><span>₹</span>
-            <input className="input" inputMode="numeric" value={adv} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setAdv(v); props.onChange({ advance: num(v) }); }} placeholder="0" />
-          </div>
+        <label className="field">
+          <span className="fl"><L ta="முன்பணம்" en="Advance" /></span>
+          <span className="money"><span aria-hidden="true">₹</span>
+            <input className="input" inputMode="numeric" aria-label="Advance, rupees" value={adv} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setAdv(v); props.onChange({ advance: num(v) }); }} />
+          </span>
         </label>
         <div className="balance">
           <L ta="மீதி" en="Balance" />
-          <b style={{ color: bal !== undefined && bal < 0 ? "var(--danger)" : undefined }}>{bal !== undefined ? `₹${bal}` : "—"}</b>
+          <b>{bal !== undefined ? `₹${bal}` : "—"}</b>
         </div>
-      </div>
-      <p className="muted" style={{ marginTop: 10 }}>Or say it: “delivery Friday, total 1500, advance 500”</p>
+        {bal !== undefined && bal < 0 && <p className="hint-warn" role="alert">{Icon.question(18)} <L ta="முன்பணம் மொத்தத்தை விட அதிகம்" en="Advance is more than the total" /></p>}
+      </section>
+      <div className="center" style={{ marginTop: 8 }}>{props.mic}</div>
       <div className="dock"><div className="in">
-        <button className="btn primary block" style={{ minHeight: 64 }} disabled={!o.deliveryDate || o.total === undefined} onClick={props.onNext}>
+        <button className="btn primary block" disabled={!o.deliveryDate || o.total === undefined || (bal ?? 0) < 0} onClick={props.onNext}>
           <L ta="அடுத்து: சரிபார்" en="Next: review" />
         </button>
       </div></div>
@@ -542,8 +609,9 @@ export function DetailsScreen(props: {
 
 export function ReviewScreen(props: {
   session: Session;
-  prompt?: { text: string; spoken: boolean };
-  micChip: React.ReactNode;
+  prompt: Prompt;
+  status: React.ReactNode;
+  mic: React.ReactNode;
   onSave: () => void;
   onEditMeasure: () => void;
   onEditDetails: () => void;
@@ -554,45 +622,29 @@ export function ReviewScreen(props: {
   const rows = BLOUSE_FIELDS.filter((f) => s.fields[f] && s.fields[f]!.value !== "");
   return (
     <>
-      <TopBar title={<L ta="சரிபார்" en="Review" />} onBack={props.onEditDetails} step={5} right={props.micChip} />
-      <div className="card summary stack">
-        <div className="row between">
-          <h2>{s.customerName}</h2>
-          <span className="muted">{s.customerPhone ? `…${s.customerPhone.slice(-4)}` : ""} · ரவிக்கை blouse</span>
-        </div>
+      <TopBar title={<L ta="சரிபார்" en="Review" />} onBack={props.onEditDetails} step={5} status={props.status} />
+      <PromptLine prompt={props.prompt} />
+      <div className="summary">
+        <h2 className="who">{s.customerName}<span className="quiet small">{s.customerPhone ? ` · ${fmtPhone(s.customerPhone)}` : ""}</span></h2>
         <dl>
           {rows.map((f) => (
-            <FragmentRow key={f} k={<L ta={FIELD_LABELS[f].ta} en={FIELD_LABELS[f].en} />} v={fmtInches(s.fields[f]!.value)} />
+            <div key={f} className="drow"><dt><L ta={FIELD_LABELS[f].ta} en={FIELD_LABELS[f].en} /></dt><dd>{fmtInches(s.fields[f]!.value)}</dd></div>
           ))}
-          {s.skipped?.map((f) => <FragmentRow key={f} k={<L ta={FIELD_LABELS[f].ta} en={FIELD_LABELS[f].en} />} v="—" />)}
+          {s.skipped?.map((f) => <div key={f} className="drow"><dt><L ta={FIELD_LABELS[f].ta} en={FIELD_LABELS[f].en} /></dt><dd className="quiet"><L ta="காலி" en="Blank" /></dd></div>)}
         </dl>
-        <dl>
-          <FragmentRow k={<L ta="டெலிவரி" en="Delivery" />} v={o.deliveryDate ? displayDate(o.deliveryDate) : "—"} />
-          <FragmentRow k={<L ta="மொத்தம்" en="Total" />} v={`₹${o.total ?? "—"}`} />
-          <FragmentRow k={<L ta="முன்பணம்" en="Advance" />} v={`₹${adv}`} />
+        <button className="textbtn" onClick={props.onEditMeasure}><L ta="அளவு மாற்று" en="Edit measurements" /></button>
+        <dl style={{ marginTop: 18 }}>
+          <div className="drow"><dt><L ta="டெலிவரி" en="Delivery" /></dt><dd>{o.deliveryDate ? displayDate(o.deliveryDate) : "—"}</dd></div>
+          <div className="drow"><dt><L ta="மொத்தம்" en="Total" /></dt><dd>₹{o.total ?? "—"}</dd></div>
+          <div className="drow"><dt><L ta="முன்பணம்" en="Advance" /></dt><dd>₹{adv}</dd></div>
+          <div className="drow total"><dt><L ta="மீதி" en="Balance" /></dt><dd>{o.total !== undefined ? `₹${o.total - adv}` : "—"}</dd></div>
         </dl>
-        <dl className="total">
-          <FragmentRow k={<L ta="மீதி" en="Balance" />} v={o.total !== undefined ? `₹${o.total - adv}` : "—"} />
-        </dl>
+        <button className="textbtn" onClick={props.onEditDetails}><L ta="விவரம் மாற்று" en="Edit details" /></button>
       </div>
-      <div className="row" style={{ marginTop: 12 }}>
-        <button className="btn block" onClick={props.onEditMeasure}><L ta="அளவு மாற்று" en="Edit measurements" /></button>
-        <button className="btn block" onClick={props.onEditDetails}><L ta="விவரம் மாற்று" en="Edit details" /></button>
-      </div>
+      <div className="center" style={{ marginTop: 8 }}>{props.mic}</div>
       <div className="dock"><div className="in">
-        <button className="btn primary block" style={{ minHeight: 72 }} onClick={props.onSave}>
-          <L ta="சேமி" en="Save · or say “sari”" />
-        </button>
+        <button className="btn primary block" onClick={props.onSave}><L ta="சேமி" en="Save · or say “sari”" /></button>
       </div></div>
-    </>
-  );
-}
-
-function FragmentRow({ k, v }: { k: React.ReactNode; v: string }) {
-  return (
-    <>
-      <dt>{k}</dt>
-      <dd>{v}</dd>
     </>
   );
 }
@@ -601,22 +653,82 @@ function FragmentRow({ k, v }: { k: React.ReactNode; v: string }) {
 
 export function SavedScreen({ name, whatsapp, waHref, practice, onHome }: { name?: string; whatsapp?: string; waHref?: string; practice?: boolean; onHome: () => void }) {
   return (
-    <div className="done">
-      <div className="tick">{Icon.check()}</div>
-      <h1><L ta={practice ? "பயிற்சி முடிந்தது" : "சேமிக்கப்பட்டது"} en={practice ? "Practice done. Nothing was saved." : `Saved${name ? ` · ${name}` : ""}`} /></h1>
-      {waHref && whatsapp && (
-        <>
-          <pre className="wa" style={{ width: "100%", textAlign: "left" }}>{whatsapp}</pre>
-          <a className="btn go block" style={{ minHeight: 72 }} href={waHref} target="_blank" rel="noreferrer">
-            <L ta="WhatsApp-ல் அனுப்பு" en="Send on WhatsApp" />
-          </a>
-        </>
-      )}
-      {!practice && !waHref && <p className="muted">WhatsApp ஒப்புதல் இல்லை · No WhatsApp consent, so no message.</p>}
-      <button className={`btn block ${waHref ? "" : "primary"}`} style={{ minHeight: 64 }} onClick={onHome}>
-        <L ta="முகப்பு" en="Home" />
-      </button>
-    </div>
+    <>
+      <TopBar title={<L ta="முடிந்தது" en="Done" />} onBack={onHome} />
+      <div className="savedview">
+        <div className="tick">{Icon.tick(56)}</div>
+        <h1><L ta={practice ? "பயிற்சி முடிந்தது" : "சேமிக்கப்பட்டது"} en={practice ? "Practice done. Nothing was saved." : `Saved${name ? ` · ${name}` : ""}`} /></h1>
+        {waHref && whatsapp && <pre className="wa">{whatsapp}</pre>}
+        {!practice && !waHref && <p className="quiet"><L ta="WhatsApp ஒப்புதல் இல்லை, அதனால் செய்தி இல்லை." en="No WhatsApp consent, so no message." /></p>}
+      </div>
+      <div className="dock"><div className="in">
+        {waHref ? (
+          <>
+            <a className="btn primary block" href={waHref} target="_blank" rel="noreferrer">{Icon.whatsapp()} <L ta="WhatsApp-ல் அனுப்பு" en="Send on WhatsApp" /></a>
+            <button className="textbtn center-self" onClick={onHome}><L ta="முகப்பு" en="Home" /></button>
+          </>
+        ) : (
+          <button className="btn primary block" onClick={onHome}><L ta="முகப்பு" en="Home" /></button>
+        )}
+      </div></div>
+    </>
   );
 }
 
+/* ---------------- sheets: order actions, fit note ---------------- */
+
+export function OrderSheet({ d, waHref, onMark, onFitNote, onClose }: {
+  d: Delivery;
+  waHref?: string;
+  onMark: (s: "ready" | "delivered") => void;
+  onFitNote: () => void;
+  onClose: () => void;
+}) {
+  const o = d.order;
+  return (
+    <Sheet title={<>{d.customer?.name ?? "?"} · {o.garment}</>} onClose={onClose}>
+      <div className="row between">
+        <StatusPill s={o.status} />
+        <span className="quiet">{displayDate(o.deliveryDate)} · <L ta={`மீதி ₹${o.balance}`} en={`Balance ₹${o.balance}`} /></span>
+      </div>
+      {o.status === "pending" && <button className="btn primary block" onClick={() => onMark("ready")}>{Icon.tick()} <L ta="தயார் என குறி" en="Mark ready" /></button>}
+      {o.status === "ready" && waHref && (
+        <a className="btn primary block" href={waHref} target="_blank" rel="noreferrer">{Icon.whatsapp()} <L ta="தயார் என WhatsApp-ல் சொல்" en="Tell her on WhatsApp" /></a>
+      )}
+      {o.status === "ready" && !waHref && <button className="btn primary block" onClick={() => onMark("delivered")}><L ta="கொடுத்தாச்சு" en="Mark delivered" /></button>}
+      <div className="sheetlinks">
+        {o.status === "ready" && waHref && <button className="textbtn" onClick={() => onMark("delivered")}><L ta="கொடுத்தாச்சு" en="Mark delivered" /></button>}
+        {o.status === "pending" && <button className="textbtn" onClick={() => onMark("delivered")}><L ta="கொடுத்தாச்சு" en="Mark delivered" /></button>}
+        <button className="textbtn" onClick={onFitNote}>{Icon.note()} <L ta="பொருத்தக் குறிப்பு சேர்" en="Add fit note" /></button>
+        <button className="textbtn" onClick={onClose}><L ta="மூடு" en="Close" /></button>
+      </div>
+    </Sheet>
+  );
+}
+
+export function FitNoteSheet({ about, canSpeak, dictating, onDictate, heard, onSave, onClose }: {
+  about: string;
+  canSpeak: boolean;
+  dictating: boolean;
+  onDictate: () => void;
+  heard?: string;
+  onSave: (text: string) => void;
+  onClose: () => void;
+}) {
+  const [v, setV] = useState("");
+  const t = useT();
+  useEffect(() => {
+    if (heard) setV((x) => (x ? `${x} ${heard}` : heard));
+  }, [heard]);
+  return (
+    <Sheet title={<L ta="பொருத்தக் குறிப்பு" en="Add fit note" />} onClose={onClose}>
+      <p className="quiet small">{about}</p>
+      <form className="stack" onSubmit={(e) => { e.preventDefault(); if (v.trim()) onSave(v); }}>
+        <textarea className="input" rows={2} value={v} onChange={(e) => setV(e.target.value)} placeholder="waist arai inch loose" aria-label={t("குறிப்பு", "Note")} />
+        {canSpeak && <SpeakButton listening={dictating} onClick={onDictate} />}
+        <button className="btn primary block" disabled={!v.trim()}><L ta="சேமி" en="Save note" /></button>
+        <button type="button" className="textbtn center-self" onClick={onClose}><L ta="ரத்து" en="Cancel" /></button>
+      </form>
+    </Sheet>
+  );
+}

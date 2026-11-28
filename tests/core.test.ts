@@ -69,7 +69,7 @@ function setup() {
 describe("engine core loop", () => {
   it("check-in -> measure -> correct -> order -> save -> recall", async () => {
     const t = setup();
-    const start = await startSession(t.ctx, { id: "c1", name: "Priya", phone: "9876543210", consent: true, at: "" });
+    const start = await startSession(t.ctx, { name: "Priya", phone: "9876543210", consent: true });
     expect(start.say).toBeUndefined();
     t.st = start.state;
 
@@ -113,7 +113,7 @@ describe("engine core loop", () => {
     expect(r.show).toBe("Priya blouse ready. Balance 1000.");
     expect((r.effects[0] as { whatsapp?: { text: string } }).whatsapp?.text).toBe("Your blouse is ready. Balance Rs 1000.");
 
-    t.st = (await startSession(t.ctx, { id: "c2", name: "Priya", phone: "9876543210", consent: true, at: "" })).state;
+    t.st = (await startSession(t.ctx, { name: "Priya", phone: "9876543210", consent: true })).state;
     r = await t.say("cotton");
     expect(r.state.session!.fitHint).toBe("Last cotton blouse: waist 0.5 inch loose after trial.");
   });

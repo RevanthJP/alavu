@@ -1,3 +1,4 @@
+import { realKey } from "@/lib/keys";
 import { NextRequest, NextResponse } from "next/server";
 
 import { toSpoken } from "@/lib/spoken";
@@ -8,7 +9,7 @@ import { toSpoken } from "@/lib/spoken";
 const SARVAM = "https://api.sarvam.ai";
 
 export async function POST(req: NextRequest) {
-  const key = process.env.SARVAM_API_KEY;
+  const key = realKey(process.env.SARVAM_API_KEY);
   if (!key) return NextResponse.json({ error: "TTS not configured" }, { status: 501 });
   const { text } = await req.json().catch(() => ({ text: "" }));
   const t = String(text ?? "").slice(0, 500);

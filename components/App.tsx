@@ -1,22 +1,26 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import QRCode from "qrcode";
 import { idbStore } from "@/lib/idb";
 import { makeRepo, Repo } from "@/lib/repo";
 import {
-  attachCheckin, backToGarment, chooseCustomer, chooseGarment, confirmSave, Ctx, customerStep, Effect, EngineState, handle, newCustomer,
-  proceed, proposalToText, resetCustomer, Result, setOrderDetails, setPhone, setStage, startForCustomer, startSession,
+  addFitNote, backToGarment, chooseCustomer, chooseGarment, confirmSave, Ctx, customerStep, Effect, EngineState, focusField, handle,
+  proceed, proposalToText, resetCustomer, Result, setFieldValue, setNewCustomer, setOrderDetails, setStage, startForCustomer, startSession, undo,
 } from "@/lib/engine";
 import { ChunkRecorder } from "@/lib/recorder";
+import { BrowserRecognizer, webSpeechSupported } from "@/lib/webspeech";
 import { speak, stopSpeaking } from "@/lib/speak";
 import { beep } from "@/lib/beep";
 import { toISO } from "@/lib/dates";
 import { readyMessage, waLink } from "@/lib/whatsapp";
-import type { CheckIn, Session } from "@/lib/types";
+import { Customer, FieldKey, NUMERIC_FIELDS, NumericField, Order, Session } from "@/lib/types";
 import { ProposalSchema } from "@/lib/validate";
 import CustomerView from "./CustomerView";
-import { CustomerScreen, Delivery, DetailsScreen, GarmentScreen, Home, MeasureScreen, MicChip, MicDock, ReviewScreen, SavedScreen, StatusPill } from "./screens";
-import { L } from "./ui";
+import AccuracyTest from "./AccuracyTest";
+import {
+  CustomerScreen, Delivery, DetailsScreen, FieldSheet, FitNoteSheet, GarmentScreen, GearSheet, Home, HomeStats, MeasureScreen, MicDock,
+  CustomersScreen, MicToggle, OrderSheet, Prompt, ReviewScreen, SavedScreen, Tour,
+} from "./screens";
+import { ChromeContext, Icon, L, LabelLang, LangContext, Sheet, Status, useOnline } from "./ui";
 
 /** Extra quiet time after a reply ends before the mic listens again (speaker tail, room echo). */
 const ECHO_TAIL_MS = 500;
@@ -25,29 +29,57 @@ const MIC_TIP = "Phone-ah pakkathula vechukonga.";
 /** Noise floor stayed above the threshold (lib/vad.ts NOISY_DB). */
 const NOISY_SAY = "Romba sathama irukku, phone pakkathula pesunga.";
 
-type Config = { stt: boolean; tts: boolean; llm: boolean; checkins: string };
+type Config = { stt: boolean; tts: boolean; llm: boolean };
+/** Sarvam (key set), Chrome's built-in speech (no key), or none (type instead). */
+type SpeechMode = "sarvam" | "browser" | "none";
+/** What the app needs from either listener. */
+type Listener = { paused: boolean; mode: "auto" | "hold"; held: boolean; stop(): void };
 type View =
   | { k: "home" }
+  | { k: "customers" }
+  | { k: "accuracy" }
   | { k: "customer"; id: string }
   | { k: "saved"; name?: string; whatsapp?: { phone: string; text: string }; practice?: boolean };
-type Prompt = { text: string; spoken: boolean } | undefined;
+type SheetState =
+  | { k: "order"; d: Delivery }
+  | { k: "fit"; customerId: string; orderId?: string; about: string }
+  | { k: "field"; f: FieldKey }
+  | { k: "discard" }
+  | { k: "gear" }
+  | null;
+
+/** A short buzz when a value is captured (phones that support it). */
+function buzz() {
+  try {
+    navigator.vibrate?.(25);
+  } catch {
+    /* not supported */
+  }
+}
 
 export default function App() {
   // Created after mount: the server render and the first client render must match (no IndexedDB on the server).
   const [repo, setRepo] = useState<Repo | null>(null);
   useEffect(() => setRepo(makeRepo(idbStore())), []);
   const [cfg, setCfg] = useState<Config | null>(null);
+  const [lang, setLang] = useState<LabelLang>("ta");
+  const [ready, setReady] = useState(false);
+  const [tour, setTour] = useState(false);
   const [st, setSt] = useState<EngineState>({ session: null });
   const stRef = useRef(st);
   stRef.current = st;
   const [view, setView] = useState<View>({ k: "home" });
   const [prompt, setPrompt] = useState<Prompt>();
-  const [sheet, setSheet] = useState<Delivery | "cancel" | null>(null);
+  const [sheet, setSheetState] = useState<SheetState>(null);
+  const sheetRef = useRef<SheetState>(null);
+  const setSheet = (x: SheetState) => {
+    sheetRef.current = x;
+    setSheetState(x);
+  };
   const [resume, setResume] = useState<Session | null>(null);
-  const [shop, setShop] = useState("");
-  const [qr, setQr] = useState("");
-  const [checkins, setCheckins] = useState<CheckIn[]>([]);
   const [today, setToday] = useState<Delivery[]>([]);
+  const [stats, setStats] = useState<HomeStats>({ today: 0, pending: 0, ready: 0 });
+  const [saved, setSaved] = useState(false);
   const [listening, setListening] = useState(false);
   const [talking, setTalking] = useState(false);
   const [noise, setNoise] = useState<{ levelDb: number; floorDb: number } | null>(null);
@@ -56,10 +88,21 @@ export default function App() {
   const lastMeter = useRef(0);
   const [debug, setDebug] = useState(false);
   const [typed, setTyped] = useState("");
-  const [online, setOnline] = useState(true);
+  const online = useOnline();
   const [installEvt, setInstallEvt] = useState<(Event & { prompt: () => void }) | null>(null);
   const [refresh, setRefresh] = useState(0);
-  const recRef = useRef<ChunkRecorder | null>(null);
+  const [dictating, setDictating] = useState(false);
+  const [heard, setHeard] = useState<string>();
+  const dictRef = useRef<Listener | null>(null);
+  const recRef = useRef<Listener | null>(null);
+  /** When the accuracy test is open, recognised text goes to it instead of the order. */
+  const sinkRef = useRef<((text: string) => void) | null>(null);
+  const [browserSpeech, setBrowserSpeech] = useState(false);
+  useEffect(() => setBrowserSpeech(webSpeechSupported()), []);
+  // No speech at all: the typed box is open by default so the whole flow can be tried by typing.
+  useEffect(() => {
+    if (cfg && !cfg.stt && !webSpeechSupported()) setDebug(true);
+  }, [cfg]);
   /** Bumped every time the mic starts or stops; audio from an older mic session is thrown away. */
   const micGen = useRef(0);
   /** Bumped for every reply; only the latest reply may un-pause the mic. */
@@ -76,64 +119,37 @@ export default function App() {
   useEffect(() => {
     if (!repo) return;
     (async () => {
-      let id = await repo.getMeta<string>("shopId");
-      if (!id) {
-        id = crypto.randomUUID();
-        await repo.setMeta("shopId", id);
-      }
-      setShop(id);
-      setQr(await QRCode.toDataURL(`${location.origin}/checkin?shop=${id}`, { margin: 1, width: 440 }));
+      // Screen language: Tamil by default; the old stacked "both" setting reads as Tamil.
+      const l = await repo.getMeta<string>("labelLang");
+      setLang(l === "en" ? "en" : "ta");
+      if (!(await repo.getMeta("tourDone"))) setTour(true); // first open goes straight to the tour
       const draft = await repo.getDraft();
       if (draft && draft.mode === "live") setResume(draft);
+      setReady(true);
     })();
-    fetch("/api/config").then((r) => r.json()).then(setCfg).catch(() => setCfg({ stt: false, tts: false, llm: false, checkins: "offline" }));
+    fetch("/api/config").then((r) => r.json()).then(setCfg).catch(() => setCfg({ stt: false, tts: false, llm: false }));
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") navigator.serviceWorker.register("/sw.js");
     const onBip = (e: Event) => {
       e.preventDefault();
       setInstallEvt(e as Event & { prompt: () => void });
     };
     window.addEventListener("beforeinstallprompt", onBip);
-    const net = () => setOnline(navigator.onLine);
-    net();
-    window.addEventListener("online", net);
-    window.addEventListener("offline", net);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", onBip);
-      window.removeEventListener("online", net);
-      window.removeEventListener("offline", net);
-    };
+    return () => window.removeEventListener("beforeinstallprompt", onBip);
   }, [repo]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en" : "ta";
+  }, [lang]);
 
   useEffect(() => {
     if (!repo) return;
     (async () => {
       const orders = await repo.ordersDueOn(toISO(new Date()));
       setToday(await Promise.all(orders.map(async (o) => ({ order: o, customer: await repo.getCustomer(o.customerId) }))));
+      const all = await repo.orders();
+      setStats({ today: orders.length, pending: all.filter((o) => o.status === "pending").length, ready: all.filter((o) => o.status === "ready").length });
     })();
   }, [repo, refresh, st.session]);
-
-  // Poll check-ins (the customer's phone posts them).
-  useEffect(() => {
-    if (!shop || !repo) return;
-    let stop = false;
-    const tick = async () => {
-      if (!navigator.onLine) return;
-      try {
-        const r = await fetch(`/api/checkin?shop=${shop}`);
-        const { checkins: list } = await r.json();
-        const consumed = await repo.consumedCheckins();
-        if (!stop) setCheckins((list ?? []).filter((c: CheckIn) => !consumed.includes(c.id)));
-      } catch {
-        /* offline */
-      }
-    };
-    tick();
-    const t = setInterval(tick, 4000);
-    return () => {
-      stop = true;
-      clearInterval(t);
-    };
-  }, [shop, repo, refresh]);
 
   /* ---------- speech ---------- */
   const say = useCallback(
@@ -153,6 +169,7 @@ export default function App() {
     [cfg],
   );
 
+  const stopMicRef = useRef<(() => void) | null>(null);
   const stopMic = useCallback(() => {
     micGen.current++; // drops chunks still in flight
     recRef.current?.stop();
@@ -162,6 +179,7 @@ export default function App() {
     setHolding(false);
     setNoise(null);
   }, []);
+  stopMicRef.current = stopMic;
 
   /* ---------- engine plumbing ---------- */
   const applyEffects = useCallback(
@@ -185,13 +203,26 @@ export default function App() {
   const commit = useCallback(
     async (r: Result) => {
       const before = stRef.current.session;
+      const after = r.state.session;
       setSt(r.state);
       stRef.current = r.state;
-      if (r.state.session?.mode === "live") await repo!.saveDraft(r.state.session); // autosave after every step
-      else if (!r.state.session) await repo!.clearDraft();
+      if (after?.mode === "live") {
+        await repo!.saveDraft(after); // autosave after every step
+        setSaved(true);
+      } else if (!after) {
+        await repo!.clearDraft();
+        setSaved(false);
+      }
+      // A value was captured: short buzz, and close the field sheet if it was this field.
+      if (before && after) {
+        const changed = (Object.keys(after.fields) as FieldKey[]).filter((f) => JSON.stringify(after.fields[f]) !== JSON.stringify(before.fields[f]));
+        if (changed.length) buzz();
+        const sh = sheetRef.current;
+        if (sh?.k === "field" && changed.includes(sh.f) && after.fields[sh.f]?.status === "ok") setSheet(null);
+      }
       setPrompt(r.say ? { text: r.say, spoken: true } : r.show ? { text: r.show, spoken: false } : undefined);
       await applyEffects(r.effects, before);
-      if (!r.state.session) stopMic();
+      if (!after) stopMic();
       void say(r.say); // only what needs the tailor is spoken
     },
     [repo, applyEffects, say, stopMic],
@@ -240,55 +271,80 @@ export default function App() {
   );
 
   /* ---------- mic ---------- */
+  const transcribe = async (blob: Blob): Promise<{ transcript?: string; error?: string }> => {
+    const fd = new FormData();
+    fd.append("audio", blob, "chunk.wav");
+    const r = await fetch("/api/stt", { method: "POST", body: fd });
+    return r.json();
+  };
+
+  const speech: SpeechMode = cfg?.stt ? "sarvam" : browserSpeech ? "browser" : "none";
+
+  /** Recognised text goes to the accuracy test when it is open, otherwise to the order. */
+  const deliver = useCallback((text: string) => (sinkRef.current ? sinkRef.current(text) : processText(text)), [processText]);
+
   const startMic = useCallback(async () => {
-    if (!cfg?.stt) return;
+    if (speech === "none") return;
     const gen = ++micGen.current;
-    const rec = new ChunkRecorder(
-      async (blob) => {
-        if (gen !== micGen.current) return; // mic was turned off: discard
-        const fd = new FormData();
-        fd.append("audio", blob, "chunk.wav");
-        try {
-          const r = await fetch("/api/stt", { method: "POST", body: fd });
-          const { transcript, error } = await r.json();
-          if (gen !== micGen.current) return; // turned off while this was being transcribed: discard
-          if (error) setPrompt({ text: `Speech error: ${error}`, spoken: false });
-          else processText(transcript ?? "");
-        } catch {
-          if (gen === micGen.current) setPrompt({ text: "Network illa – debug box-la type pannunga.", spoken: false });
-        }
-      },
-      (t) => setTalking(t),
-      {
-        onLevel: (l) => {
-          const now = performance.now();
-          if (now - lastMeter.current < 150) return;
-          lastMeter.current = now;
-          setNoise({ levelDb: l.levelDb, floorDb: l.floorDb });
+    let rec: Listener & { start(): Promise<void> };
+    if (speech === "browser") {
+      // No Sarvam key: Chrome's built-in recogniser, lang ta-IN.
+      rec = new BrowserRecognizer(
+        (text) => {
+          if (gen === micGen.current) deliver(text);
         },
-        onNoisy: () => {
+        (t) => setTalking(t),
+        (err) => {
           if (gen !== micGen.current) return;
-          setMicMode("hold");
-          if (recRef.current) recRef.current.mode = "hold";
-          setPrompt({ text: NOISY_SAY, spoken: true });
-          void say(NOISY_SAY);
+          setPrompt({ text: err === "network" ? "Chrome speech needs internet – type instead." : "Mic permission illa.", spoken: false });
+          stopMicRef.current?.();
         },
-      },
-    );
-    rec.mode = micModeRef.current;
+      );
+    } else {
+      rec = new ChunkRecorder(
+        async (blob) => {
+          if (gen !== micGen.current) return; // mic was turned off: discard
+          try {
+            const { transcript, error } = await transcribe(blob);
+            if (gen !== micGen.current) return; // turned off while this was being transcribed: discard
+            if (error) setPrompt({ text: `Speech error: ${error}`, spoken: false });
+            else deliver(transcript ?? "");
+          } catch {
+            if (gen === micGen.current) setPrompt({ text: "Network illa – tap a field to type.", spoken: false });
+          }
+        },
+        (t) => setTalking(t),
+        {
+          onLevel: (l) => {
+            const now = performance.now();
+            if (now - lastMeter.current < 150) return;
+            lastMeter.current = now;
+            setNoise({ levelDb: l.levelDb, floorDb: l.floorDb });
+          },
+          onNoisy: () => {
+            if (gen !== micGen.current) return;
+            setMicMode("hold");
+            if (recRef.current) recRef.current.mode = "hold";
+            setPrompt({ text: NOISY_SAY, spoken: true });
+            void say(NOISY_SAY);
+          },
+        },
+      );
+      rec.mode = micModeRef.current;
+    }
     rec.paused = true; // until the start beep has played
     recRef.current = rec;
     try {
       await rec.start();
       if (gen !== micGen.current) return rec.stop();
       setListening(true);
-      await beep(); // no speech: a short beep and the mic turns green
+      await beep(); // no speech: a short beep and the mic changes to "Listening"
       if (gen === micGen.current) rec.paused = speakingNow.current;
     } catch {
       if (recRef.current === rec) recRef.current = null;
       setPrompt({ text: "Mic permission illa.", spoken: false });
     }
-  }, [cfg, processText, say]);
+  }, [speech, deliver, say]);
 
   async function micTap() {
     if (listening) {
@@ -329,16 +385,46 @@ export default function App() {
     setHolding(false);
   }
 
-  /* ---------- order actions ---------- */
+  /** Fit note by voice: one utterance, then stop. */
+  async function dictate() {
+    if (dictRef.current) {
+      dictRef.current.stop();
+      dictRef.current = null;
+      return setDictating(false);
+    }
+    const done = (text?: string) => {
+      rec.stop();
+      dictRef.current = null;
+      setDictating(false);
+      if (text) setHeard(text);
+    };
+    const rec: Listener & { start(): Promise<void> } =
+      speech === "browser"
+        ? new BrowserRecognizer((text) => done(text), undefined, () => done())
+        : new ChunkRecorder(async (blob) => {
+            try {
+              const { transcript } = await transcribe(blob);
+              done(transcript);
+            } catch {
+              done(); // offline: type instead
+            }
+          });
+    dictRef.current = rec;
+    setDictating(true);
+    try {
+      await rec.start();
+      await beep();
+    } catch {
+      dictRef.current = null;
+      setDictating(false);
+    }
+  }
+
+  /* ---------- actions ---------- */
   async function newOrder(mode: "live" | "practice" = "live") {
     setView({ k: "home" });
     setResume(null);
     await run(() => startSession(ctx(), undefined, mode));
-  }
-  async function takeCheckin(c: CheckIn) {
-    await run(() => attachCheckin(stRef.current, c, ctx()));
-    fetch(`/api/checkin?shop=${shop}&id=${c.id}`, { method: "DELETE" }).catch(() => {});
-    setCheckins((l) => l.filter((x) => x.id !== c.id));
   }
   async function discardOrder() {
     setSheet(null);
@@ -356,27 +442,68 @@ export default function App() {
     setView({ k: "home" });
     await run(() => startForCustomer(ctx(), id, reuse));
   }
-  async function markDelivery(d: Delivery, status: "ready" | "delivered") {
-    const o = { ...d.order, status, synced: false };
+  async function markOrder(d: Delivery, status: "ready" | "delivered") {
+    const o: Order = { ...d.order, status, synced: false };
     await repo!.saveOrder(o);
-    setSheet(status === "ready" ? { ...d, order: o } : null);
+    setSheet(status === "ready" ? { k: "order", d: { ...d, order: o } } : null);
     setRefresh((x) => x + 1);
+  }
+  function openFitNote(customerId: string, o?: Order) {
+    setHeard(undefined);
+    const about = o ? `${o.garment}${o.fabric ? ` · ${o.fabric}` : ""} · ${o.deliveryDate}` : "";
+    setSheet({ k: "fit", customerId, orderId: o?.id, about });
+  }
+  async function saveFitNote(text: string) {
+    const sh = sheetRef.current;
+    if (sh?.k !== "fit") return;
+    await addFitNote(ctx(), sh.customerId, text, sh.orderId);
+    setSheet(null);
+    setRefresh((x) => x + 1);
+  }
+  function openField(f: FieldKey) {
+    setSheet({ k: "field", f });
+    if ((NUMERIC_FIELDS as readonly string[]).includes(f)) run(() => focusField(stRef.current, f as NumericField));
+  }
+  function closeField() {
+    setSheet(null);
+    run(() => focusField(stRef.current, null));
+  }
+  /** The top-bar switch: all screen labels change at once. */
+  function pickLang(l: LabelLang) {
+    setLang(l);
+    void repo?.setMeta("labelLang", l);
+  }
+  async function endTour(practice: boolean) {
+    setTour(false);
+    await repo!.setMeta("tourDone", true);
+    if (practice) await newOrder("practice");
   }
 
   /* ---------- render ---------- */
   const s = st.session;
   const orderScreen = s ? (customerStep(s) ? "customer" : !s.garmentChosen ? "garment" : s.stage ?? "measure") : null;
-  const micChip = <MicChip on={listening} enabled={!!cfg?.stt && online} onClick={() => (listening ? stopMic() : micTap())} />;
+  const status = <Status saved={!!s && saved} online={online} />;
+  const micEnabled = speech !== "none" && online;
+  const speechNote =
+    speech === "browser" ? (
+      <p className="speechnote">{Icon.info(16)} <L ta="டெமோ: சாதாரண பேச்சு (Sarvam key இல்லை)" en="Demo mode: basic speech (no Sarvam key)" /></p>
+    ) : speech === "none" && cfg ? (
+      <p className="speechnote warn">{Icon.info(16)} <L ta="பேச்சு key இல்லை — கீழே டைப் செய்யுங்கள்" en="Speech key not set — type what you'd say below" /></p>
+    ) : null;
+  // Tab bar on the top-level screens; an order in progress is a full-screen flow with its own back button.
+  const tabs = !s && (view.k === "home" || view.k === "customers" || view.k === "customer");
+  const mic = <MicToggle on={listening} enabled={micEnabled} onClick={() => (listening ? stopMic() : micTap())} />;
+  const waFor = (d: Delivery) => (d.order.status === "ready" && d.customer?.whatsappConsent && d.customer.phone ? waLink(d.customer.phone, readyMessage(d.order)) : undefined);
 
   const debugPanel = (
     <div className="debug">
-      <button className="btn link" style={{ justifySelf: "start" }} onClick={() => setDebug((x) => !x)} aria-expanded={debug}>
-        {debug ? "▾" : "▸"} Debug: type transcript
+      <button className="textbtn small" onClick={() => setDebug((x) => !x)} aria-expanded={debug}>
+        {debug ? "▾" : "▸"} <L ta="சொல்வதை டைப் செய்யுங்கள்" en="Type what you'd say" />
       </button>
       {debug && s && (
         <>
           <form className="row" onSubmit={(e) => { e.preventDefault(); const t = typed; setTyped(""); if (t.trim()) processText(t); }}>
-            <input id="typed" className="input" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="chest 34 arai, waist 28…" autoComplete="off" aria-label="Type transcript" />
+            <input id="typed" className="input" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="chest 34 arai, waist 28…" autoComplete="off" aria-label="Type what you'd say" />
             <button className="btn primary" type="submit" disabled={!typed.trim()}>Send</button>
           </form>
           <div className="log">
@@ -388,7 +515,7 @@ export default function App() {
                   ))}
                 </tbody></table>
               ) : (
-                <div key={i} className={l.kind}>{l.kind === "said" ? "🔊 " : l.kind === "note" ? "ℹ︎ " : l.kind === "ignored" ? "· " : "🎤 "}{l.text}</div>
+                <div key={i} className={l.kind}>{l.kind === "said" ? "said: " : l.kind === "note" ? "shown: " : l.kind === "ignored" ? "ignored: " : "heard: "}{l.text}</div>
               ),
             )}
           </div>
@@ -397,35 +524,33 @@ export default function App() {
     </div>
   );
 
-  let body: React.ReactNode;
-  if (s && orderScreen === "customer") {
+  let body: React.ReactNode = null;
+  if (!ready || !repo) body = null;
+  else if (s && orderScreen === "customer") {
     body = (
       <CustomerScreen
-        key={customerStep(s)}
+        key={s.id}
         session={s}
-        step={customerStep(s)!}
-        repo={repo!}
-        qr={qr}
-        checkins={checkins}
-        prompt={prompt?.text}
-        onCheckin={takeCheckin}
-        onName={(n) => processText(n)}
-        onPhone={(d) => run(() => setPhone(stRef.current, d, ctx()))}
+        repo={repo}
+        prompt={prompt}
+        status={status}
         onPick={(id) => run(() => chooseCustomer(stRef.current, id, ctx()))}
-        onNew={() => run(() => newCustomer(stRef.current))}
-        onChangeName={() => run(() => resetCustomer(stRef.current))}
+        onNext={(c) => run(() => setNewCustomer(stRef.current, c, ctx()))}
         onBack={discardOrder}
       />
     );
   } else if (s && orderScreen === "garment") {
-    body = <GarmentScreen name={s.customerName} onPick={(g) => run(() => chooseGarment(stRef.current, g))} onBack={() => run(() => resetCustomer(stRef.current))} />;
+    body = <GarmentScreen name={s.customerName} status={status} onPick={(g) => run(() => chooseGarment(stRef.current, g))} onBack={() => run(() => resetCustomer(stRef.current))} />;
   } else if (s && orderScreen === "measure") {
     body = (
       <MeasureScreen
         session={s}
         prompt={prompt}
+        status={status}
         onBack={() => run(() => backToGarment(stRef.current))}
-        onCancel={() => setSheet("cancel")}
+        onEdit={openField}
+        note={speechNote}
+        onDiscard={() => setSheet({ k: "discard" })}
         debug={debugPanel}
         dock={
           <MicDock
@@ -433,18 +558,17 @@ export default function App() {
             talking={talking}
             holding={holding}
             mode={micMode}
-            enabled={!!cfg?.stt && online}
+            enabled={micEnabled}
+            canHold={speech === "sarvam"}
+            canUndo={!!s.undo?.length}
             noise={noise}
             onMic={micTap}
             onHoldStart={holdStart}
             onHoldEnd={holdEnd}
             onMode={setMode}
             onMicOff={stopMic}
-            action={
-              <button className="btn block" onClick={() => run(() => proceed(stRef.current, ctx()))}>
-                <L ta="அடுத்து" en="Next: order details" />
-              </button>
-            }
+            onUndo={() => run(() => undo(stRef.current))}
+            onNext={() => run(() => proceed(stRef.current, ctx()))}
           />
         }
       />
@@ -454,7 +578,8 @@ export default function App() {
       <DetailsScreen
         session={s}
         prompt={prompt}
-        micChip={micChip}
+        status={status}
+        mic={mic}
         onBack={() => run(() => setStage(stRef.current, "measure"))}
         onChange={(d) => run(() => setOrderDetails(stRef.current, d))}
         onNext={() => run(() => proceed(stRef.current, ctx()))}
@@ -465,7 +590,8 @@ export default function App() {
       <ReviewScreen
         session={s}
         prompt={prompt}
-        micChip={micChip}
+        status={status}
+        mic={mic}
         onSave={() => run(() => confirmSave(stRef.current, ctx()))}
         onEditMeasure={() => run(() => setStage(stRef.current, "measure"))}
         onEditDetails={() => run(() => setStage(stRef.current, "details"))}
@@ -481,79 +607,113 @@ export default function App() {
         onHome={() => setView({ k: "home" })}
       />
     );
+  } else if (view.k === "accuracy") {
+    body = (
+      <AccuracyTest
+        repo={repo}
+        engine={speech === "sarvam" ? "Sarvam (saaras)" : speech === "browser" ? "Chrome Web Speech (ta-IN)" : "None (typed)"}
+        mic={mic}
+        listening={listening}
+        register={(fn) => (sinkRef.current = fn)}
+        onBack={() => { stopMic(); setView({ k: "home" }); }}
+      />
+    );
+  } else if (view.k === "customers") {
+    body = <CustomersScreen repo={repo} status={status} onPick={(id) => setView({ k: "customer", id })} />;
   } else if (view.k === "customer") {
     body = (
       <CustomerView
-        repo={repo!}
+        repo={repo}
         id={view.id}
-        onBack={() => setView({ k: "home" })}
-        onChange={() => setRefresh((x) => x + 1)}
+        refresh={refresh}
+        status={status}
+        onBack={() => setView({ k: "customers" })}
+        onOrder={(o: Order, c: Customer) => setSheet({ k: "order", d: { order: o, customer: c } })}
+        onFitNote={(c: Customer) => openFitNote(c.id)}
         onSameOrder={() => fromCustomerPage(view.id, true)}
         onRemeasure={() => fromCustomerPage(view.id, false)}
       />
     );
-  } else if (repo) {
+  } else {
     body = (
       <Home
         repo={repo}
         today={today}
+        stats={stats}
+        note={speechNote}
         resume={resume}
+        status={status}
         onResume={continueDraft}
-        onNewOrder={() => newOrder()}
-        onDelivery={(d) => setSheet(d)}
+        onDelivery={(d) => setSheet({ k: "order", d })}
         onCustomer={(id) => setView({ k: "customer", id })}
-        onPractice={() => newOrder("practice")}
         install={installEvt ? () => { installEvt.prompt(); setInstallEvt(null); } : undefined}
-        online={online}
       />
     );
   }
 
   return (
-    <main className="wrap">
-      {body}
-      {sheet && (
-        <div className="modal" onClick={() => setSheet(null)}>
-          <div className="sheet" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
-            {sheet === "cancel" ? (
-              <>
-                <h2><L ta="இந்த ஆர்டரை நீக்கவா?" en="Discard this order?" /></h2>
-                <p className="muted">Measurements taken so far will be lost.</p>
-                <button className="btn primary block" style={{ background: "var(--danger)", borderColor: "var(--danger)" }} onClick={discardOrder}><L ta="ஆம், நீக்கு" en="Yes, discard" /></button>
-                <button className="btn block" onClick={() => setSheet(null)}><L ta="வேண்டாம்" en="No, keep measuring" /></button>
-              </>
-            ) : (
-              <DeliverySheet d={sheet} onMark={markDelivery} onClose={() => setSheet(null)} />
-            )}
-          </div>
-        </div>
-      )}
-    </main>
-  );
-}
-
-function DeliverySheet({ d, onMark, onClose }: { d: Delivery; onMark: (d: Delivery, s: "ready" | "delivered") => void; onClose: () => void }) {
-  const c = d.customer;
-  const canWa = d.order.status === "ready" && c?.whatsappConsent && c.phone;
-  return (
-    <>
-      <div className="row between">
-        <h2>{c?.name ?? "?"} · {d.order.garment}</h2>
-        <StatusPill s={d.order.status} />
+    <LangContext.Provider value={lang}>
+    <ChromeContext.Provider value={{ setLang: pickLang, onSettings: () => setSheet({ k: "gear" }) }}>
+    <div className="app">
+      <div className="scroll" id="scroll">
+        <main key={orderScreen ?? view.k} className={`wrap ${tabs ? "withtabs" : ""}`}>{body}</main>
       </div>
-      <p className="muted">Balance ₹{d.order.balance}</p>
-      {d.order.status === "pending" && (
-        <button className="btn primary block" style={{ minHeight: 72 }} onClick={() => onMark(d, "ready")}><L ta="தயார்" en="Mark ready" /></button>
+      {tabs && (
+        <nav className="tabs" aria-label={lang === "en" ? "Sections" : "பகுதிகள்"}>
+          <button className={view.k === "home" ? "on" : ""} aria-current={view.k === "home" ? "page" : undefined} onClick={() => setView({ k: "home" })}>
+            {Icon.home(25)}<L ta="முகப்பு" en="Home" />
+          </button>
+          <button className="fab" onClick={() => newOrder()} data-tour="new-order">
+            <span className="fabcore">{Icon.plus(30)}</span><L ta="புதிய ஆர்டர்" en="New order" />
+          </button>
+          <button className={view.k === "customers" || view.k === "customer" ? "on" : ""} aria-current={view.k === "customers" ? "page" : undefined} onClick={() => setView({ k: "customers" })}>
+            {Icon.people(25)}<L ta="வாடிக்கையாளர்" en="Customers" />
+          </button>
+        </nav>
       )}
-      {canWa && (
-        <a className="btn go block" style={{ minHeight: 72 }} href={waLink(c!.phone!, readyMessage(d.order))} target="_blank" rel="noreferrer">
-          <L ta="WhatsApp-ல் சொல்லு" en="Tell her on WhatsApp" />
-        </a>
-      )}
-      {d.order.status !== "delivered" && (
-        <button className="btn block" style={{ minHeight: 64 }} onClick={() => onMark(d, "delivered")}><L ta="கொடுத்தாச்சு" en="Mark delivered" /></button>
-      )}
-      <button className="btn ghost block" onClick={onClose}>Close</button>
-    </>
+        {sheet?.k === "order" && (
+          <OrderSheet
+            d={sheet.d}
+            waHref={waFor(sheet.d)}
+            onMark={(x) => markOrder(sheet.d, x)}
+            onFitNote={() => openFitNote(sheet.d.order.customerId, sheet.d.order)}
+            onClose={() => setSheet(null)}
+          />
+        )}
+        {sheet?.k === "fit" && (
+          <FitNoteSheet
+            about={sheet.about}
+            canSpeak={micEnabled}
+            dictating={dictating}
+            onDictate={dictate}
+            heard={heard}
+            onSave={saveFitNote}
+            onClose={() => { dictRef.current?.stop(); dictRef.current = null; setDictating(false); setSheet(null); }}
+          />
+        )}
+        {sheet?.k === "field" && s && (
+          <FieldSheet f={sheet.f} s={s} listening={listening} onSave={(v) => { setSheet(null); run(() => setFieldValue(stRef.current, sheet.f, v, ctx())); }} onClose={closeField} />
+        )}
+        {sheet?.k === "discard" && (
+          <Sheet title={<L ta="இந்த ஆர்டரை நீக்கவா?" en="Discard this order?" />} onClose={() => setSheet(null)}>
+            <p className="quiet"><L ta="எடுத்த அளவுகள் போய்விடும்." en="Measurements taken so far will be lost." /></p>
+            <button className="btn primary block" onClick={discardOrder}><L ta="ஆம், நீக்கு" en="Yes, discard" /></button>
+            <button className="textbtn center-self" onClick={() => setSheet(null)}><L ta="வேண்டாம்" en="No, keep measuring" /></button>
+          </Sheet>
+        )}
+        {sheet?.k === "gear" && (
+          <GearSheet
+            busy={!!s}
+            onClose={() => setSheet(null)}
+            onPractice={() => { setSheet(null); stopMic(); newOrder("practice"); }}
+            onTour={() => { setSheet(null); if (!s) { setView({ k: "home" }); setTour(true); } }}
+            onAccuracy={() => { setSheet(null); stopMic(); setView({ k: "accuracy" }); }}
+            note={speechNote}
+          />
+        )}
+        {tour && view.k === "home" && !s && ready && <Tour onDone={() => endTour(true)} onSkip={() => endTour(false)} />}
+    </div>
+    </ChromeContext.Provider>
+    </LangContext.Provider>
   );
 }

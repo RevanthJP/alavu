@@ -17,6 +17,9 @@ const TA_EXACT: Record<string, number> = {
   pathinezhu: 17, padhinezhu: 17, pathinettu: 18, padhinettu: 18, pathonbathu: 19, patthonbathu: 19,
   nooru: 100, nuru: 100, irunooru: 200, munnooru: 300, naanooru: 400, ainooru: 500, ainnooru: 500, ainuru: 500, arunooru: 600,
   ezhunooru: 700, ennooru: 800, tholaayiram: 900,
+  // Spellings Sarvam returned for real (synthetic Tamil voice) test audio, Nov 2026:
+  padhinaangu: 14, pathinaangu: 14, padhinaindhu: 15, pathinaindhu: 15,
+  padhinondru: 11, pathinondru: 11, padhinmoondru: 13, pathinmoondru: 13, patha: 10,
 };
 
 // Tamil tens have many spellings; match by prefix.
@@ -62,12 +65,27 @@ const FRACTIONS: [string[], number][] = [
 function wordValue(tok: string): number | null {
   if (tok in EN_SMALL) return EN_SMALL[tok];
   if (tok in TA_EXACT) return TA_EXACT[tok];
-  for (const [re, v] of TA_TENS) if (re.test(tok)) return v;
+  for (const [re, v] of TA_TENS) {
+    const m = re.exec(tok);
+    if (!m) continue;
+    // Tens and unit written as one word ("muppathinaalu" = 34, "irubathiettu" = 28), as Sarvam often returns.
+    const rest = tok.slice(m[0].length).replace(/^[iu]/, "");
+    const unit = rest && rest in TA_EXACT && TA_EXACT[rest] < 10 ? TA_EXACT[rest] : 0;
+    return v + unit;
+  }
   return null;
 }
 
+/** A number and "arai" written as one word ("ezharaai" = 7.5), as Sarvam often returns. */
+function fusedHalf(tok: string): number | null {
+  const m = /^(.+?)(araai|arai)$/.exec(tok);
+  if (!m) return null;
+  const v = wordValue(m[1]) ?? wordValue(m[1] + "u");
+  return v !== null && v % 1 === 0 ? v + 0.5 : null;
+}
+
 export function isNumberWord(tok: string): boolean {
-  return /^\d+(\.\d+)?$/.test(tok) || wordValue(tok) !== null || HUNDRED.has(tok) || THOUSAND.has(tok);
+  return /^\d+(\.\d+)?$/.test(tok) || wordValue(tok) !== null || fusedHalf(tok) !== null || HUNDRED.has(tok) || THOUSAND.has(tok);
 }
 
 function matchFraction(tokens: string[], i: number): { value: number; len: number } | null {
@@ -130,6 +148,13 @@ export function parseNumberAt(tokens: string[], i: number): ParsedNumber | null 
         j += 2;
         break;
       }
+    }
+    const half = !any ? fusedHalf(t) : null;
+    if (half !== null) {
+      current = half;
+      any = true;
+      j++;
+      break;
     }
     const v = wordValue(t);
     if (v !== null) {

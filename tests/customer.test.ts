@@ -21,14 +21,16 @@ function setup() {
 }
 
 describe("customer first (change 1)", () => {
-  it("option A: a QR check-in is attached automatically and measuring starts at once", async () => {
+  it("typed name, phone and WhatsApp consent set the customer at once; the record (with consent) is saved with the order", async () => {
     const t = setup();
-    const r = await t.run(startSession(t.ctx, { id: "q1", name: "Priya", phone: "9876543210", consent: true, at: "" }));
+    const r = await t.run(startSession(t.ctx, { name: "Priya", phone: "9876543210", consent: true }));
     expect(r.say).toBeUndefined();
     expect(customerStep(t.s)).toBeUndefined();
+    expect(await t.repo.customers()).toEqual([]); // nothing stored until the order is saved
+    await t.say(`${CORE}, delivery Friday, total 900`);
+    await t.say("mudinjichu");
+    await t.say("sari");
     expect((await t.repo.customers())[0]).toMatchObject({ name: "Priya", phone: "9876543210", whatsappConsent: true });
-    await t.say("chest 34");
-    expect(t.s.fields.chest?.value).toBe(34);
   });
 
   it("option B: asks the name; measurements before a customer is set are not taken", async () => {

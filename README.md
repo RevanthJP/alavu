@@ -1,40 +1,94 @@
 # Alavu · அளவு
 
-A voice measurement book for neighbourhood tailors. It's a PWA (Next.js + TypeScript) that can be deployed to Vercel.
+**A voice assistant for neighbourhood tailors.** Theme: *Livelihoods and small business.*
 
-## Run
+A tailor in Tamil Nadu takes a blouse measurement with a tape in both hands and calls the numbers out
+in Tanglish: "chest 34 arai, waist 28, illa 29". Today those numbers go into a paper notebook that gets
+lost, smudged or misread. Alavu listens, fills in the measurement card, asks only when something sounds
+wrong ("Shoulder 140-aa? Romba adhigama irukku. 14-aa?"), takes the delivery date and money, and sends the
+customer their order on WhatsApp. Everything is stored on the phone and works offline; only speech uses
+the internet.
+
+## Run it (one command)
 
 ```bash
-npm install
-cp .env.example .env   # fill in keys you have; everything is optional
-npm test               # parser + engine tests
-npm run build && npm start
+docker compose up --build
 ```
 
-Use `npm run build && npm start` to test install and offline use, because the service worker only registers in a production build.
+Then open **http://localhost:3000 in Chrome**. No `.env` and no API keys are needed.
 
-## Keys (`.env`, git-ignored)
+Without Docker: `npm ci && npm run build && npm start` (Node 22), then open http://localhost:3000.
 
-| Key | Without it |
-|---|---|
-| `SARVAM_API_KEY` | Mic shows "Speech not configured"; use the "Type transcript" box. Voice replies use the browser's Tamil voice. |
-| `ANTHROPIC_API_KEY` | No AI fallback; only the on-device Tanglish rules are used. |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Check-ins are kept in server memory (works in `next start`, not reliable on Vercel). Run `supabase/migrations/001_checkins.sql` first. |
+## What works without any keys
+
+| | With no keys | With `SARVAM_API_KEY` |
+|---|---|---|
+| Speech to text | Chrome's built-in speech recognition (`ta-IN`). The app shows "Demo mode: basic speech (no Sarvam key)". | Sarvam `saaras` (Tanglish), with noise handling and hold-to-talk |
+| Spoken replies | The browser's own voice (`speechSynthesis`) | Sarvam `bulbul` Tamil voice |
+| Typing | The **Type what you'd say** box on the Measure screen always works. If the browser has no speech at all, it opens by default and the app says "Speech key not set". | Same |
+| Everything else | Customers, orders, measurements, fit notes, deliveries, WhatsApp messages: all on the phone (IndexedDB) | Same |
+
+Chrome's recogniser needs internet and a microphone permission. Firefox and Safari have no Tamil speech
+recognition, so use the typed box there.
+
+## Try this (about two minutes)
+
+1. Skip or follow the short tour, then tap the round **+ (புதிய ஆர்டர் / New order)** button.
+   Use the **தமிழ் | English** switch at the top for English labels.
+2. Type a name (e.g. *Meena*) and a 10-digit mobile number on the pad (e.g. *98765 43210*), tick
+   "Send on WhatsApp?" if you like, tap **Next**, then **Blouse**.
+3. Tap the mic and say, or open **Type what you'd say** and type:
+   - `chest 34 arai, waist 28, illa 29` → chest 34½, waist 29 (the correction wins)
+   - `length 15, shoulder 140` → Alavu asks "Shoulder 140-aa? … 14-aa?"; answer `aamaa`
+   - `sleeve 10 mukkal, boat neck, cotton`
+   - `thappu` undoes the last change; tap any field to type a value instead
+   - `mudinjichu` (done)
+4. On **Order details** pick *Friday*, total `1500`, advance `500`; then **Next** and **Save** (or say `sari`).
+5. The saved screen shows the WhatsApp message. Back on Home the order is in today's deliveries or the
+   customer's page, where you can mark it ready or add a fit note ("waist arai inch loose").
+
+Tamil script works too: `செஸ்ட் முப்பத்தி நான்கு அரை` is chest 34½.
+
+## Keys (optional, in `.env`, never committed)
+
+Copy `.env.example` to `.env` and fill in what you have. Placeholder values count as "not set".
+
+| Variable | What it does | Without it |
+|---|---|---|
+| `SARVAM_API_KEY` | Sarvam speech-to-text and Tamil voice | Chrome speech + browser voice, or typing |
+| `SARVAM_STT_MODEL`, `SARVAM_STT_MODE`, `SARVAM_TTS_MODEL`, `SARVAM_TTS_SPEAKER` | Sarvam model choices | Defaults: `saaras:v4`, `translit`, `bulbul:v3`, `kavitha` |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Optional: Claude reads a sentence the on-device parser could not | Only the on-device Tanglish parser is used |
+
+## Measuring recognition accuracy
+
+Gear (⚙) → **Accuracy test** shows 20 realistic lines one at a time (fractions, corrections, Tamil and
+English numbers, commands), records what the active speech engine heard, and reports how many fields came
+out right. Choose *Quiet* or *Background noise* before starting; copy the report at the end. The script
+and scorer are in `lib/accuracy.ts`.
 
 ## How it fits together
 
-- `lib/parse.ts`: Tanglish rules that turn a transcript into events (numbers, kaal/arai/mukkal, corrections, dates, commands). They run on the phone, so they work offline.
-- `lib/engine.ts`: the session state machine (check-in, draft, ambiguity and range checks, the save checklist, confirmation, saving, recall, trial notes, ready). It is pure and tested in `tests/`.
-- `lib/recorder.ts`: the mic. It captures raw audio with 300 ms of pre-roll, cuts a chunk at each pause, and uploads 16 kHz WAV (Sarvam rejects the WebM/Opus that phone browsers record).
-- `lib/repo.ts` + `lib/idb.ts`: IndexedDB storage. The draft is autosaved after every utterance.
-- `app/api/*`: Sarvam speech-to-text and text-to-speech, the Claude fallback extractor (`/api/extract`, proposes JSON that the app re-validates), and the check-in relay.
+- `lib/parse.ts`, `lib/numbers.ts`, `lib/tamil.ts`: the on-device parser. Tanglish and Tamil-script words,
+  Tamil and English numbers, kaal/arai/mukkal, corrections ("illa"), dates and commands become events.
+- `lib/engine.ts`: the order state machine: customer, garment, measure, details, review, save; range
+  checks with the ÷10 suggestion; required fields; undo; fit notes. Pure and tested.
+- `lib/recorder.ts` + `lib/vad.ts`: the Sarvam mic path (voice activity detection, echo pause, noise meter).
+  `lib/webspeech.ts`: the no-key Chrome fallback with the same pause/stop behaviour.
+- `lib/repo.ts` + `lib/idb.ts`: IndexedDB storage; the open order is autosaved after every step.
+- `app/api/*`: Sarvam speech-to-text and text-to-speech, the optional Claude extractor, and `/api/config`.
+- `components/`: the screens.
 
-## Valid ranges (inches), outside of which a value is flagged yellow
+Tests: `npm test` (parser, engine, Tamil script, accuracy scorer, contrast, no-key mode).
+
+## Valid ranges (inches)
+
+Values outside these are flagged with a "?" and the word "Check"; core fields (chest, waist, shoulder,
+length, sleeve length) must be filled before saving.
 
 | Field | Min | Max |
 |---|---|---|
 | Length | 10 | 26 |
-| Chest | 20 | 60 (from spec) |
+| Chest | 20 | 60 |
 | Waist | 18 | 60 |
 | Shoulder | 10 | 20 |
 | Sleeve length | 2 | 25 |

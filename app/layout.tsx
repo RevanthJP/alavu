@@ -13,16 +13,17 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#7a1f3d" },
-    { media: "(prefers-color-scheme: dark)", color: "#17130f" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f2f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover", // full-height screens; safe areas handled in CSS
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ta" className={`${ta.variable} ${en.variable}`}>
+    <html lang="ta" data-accent="teal" className={`${ta.variable} ${en.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

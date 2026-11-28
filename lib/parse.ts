@@ -1,6 +1,7 @@
 // Deterministic Tanglish parser: transcript -> ordered events. Runs on-device (works offline).
 import { parseDateAt, isDateStartWord } from "./dates";
 import { parseNumberAt } from "./numbers";
+import { tamilToRoman } from "./tamil";
 import { NumericField, Target, TextField } from "./types";
 
 export type ParseEvent =
@@ -15,6 +16,8 @@ export type ParseEvent =
   | { t: "no" }
   | { t: "cancel" }
   | { t: "skip" }
+  /** "thappu": undo the last change. */
+  | { t: "undo" }
   | { t: "same"; field?: NumericField }
   /** A fraction said on its own ("arai") with no field before it in this utterance. */
   | { t: "fraction"; value: number };
@@ -33,6 +36,7 @@ type Kind =
   | { k: "yes" }
   | { k: "cancel" }
   | { k: "skip" }
+  | { k: "undo" }
   | { k: "same" }
   | { k: "delivery" }
   | { k: "note" }
@@ -46,7 +50,7 @@ const add = (phrases: string[], kind: Kind) => phrases.forEach((p) => P.push([p,
 
 add(["blouse length", "full length", "length", "neelam", "height"], { k: "field", v: "length" });
 add(["chest round", "chest", "bust", "maarbu", "marbu"], { k: "field", v: "chest" });
-add(["waist round", "waist", "idupu", "iduppu"], { k: "field", v: "waist" });
+add(["waist round", "waist", "idupu", "iduppu", "waste", "iruppu"], { k: "field", v: "waist" }); // "waste", "iruppu": Sarvam's spellings in testing
 add(["shoulder", "tholpattai", "thol"], { k: "field", v: "shoulder" });
 add(["sleeve length", "kai neelam", "sleeve", "sleeves", "kai"], { k: "field", v: "sleeveLength" });
 add(["sleeve round", "arm round", "kai suthu", "kai round", "sleeve width", "bicep"], { k: "field", v: "sleeveRound" });
@@ -89,6 +93,7 @@ add(["mudinjichu", "mudinjuchu", "mudinjiduchu", "mudinjidichu", "mudinjiruchu",
 add(["sari", "seri", "correct", "aamaa", "aama", "ama", "aam", "yes", "yeah"], { k: "yes" });
 add(["vidunga", "vidungo", "viduga", "vidu", "vittudunga", "vittudu", "skip", "leave it", "blank"], { k: "skip" });
 add(["pazhaya alavu", "pazhaiya alavu", "palaya alavu", "pazhaya", "pazhaiya", "palaya", "old measurement", "old alavu", "same"], { k: "same" });
+add(["thappu", "undo"], { k: "undo" }); // only the word the shop asked for; no guessed variants
 add(["venaam", "vendam", "venam", "vendaam", "cancel"], { k: "cancel" });
 add(["delivery", "deliver", "kudukkanum", "trial date"], { k: "delivery" });
 add(["advance", "munpanam", "adv", "paid"], { k: "money", v: "advance" });
@@ -106,7 +111,7 @@ const PHRASES = P.map(([p, kind]) => ({ words: p.split(" "), kind })).sort((a, b
 export const VOCAB = new Set(P.flatMap(([p]) => p.split(" ")));
 
 export function tokenize(text: string): string[] {
-  return text
+  return tamilToRoman(text) // Tamil script (Chrome's ta-IN recogniser, or typed Tamil) -> the romanised words below
     .toLowerCase()
     .replace(/₹\s*/g, " ")
     .replace(/(\d{4})[-_](\d{2})[-_](\d{2})/g, "$1_$2_$3")
@@ -262,6 +267,9 @@ export function parseUtterance(text: string, today: Date): ParseResult {
         break;
       case "skip":
         events.push({ t: "skip" });
+        break;
+      case "undo":
+        events.push({ t: "undo" });
         break;
       case "same":
         events.push(cur && cur !== "advance" && cur !== "total" ? { t: "same", field: cur } : { t: "same" });

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { handle, startSession, EngineState, Ctx, Result } from "@/lib/engine";
 import { makeRepo, memoryStore } from "@/lib/repo";
-import type { CheckIn } from "@/lib/types";
+import type { NewCustomer } from "@/lib/types";
 
 const TODAY = new Date(2026, 10, 24);
-const PRIYA: CheckIn = { id: "c1", name: "Priya", phone: "9876543210", consent: false, at: "" };
+const PRIYA: NewCustomer = { name: "Priya", phone: "9876543210", consent: false };
 
 /** Every core field except chest (core fields can't be skipped, so each order gives them). */
 const CORE = "length 15, waist 29, shoulder 14, sleeve 10";

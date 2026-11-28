@@ -1,3 +1,4 @@
 import { defineConfig } from "vitest/config";
 import path from "path";
-export default defineConfig({ resolve: { alias: { "@": path.resolve(__dirname) } }, test: { include: ["tests/**/*.test.ts"] } });
+// Next keeps JSX as-is ("preserve"); tests compile it with React's automatic runtime.
+export default defineConfig({ resolve: { alias: { "@": path.resolve(__dirname) } }, oxc: { jsx: { runtime: "automatic" } }, test: { include: ["tests/**/*.test.ts"] } });

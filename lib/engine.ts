@@ -9,7 +9,9 @@ import {
   CORE_FIELDS,
   isCore,
   FieldEntry,
-  CheckIn,
+  FieldKey,
+  NewCustomer,
+  Snapshot,
   Customer,
   FIELD_LABELS,
   FitNote,
@@ -87,8 +89,8 @@ function out(state: EngineState, say?: string, effects: Effect[] = []): Result {
   return { state, say, effects };
 }
 
-/** Mic tap. Attaches a fresh check-in if there is one, otherwise asks for the name. */
-export async function startSession(ctx: Ctx, checkin?: CheckIn, mode: Session["mode"] = "live"): Promise<Result> {
+/** New order. With customer details (name, phone, WhatsApp consent) the customer is set at once. */
+export async function startSession(ctx: Ctx, customer?: NewCustomer, mode: Session["mode"] = "live"): Promise<Result> {
   const s = newSession(ctx, mode);
   if (mode === "practice") {
     s.customerName = "Lakshmi";
@@ -96,38 +98,79 @@ export async function startSession(ctx: Ctx, checkin?: CheckIn, mode: Session["m
     s.stage = "measure";
     return shown({ session: s });
   }
-  if (checkin) return attachCheckin({ session: s }, checkin, ctx);
+  if (customer) return setNewCustomer({ session: s }, customer, ctx);
   s.awaiting = { k: "name" };
   return shown({ session: s }, CANNED.askName);
 }
 
-/** Option A: the customer checked in on her phone (name, phone, WhatsApp consent). */
-export async function attachCheckin(state: EngineState, checkin: CheckIn, ctx: Ctx): Promise<Result> {
+/**
+ * Customer screen "Next": the tailor typed the name, the 10-digit phone, and ticked WhatsApp consent after asking.
+ * A phone number already on file is that customer (their record is used). The customer is created on save.
+ */
+export async function setNewCustomer(state: EngineState, c: NewCustomer, ctx: Ctx): Promise<Result> {
   if (!state.session) return shown(state);
   const s = structuredClone(state.session);
-  {
-    let c = await ctx.repo.findCustomerByPhone(checkin.phone);
-    if (c) {
-      c = { ...c, name: checkin.name || c.name, whatsappConsent: checkin.consent };
-    } else {
-      c = { id: idOf(ctx), name: checkin.name, phone: checkin.phone, whatsappConsent: checkin.consent, createdAt: nowOf(ctx) };
-    }
-    await ctx.repo.saveCustomer(c);
-    await ctx.repo.markCheckinConsumed(checkin);
-    s.customerId = c.id;
-    s.customerName = c.name;
-    s.awaiting = undefined;
-    s.customerPhone = c.phone;
-    await refreshFitHint(s, ctx);
-    return shown({ session: s });
+  const name = c.name.trim().replace(/\s+/g, " ");
+  if (!name) {
+    s.awaiting = { k: "name" };
+    return shown({ session: s }, CANNED.askName);
   }
+  const digits = c.phone.replace(/\D/g, "");
+  const d = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
+  if (!PHONE.test(d)) return shown({ session: s }, CANNED.badPhone);
+  s.customerConsent = c.consent;
+  const existing = await ctx.repo.findCustomerByPhone(d);
+  if (existing) {
+    const differs = existing.name.toLowerCase() !== name.toLowerCase();
+    return withDraft(await customerReady(s, existing, ctx, differs ? `Indha number ${existing.name} per la irukku. ` : ""));
+  }
+  s.customerName = name;
+  s.customerPhone = d;
+  s.awaiting = undefined;
+  return withDraft(shown({ session: s }));
 }
 
 export async function handle(state: EngineState, text: string, ctx: Ctx): Promise<Result> {
+  // "thappu": undo the last change, whatever else was said with it.
+  if (state.session && parseUtterance(text, ctx.today).events.some((e) => e.t === "undo")) {
+    const u = undo(state);
+    u.state.session?.log.splice(-1, 0, { kind: "heard", text });
+    return withDraft(u);
+  }
   const r = await handleUtterance(state, text, ctx);
+  recordUndo(state.session, r.state.session);
   // After every utterance, log the whole draft (field: value) so wrong field mapping is easy to spot.
   if (r.state.session) r.state.session.log.push({ kind: "draft", text: "Draft", rows: draftRows(r.state.session) });
   return r;
+}
+
+/* ---------------- undo ---------------- */
+
+function snap(s: Session): Snapshot {
+  return structuredClone({ fields: s.fields, order: s.order, skipped: s.skipped, lastField: s.lastField });
+}
+
+/** Remember the state before a change, so "thappu" / Undo can restore it. */
+function recordUndo(before: Session | null, after: Session | null) {
+  if (!before || !after) return;
+  const a = snap(before);
+  if (JSON.stringify(a) === JSON.stringify(snap(after))) return;
+  after.undo = [...(after.undo ?? []), a].slice(-20);
+}
+
+/** Undo button or "thappu": restore the draft as it was before the last change. Silent. */
+export function undo(state: EngineState): Result {
+  const s = state.session ? structuredClone(state.session) : null;
+  if (!s) return shown(state);
+  const last = s.undo?.pop();
+  if (!last) return shown({ session: s }, "Undo panna edhuvum illa.");
+  s.fields = last.fields;
+  s.order = last.order;
+  s.skipped = last.skipped;
+  s.lastField = last.lastField;
+  s.awaiting = undefined;
+  s.saveRequested = false;
+  return shown({ session: s }, "Undo aachu.");
 }
 
 /** The draft as [field, value] rows: filled measurement fields in form order, then order details. "?" marks a flagged value. */
@@ -301,6 +344,36 @@ async function refreshFitHint(s: Session, ctx: Ctx) {
   const n = await ctx.repo.latestFitNote(s.customerId, s.garment, fabric);
   if (n && (!fabric || n.fabric === fabric))
     s.fitHint = `Last ${n.fabric ? n.fabric + " " : ""}${n.garment}: ${n.adjustment} after trial.`;
+  // Every earlier note for this garment; once the fabric is said, only that fabric's (and notes with no fabric).
+  const all = (await ctx.repo.fitNotes(s.customerId)).filter((x) => x.garment === s.garment && (!fabric || !x.fabric || x.fabric === fabric));
+  s.fitNotes = all.map((x) => `${x.fabric ? x.fabric + " " : ""}${x.garment}: ${x.adjustment}`);
+}
+
+/** "waist arai inch loose" -> "waist 0.5 inch loose". Anything the parser can't read is kept as typed. */
+export function formatFitNote(text: string, today: Date): string {
+  const p = parseUtterance(text, today);
+  const fit = p.events.find((e) => e.t === "text" && e.field === "fit") as Extract<ParseEvent, { t: "text" }> | undefined;
+  const num = p.events.find((e) => e.t === "num" && isNumeric(e.target)) as Extract<ParseEvent, { t: "num" }> | undefined;
+  if (fit && num && isNumeric(num.target) && /loose|tight/.test(fit.value))
+    return `${label(num.target).toLowerCase()} ${fmtInches(roundQuarter(num.value))} inch ${fit.value}`;
+  return text.trim().replace(/\s+/g, " ");
+}
+
+/** "Add fit note" on an order or the customer page. Saved with that order's garment and fabric (else the latest order's). */
+export async function addFitNote(ctx: Ctx, customerId: string, text: string, orderId?: string): Promise<FitNote | undefined> {
+  if (!text.trim()) return undefined;
+  const o = orderId ? await ctx.repo.getOrder(orderId) : await ctx.repo.latestOrder(customerId);
+  const note: FitNote = {
+    id: idOf(ctx),
+    customerId,
+    garment: o?.garment ?? "blouse",
+    fabric: o?.fabric,
+    orderId: o?.id,
+    adjustment: formatFitNote(text, ctx.today),
+    date: nowOf(ctx),
+  };
+  await ctx.repo.saveFitNote(note);
+  return note;
 }
 
 function isClearYes(p: ParseResult): boolean {
@@ -699,6 +772,51 @@ export function setStage(state: EngineState, stage: NonNullable<Session["stage"]
   return shown({ session: s });
 }
 
+/** After a side edit, go back to the doubtful value Alavu was asking about, so "aamaa" still answers it. */
+function reaskFlagged(s: Session) {
+  if (s.awaiting) return;
+  const f = NUMERIC_FIELDS.find((x) => s.fields[x]?.status === "check");
+  if (f) s.awaiting = { k: "field", field: f };
+}
+
+/** Measure screen: tap a field and type its value ("" leaves an optional field blank). */
+export function setFieldValue(state: EngineState, f: FieldKey, raw: string, ctx: Ctx): Result {
+  const s = state.session ? structuredClone(state.session) : null;
+  if (!s) return shown(state);
+  const v = raw.trim();
+  let ask: string | undefined;
+  if (isNumeric(f)) {
+    if (v === "") {
+      if (isCore(f)) return shown({ session: s }, `${label(f)} kandippa venum.`);
+      markSkipped(s, f);
+    } else {
+      const n = Number(v.replace(",", "."));
+      if (!Number.isFinite(n) || n <= 0) return shown({ session: s }, `${label(f)}: number type pannunga.`);
+      ask = setNumeric(s, f, n, { ...ctx, confidence: undefined });
+    }
+  } else if (v === "") {
+    delete s.fields[f];
+  } else {
+    s.fields[f] = { value: v, status: "ok" };
+  }
+  if (!ask && s.awaiting?.k === "field" && s.awaiting.field === f) s.awaiting = undefined;
+  reaskFlagged(s);
+  recordUndo(state.session, s);
+  return withDraft(ask ? out({ session: s }, ask) : shown({ session: s }));
+}
+
+/** Measure screen: tap a field, then say just its value ("14 arai"): the next number spoken goes to this field. */
+export function focusField(state: EngineState, f: NumericField | null): Result {
+  const s = state.session ? structuredClone(state.session) : null;
+  if (!s) return shown(state);
+  if (f) s.awaiting = { k: "field", field: f };
+  else if (s.awaiting?.k === "field") {
+    s.awaiting = undefined; // sheet closed without an answer
+    reaskFlagged(s);
+  }
+  return shown({ session: s });
+}
+
 /** Order details typed or tapped (date chips, amount boxes). Silent. */
 export function setOrderDetails(state: EngineState, d: { deliveryDate?: string; total?: number; advance?: number }): Result {
   const s = state.session ? structuredClone(state.session) : null;
@@ -707,6 +825,7 @@ export function setOrderDetails(state: EngineState, d: { deliveryDate?: string; 
   if (d.total !== undefined) s.order.total = Number.isFinite(d.total) && validMoney(d.total) ? d.total : undefined;
   if (d.advance !== undefined) s.order.advance = Number.isFinite(d.advance) && validMoney(d.advance) ? d.advance : undefined;
   if (s.awaiting?.k === "missing") s.awaiting = undefined;
+  recordUndo(state.session, s);
   return shown({ session: s });
 }
 
@@ -836,7 +955,10 @@ async function doSave(s: Session, ctx: Ctx): Promise<Result> {
   const t = nowOf(ctx);
   let c: Customer | undefined = s.customerId ? await ctx.repo.getCustomer(s.customerId) : undefined;
   if (!c) {
-    c = { id: idOf(ctx), name: s.customerName!, phone: s.customerPhone, whatsappConsent: false, createdAt: t };
+    c = { id: idOf(ctx), name: s.customerName!, phone: s.customerPhone, whatsappConsent: s.customerConsent ?? false, createdAt: t };
+    await ctx.repo.saveCustomer(c);
+  } else if (s.customerConsent !== undefined && c.whatsappConsent !== s.customerConsent) {
+    c = { ...c, whatsappConsent: s.customerConsent }; // the tailor asked again on this order
     await ctx.repo.saveCustomer(c);
   }
   const prev = await ctx.repo.latestMeasurement(c.id, s.garment);

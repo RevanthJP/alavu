@@ -10,7 +10,7 @@ async function session(confidence?: number) {
   let n = 0;
   const repo = makeRepo(memoryStore());
   const ctx: Ctx = { repo, today: TODAY, newId: () => `id${++n}` };
-  let st: EngineState = (await startSession(ctx, { id: "c1", name: "Priya", phone: "9876543210", consent: false, at: "" })).state;
+  let st: EngineState = (await startSession(ctx, { name: "Priya", phone: "9876543210", consent: false })).state;
   const say = async (t: string, conf = confidence): Promise<Result> => {
     const r = await handle(st, t, { ...ctx, confidence: conf });
     st = r.state;

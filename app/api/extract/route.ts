@@ -1,3 +1,4 @@
+import { realKey } from "@/lib/keys";
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
@@ -14,7 +15,7 @@ command: "save" for mudinjichu/done/save, "cancel" for venaam/cancel, "yes" for 
 Set confident=false when a number could have been misheard. If the utterance is background talk or contains nothing above, return empty fields and unclear=true. Never invent values.`;
 
 export async function POST(req: NextRequest) {
-  if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ error: "LLM not configured" }, { status: 501 });
+  if (!realKey(process.env.ANTHROPIC_API_KEY)) return NextResponse.json({ error: "LLM not configured" }, { status: 501 });
   const { text, today } = await req.json().catch(() => ({}));
   const t = String(text ?? "").slice(0, 1000);
   if (!t) return NextResponse.json({ error: "no text" }, { status: 400 });

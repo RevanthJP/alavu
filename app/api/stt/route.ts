@@ -1,9 +1,10 @@
+import { realKey } from "@/lib/keys";
 import { NextRequest, NextResponse } from "next/server";
 
 // Sarvam speech-to-text (REST). Docs read 2026-11-24: POST /speech-to-text, header api-subscription-key,
 // multipart file/model/mode/language_code, response { transcript }. No confidence field is returned.
 export async function POST(req: NextRequest) {
-  const key = process.env.SARVAM_API_KEY;
+  const key = realKey(process.env.SARVAM_API_KEY);
   if (!key) return NextResponse.json({ error: "Speech not configured" }, { status: 501 });
   const form = await req.formData();
   const audio = form.get("audio");

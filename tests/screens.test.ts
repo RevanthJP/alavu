@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  attachCheckin, chooseCustomer, chooseGarment, confirmSave, Ctx, customerStep, EngineState, handle, proceed, Result,
+  setNewCustomer, chooseCustomer, chooseGarment, confirmSave, Ctx, customerStep, EngineState, handle, proceed, Result,
   setOrderDetails, setStage, startForCustomer, startSession,
 } from "@/lib/engine";
 import { makeRepo, memoryStore } from "@/lib/repo";
@@ -25,7 +25,7 @@ function setup() {
 }
 
 async function measured(t: ReturnType<typeof setup>) {
-  await t.run(startSession(t.ctx, { id: "q", name: "Priya", phone: "9876543210", consent: true, at: "" }));
+  await t.run(startSession(t.ctx, { name: "Priya", phone: "9876543210", consent: true }));
   await t.run(chooseGarment(t.st, "blouse"));
   await t.say(CORE);
 }
@@ -35,7 +35,7 @@ describe("journey: customer -> garment -> measure -> details -> review -> saved"
     const t = setup();
     await t.run(startSession(t.ctx));
     expect(customerStep(t.s)).toBe("name");
-    await t.run(attachCheckin(t.st, { id: "q", name: "Priya", phone: "9876543210", consent: true, at: "" }, t.ctx));
+    await t.run(setNewCustomer(t.st, { name: "Priya", phone: "9876543210", consent: true }, t.ctx));
     expect(customerStep(t.s)).toBeUndefined();
     expect(t.s.garmentChosen).toBeFalsy();
     await t.run(chooseGarment(t.st, "blouse"));
@@ -56,7 +56,7 @@ describe("journey: customer -> garment -> measure -> details -> review -> saved"
 
   it("'Next' on Measure with a core field missing stays on Measure and asks for it by name", async () => {
     const t = setup();
-    await t.run(startSession(t.ctx, { id: "q", name: "Priya", phone: "9876543210", consent: true, at: "" }));
+    await t.run(startSession(t.ctx, { name: "Priya", phone: "9876543210", consent: true }));
     await t.run(chooseGarment(t.st, "blouse"));
     await t.say("chest 34, waist 29, length 15, sleeve 10");
     const r = await t.run(proceed(t.st, t.ctx));

@@ -104,12 +104,20 @@ export interface FitNote {
   date: string;
 }
 
-export interface CheckIn {
-  id: string;
+/** A new customer as the tailor typed them on the Customer screen. */
+export interface NewCustomer {
   name: string;
   phone: string;
+  /** The tailor asked "WhatsApp-la anuppalama?" and ticked the box. */
   consent: boolean;
-  at: string;
+}
+
+/** What one undo step restores. */
+export interface Snapshot {
+  fields: Session["fields"];
+  order: Session["order"];
+  skipped?: NumericField[];
+  lastField?: NumericField;
 }
 
 export interface FieldEntry {
@@ -145,6 +153,8 @@ export interface Session {
   customerName?: string;
   /** New customer's phone, typed on the number pad. The customer record is created on save. */
   customerPhone?: string;
+  /** WhatsApp consent ticked on the Customer screen (applied to the customer record on save). */
+  customerConsent?: boolean;
   /** The tailor tapped the garment (Garment screen). */
   garmentChosen?: boolean;
   /** Which screen of the order this is on after the customer and garment: measure -> details -> review. */
@@ -163,6 +173,10 @@ export interface Session {
   /** The last measurement field given a value in this session; a lone "arai" adds to it. */
   lastField?: NumericField;
   fitHint?: string;
+  /** Fit notes from earlier trials that match this garment (and fabric, once known). */
+  fitNotes?: string[];
+  /** Undo history, newest last ("thappu" or the Undo button). */
+  undo?: Snapshot[];
   log: LogLine[];
   startedAt: string;
   updatedAt: string;

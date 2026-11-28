@@ -1,4 +1,4 @@
-import type { CheckIn, Customer, FitNote, MeasurementSet, Order, Session } from "./types";
+import type { Customer, FitNote, MeasurementSet, Order, Session } from "./types";
 
 export type Table = "customers" | "measurements" | "orders" | "fitNotes" | "meta";
 export const TABLES: Table[] = ["customers", "measurements", "orders", "fitNotes", "meta"];
@@ -99,13 +99,6 @@ export function makeRepo(store: Store) {
       return (await store.get<{ id: string; value: T }>("meta", id))?.value;
     },
     setMeta: <T,>(id: string, value: T) => store.put("meta", { id, value }),
-    async consumedCheckins() {
-      return (await this.getMeta<string[]>("consumedCheckins")) ?? [];
-    },
-    async markCheckinConsumed(c: CheckIn) {
-      const list = await this.consumedCheckins();
-      await this.setMeta("consumedCheckins", [...list, c.id].slice(-200));
-    },
   };
 }
 
