@@ -100,7 +100,7 @@ describe("engine core loop", () => {
     expect(saved.whatsapp?.text).toContain("Chest: 34.5");
     expect(saved.whatsapp?.text).toContain("Balance: Rs 1000");
 
-    r = await t.say("Priya blouse alavu?");
+    r = await t.say("Priya alavu?"); // with a garment word ("Priya blouse alavu") it now starts a new order
     expect(r.effects[0]).toMatchObject({ type: "recall" });
 
     // trial note, then fit hint on next cotton blouse

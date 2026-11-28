@@ -299,7 +299,7 @@ export function parseUtterance(text: string, today: Date): ParseResult {
 
 /** Words likely to be a customer's name: unknown words, title-cased. */
 export function extractName(unknownWords: string[]): string | undefined {
-  const skip = new Set(["enna", "evvalavu", "edukkalama", "order", "ready", "customer", "peyar", "per", "name", "innaiku", "today", "trial", "after", "ku", "oda", "kitta", "ready-aa", "aachu", "aagidichu", "mudinjidichu"]);
+  const skip = new Set(["enna", "evvalavu", "edukkalama", "order", "ready", "delivered", "new", "pudhu", "customer", "peyar", "per", "name", "innaiku", "today", "trial", "after", "ku", "oda", "kitta", "ready-aa", "aachu", "aagidichu", "mudinjidichu"]);
   const words = unknownWords.filter((w) => !skip.has(w) && /^[a-z]+$/.test(w));
   if (!words.length) return undefined;
   return words

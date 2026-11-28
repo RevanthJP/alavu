@@ -33,6 +33,10 @@ recognition, so use the typed box there.
 
 ## Try this (about two minutes)
 
+**Voice first:** Home's big mic takes shortcuts: "Priya, new blouse" (or "Priya blouse alavu") starts an
+order and goes straight to Measure; "Priya order ready", "Priya delivered", "Innaiku delivery enna?". The
+same words can be typed in Home's **Type what you'd say** box.
+
 1. Skip or follow the short tour, then tap the round **+ (புதிய ஆர்டர் / New order)** button.
    Use the **தமிழ் | English** switch at the top for English labels.
 2. Type a name (e.g. *Meena*) and a 10-digit mobile number on the pad (e.g. *98765 43210*), tick

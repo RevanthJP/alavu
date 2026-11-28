@@ -17,7 +17,7 @@ import { ProposalSchema } from "@/lib/validate";
 import CustomerView from "./CustomerView";
 import AccuracyTest from "./AccuracyTest";
 import {
-  CustomerScreen, Delivery, DetailsScreen, FieldSheet, FitNoteSheet, GarmentScreen, GearSheet, Home, HomeStats, MeasureScreen, MicDock,
+  CustomerScreen, Delivery, DetailsScreen, FieldSheet, FitNoteSheet, GarmentScreen, GearSheet, Home, HomeMic, HomeStats, MeasureScreen, MicDock, PickCustomer,
   CustomersScreen, MicToggle, OrderSheet, Prompt, ReviewScreen, SavedScreen, Tour,
 } from "./screens";
 import { ChromeContext, Icon, L, LabelLang, LangContext, Sheet, Status, useOnline } from "./ui";
@@ -28,6 +28,8 @@ const ECHO_TAIL_MS = 500;
 const MIC_TIP = "Phone-ah pakkathula vechukonga.";
 /** Noise floor stayed above the threshold (lib/vad.ts NOISY_DB). */
 const NOISY_SAY = "Romba sathama irukku, phone pakkathula pesunga.";
+/** Shown under the Home mic. */
+const HOME_HINT = "Sollunga: 'Priya, new blouse'";
 
 type Config = { stt: boolean; tts: boolean; llm: boolean };
 /** Sarvam (key set), Chrome's built-in speech (no key), or none (type instead). */
@@ -46,6 +48,7 @@ type SheetState =
   | { k: "field"; f: FieldKey }
   | { k: "discard" }
   | { k: "gear" }
+  | { k: "pick"; ids: string[] }
   | null;
 
 /** A short buzz when a value is captured (phones that support it). */
@@ -193,6 +196,17 @@ export default function App() {
           setView({ k: "saved", practice: true, name: before?.customerName });
         } else if (e.type === "cancelled") {
           setView({ k: "home" });
+        } else if (e.type === "ready" || e.type === "delivered") {
+          // Home mic: "Priya order ready" shows the order sheet (with the WhatsApp button when she agreed).
+          const o = await repo!.getOrder(e.orderId);
+          if (o && e.type === "ready") setSheet({ k: "order", d: { order: o, customer: await repo!.getCustomer(o.customerId) } });
+        } else if (e.type === "today") {
+          setView({ k: "home" });
+          setTimeout(() => document.querySelector('[data-tour="deliveries"]')?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+        } else if (e.type === "chooseCustomer") {
+          setSheet({ k: "pick", ids: e.candidateIds });
+        } else if (e.type === "needOrder") {
+          setPrompt({ text: HOME_HINT, spoken: false });
         }
       }
       setRefresh((x) => x + 1);
@@ -222,7 +236,7 @@ export default function App() {
       }
       setPrompt(r.say ? { text: r.say, spoken: true } : r.show ? { text: r.show, spoken: false } : undefined);
       await applyEffects(r.effects, before);
-      if (!after) stopMic();
+      if (before && !after) stopMic(); // an order closed; Home commands keep the mic on
       void say(r.say); // only what needs the tailor is spoken
     },
     [repo, applyEffects, say, stopMic],
@@ -524,6 +538,21 @@ export default function App() {
     </div>
   );
 
+  // Home: the same typed fallback as Measure (open by default when the browser has no speech at all).
+  const homeTyped = (
+    <div className="debug">
+      <button className="textbtn small" onClick={() => setDebug((x) => !x)} aria-expanded={debug}>
+        {debug ? "▾" : "▸"} <L ta="சொல்வதை டைப் செய்யுங்கள்" en="Type what you'd say" />
+      </button>
+      {debug && (
+        <form className="row" onSubmit={(e) => { e.preventDefault(); const t = typed; setTyped(""); if (t.trim()) processText(t); }}>
+          <input className="input" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Priya, new blouse" autoComplete="off" aria-label="Type what you'd say" />
+          <button className="btn primary" type="submit" disabled={!typed.trim()}><L ta="அனுப்பு" en="Send" /></button>
+        </form>
+      )}
+    </div>
+  );
+
   let body: React.ReactNode = null;
   if (!ready || !repo) body = null;
   else if (s && orderScreen === "customer") {
@@ -646,6 +675,25 @@ export default function App() {
         onResume={continueDraft}
         onDelivery={(d) => setSheet({ k: "order", d })}
         onCustomer={(id) => setView({ k: "customer", id })}
+        mic={
+          <HomeMic
+            listening={listening}
+            talking={talking}
+            holding={holding}
+            mode={micMode}
+            enabled={micEnabled}
+            canHold={speech === "sarvam"}
+            noise={noise}
+            prompt={prompt}
+            hint={HOME_HINT}
+            onMic={micTap}
+            onHoldStart={holdStart}
+            onHoldEnd={holdEnd}
+            onMode={setMode}
+            onMicOff={stopMic}
+            typed={homeTyped}
+          />
+        }
         install={installEvt ? () => { installEvt.prompt(); setInstallEvt(null); } : undefined}
       />
     );
@@ -699,6 +747,11 @@ export default function App() {
             <p className="quiet"><L ta="எடுத்த அளவுகள் போய்விடும்." en="Measurements taken so far will be lost." /></p>
             <button className="btn primary block" onClick={discardOrder}><L ta="ஆம், நீக்கு" en="Yes, discard" /></button>
             <button className="textbtn center-self" onClick={() => setSheet(null)}><L ta="வேண்டாம்" en="No, keep measuring" /></button>
+          </Sheet>
+        )}
+        {sheet?.k === "pick" && (
+          <Sheet title={<L ta="எந்த வாடிக்கையாளர்?" en="Which customer?" />} onClose={() => setSheet(null)}>
+            <PickCustomer repo={repo!} ids={sheet.ids} onPick={(id) => { setSheet(null); run(() => chooseCustomer(stRef.current, id, ctx())); }} />
           </Sheet>
         )}
         {sheet?.k === "gear" && (

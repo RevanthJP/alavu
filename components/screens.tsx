@@ -113,6 +113,7 @@ export function Home(props: {
   today: Delivery[];
   stats: HomeStats;
   note?: React.ReactNode;
+  mic: React.ReactNode;
   resume: Session | null;
   status: React.ReactNode;
   onResume: (yes: boolean) => void;
@@ -140,6 +141,8 @@ export function Home(props: {
           </div>
         </div>
       )}
+
+      {props.mic}
 
       <div className="hero" aria-label={t("இன்று", "Today")}>
         <span className="heroLabel"><L ta="இன்று" en="Today" /></span>
@@ -190,6 +193,88 @@ export function CustomersScreen({ repo, status, onPick }: { repo: Repo; status: 
       <TopBar title={<L ta="வாடிக்கையாளர்கள்" en="Customers" />} status={status} />
       <CustomerSearch repo={repo} onPick={onPick} showAll />
     </>
+  );
+}
+
+/** Home's main element: a large mic for voice shortcuts ("Priya, new blouse", "Priya order ready", ...). */
+export function HomeMic(props: {
+  listening: boolean;
+  talking: boolean;
+  holding: boolean;
+  mode: "auto" | "hold";
+  enabled: boolean;
+  canHold?: boolean;
+  noise: { levelDb: number; floorDb: number } | null;
+  prompt: Prompt;
+  hint: string;
+  onMic: () => void;
+  onHoldStart: (e: React.PointerEvent) => void;
+  onHoldEnd: () => void;
+  onMode: (m: "auto" | "hold") => void;
+  onMicOff: () => void;
+  typed: React.ReactNode;
+}) {
+  const live = props.listening && (props.mode === "auto" || props.holding);
+  const word: [string, string] = !props.enabled
+    ? ["பேச்சு இல்லை", "Speech off — type below"]
+    : !props.listening
+      ? ["பேச தொடுங்க", "Tap to talk"]
+      : props.mode === "hold"
+        ? props.holding ? ["கேட்கிறது", "Listening"] : ["அழுத்திப் பேசுங்க", "Hold to talk"]
+        : ["கேட்கிறது", "Listening"];
+  return (
+    <section className="homemic" aria-label="Voice">
+      <button
+        className={`bigmic ${live ? "live" : ""} ${props.listening && props.mode === "hold" && !props.holding ? "hold" : ""} ${props.talking || props.holding ? "talking" : ""}`}
+        onClick={props.onMic}
+        onPointerDown={props.onHoldStart}
+        onPointerUp={props.onHoldEnd}
+        onPointerCancel={props.onHoldEnd}
+        onContextMenu={(e) => props.mode === "hold" && e.preventDefault()}
+        disabled={!props.enabled}
+        aria-pressed={props.listening}
+        aria-label={word[1]}
+      >
+        {live ? Icon.listening(46) : props.listening && props.mode === "hold" ? Icon.hand(46) : Icon.mic(46)}
+      </button>
+      <span className="micword" aria-live="polite"><L ta={word[0]} en={word[1]} /></span>
+      <p className="homehint">{props.hint}</p>
+      {props.listening && props.noise && <NoiseMeter {...props.noise} />}
+      {props.listening && props.canHold !== false && (
+        <div className="row center">
+          {props.mode === "hold" ? (
+            <>
+              <button className="textbtn small" onClick={() => props.onMode("auto")}><L ta="தானாகக் கேள்" en="Back to auto-listen" /></button>
+              <button className="textbtn small" onClick={props.onMicOff}><L ta="மைக் நிறுத்து" en="Mic off" /></button>
+            </>
+          ) : (
+            <button className="textbtn small" onClick={() => props.onMode("hold")}><L ta="அழுத்திப் பேசு முறை" en="Use hold-to-talk" /></button>
+          )}
+        </div>
+      )}
+      <PromptLine prompt={props.prompt} />
+      {props.typed}
+    </section>
+  );
+}
+
+/** Two customers with the same name: pick one (Home mic shortcuts). */
+export function PickCustomer({ repo, ids, onPick }: { repo: Repo; ids: string[]; onPick: (id: string) => void }) {
+  const [list, setList] = useState<Customer[]>([]);
+  useEffect(() => {
+    Promise.all(ids.map((id) => repo.getCustomer(id))).then((l) => setList(l.filter(Boolean) as Customer[]));
+  }, [repo, ids]);
+  return (
+    <ul className="group">
+      {list.map((c) => (
+        <li key={c.id}>
+          <button className="grow" onClick={() => onPick(c.id)}>
+            <span className="avatar" aria-hidden="true">{c.name.slice(0, 1).toUpperCase()}</span>
+            <span className="lines"><span className="name">{c.name}</span><span className="sub">{c.phone ? `…${c.phone.slice(-4)}` : ""}</span></span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 

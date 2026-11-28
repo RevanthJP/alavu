@@ -26,6 +26,9 @@ import {
 export type GlobalIntent =
   | { k: "recall"; name: string }
   | { k: "ready"; name: string }
+  | { k: "delivered"; name: string }
+  /** Home mic: "Priya, new blouse" / "Priya blouse alavu" starts an order for her and goes to Measure. */
+  | { k: "newOrder"; name: string; garment: string }
   | { k: "trial"; name: string; field: NumericField; value: number; dir: string; garment?: string };
 
 export interface EngineState {
@@ -42,6 +45,7 @@ export type Effect =
   | { type: "chooseCustomer"; candidateIds: string[] }
   | { type: "practiceDone" }
   | { type: "needOrder" }
+  | { type: "delivered"; orderId: string }
   | { type: "cancelled" };
 
 export interface Result {
@@ -232,6 +236,11 @@ function detectGlobal(p: ParseResult): GlobalIntent | null {
   if (!name) return null;
   const t = p.tokens;
   if (t.includes("ready")) return { k: "ready", name };
+  if (t.includes("delivered")) return { k: "delivered", name };
+  const garment = (p.events.find((e) => e.t === "garment") as { value: string } | undefined)?.value;
+  const hasNums0 = p.events.some((e) => e.t === "num" || e.t === "orphanNumber");
+  // "Priya, new blouse" or "Priya blouse alavu": a new order for her, straight to Measure.
+  if (garment && !hasNums0 && (t.includes("new") || t.includes("pudhu") || t.includes("alavu"))) return { k: "newOrder", name, garment };
   const fit = p.events.find((e) => e.t === "text" && e.field === "fit") as Extract<ParseEvent, { t: "text" }> | undefined;
   const num = p.events.find((e) => e.t === "num" && isNumeric(e.target)) as Extract<ParseEvent, { t: "num" }> | undefined;
   if (fit && num && /loose|tight/.test(fit.value) && isNumeric(num.target)) {
@@ -259,6 +268,16 @@ async function todayDeliveries(ctx: Ctx): Promise<Result> {
 
 async function runGlobalByName(intent: GlobalIntent, ctx: Ctx): Promise<Result> {
   const matches = await ctx.repo.findCustomersByName(intent.name);
+  if (!matches.length && intent.k === "newOrder") {
+    // New customer: ask for the phone on the number pad, then Measure.
+    const s = newSession(ctx);
+    s.customerName = intent.name;
+    s.garment = intent.garment;
+    s.garmentChosen = true;
+    s.stage = "measure";
+    s.awaiting = { k: "phone" };
+    return withDraft(shown({ session: s }, CANNED.askPhone));
+  }
   if (!matches.length) return shown({ session: null }, `${intent.name} customer illa.`);
   if (matches.length > 1) {
     const ids = matches.map((m) => m.id);
@@ -295,6 +314,22 @@ export async function chooseCustomer(state: EngineState, customerId: string, ctx
 }
 
 async function runGlobal(intent: GlobalIntent, c: Customer, ctx: Ctx): Promise<Result> {
+  if (intent.k === "newOrder") {
+    const s = newSession(ctx);
+    attach(s, c);
+    s.customerPhone = c.phone;
+    s.garment = intent.garment;
+    s.garmentChosen = true;
+    s.stage = "measure";
+    await refreshFitHint(s, ctx);
+    return withDraft(shown({ session: s }));
+  }
+  if (intent.k === "delivered") {
+    const o = (await ctx.repo.orders(c.id)).find((x) => x.status !== "delivered");
+    if (!o) return shown({ session: null }, `${c.name} order edhuvum illa.`);
+    await ctx.repo.saveOrder({ ...o, status: "delivered", synced: false });
+    return shown({ session: null }, `${c.name} ${o.garment} delivered.`, [{ type: "delivered", orderId: o.id }]);
+  }
   if (intent.k === "recall") {
     return shown({ session: null }, `${c.name} alavu screen la irukku.`, [{ type: "recall", customerIds: [c.id] }]);
   }

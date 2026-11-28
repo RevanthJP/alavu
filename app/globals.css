@@ -340,3 +340,17 @@ textarea.input { resize: vertical; font-size: 1.1rem; }
 /* No-key speech note */
 .speechnote { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--ink-2); background: var(--surface); border-radius: 12px; padding: 8px 12px; margin: 0 0 12px; }
 .speechnote.warn { color: var(--check); background: var(--check-soft); }
+/* ---- Home mic: the main element ---- */
+.homemic { display: grid; justify-items: center; gap: 6px; margin: 4px 0 18px; }
+.bigmic { position: relative; width: 132px; height: 132px; border-radius: 50%; border: 0; color: #fff; background: linear-gradient(150deg, var(--btn-a) 0%, var(--btn-b) 100%); display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 14px 34px -14px var(--btn-a); transition: transform 0.35s var(--ease), background 0.3s, box-shadow 0.3s; margin-top: 6px; }
+.bigmic::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; background: conic-gradient(from 0deg, var(--aura-a), var(--aura-b), var(--aura-c), var(--aura-a)); filter: blur(20px); opacity: 0.45; z-index: -1; animation: aura 9s linear infinite; }
+.bigmic:active { transform: scale(0.95); }
+.bigmic.live { background: var(--done); box-shadow: 0 0 0 10px var(--done-soft); }
+.bigmic.live::before { opacity: 0.6; animation-duration: 3s; }
+.bigmic.talking { box-shadow: 0 0 0 18px var(--done-soft); }
+.bigmic.hold { background: var(--check-soft); color: var(--check); box-shadow: inset 0 0 0 3px var(--check-line); }
+.bigmic.hold::before, .bigmic:disabled::before { opacity: 0; }
+.bigmic:disabled { background: var(--line); color: var(--ink-2); box-shadow: none; cursor: not-allowed; }
+.homehint { color: var(--ink-2); font-size: 0.95rem; text-align: center; }
+.homemic .meter, .homemic .prompt, .homemic .debug { width: 100%; }
+.homemic .debug { margin-top: 4px; }
