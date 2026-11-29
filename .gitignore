@@ -12,3 +12,6 @@ next-env.d.ts
 # full-size design screenshots (the before/after pairs in screenshots/design-compare are kept)
 screenshots/design-before/
 screenshots/design-after/
+
+# voice test: raw and full-rate audio cache (the 32k mp3 clips in voice-test/audio are kept)
+voice-test/cache/

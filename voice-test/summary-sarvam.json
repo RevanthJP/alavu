@@ -1,0 +1,599 @@
+{
+ "overall": [
+  {
+   "k": "all",
+   "right": 253,
+   "fields": 345,
+   "n": 300,
+   "pct": 73.33333333333333,
+   "med": 241,
+   "p90": 312
+  }
+ ],
+ "source": [
+  {
+   "k": "sarvam-v3",
+   "right": 220,
+   "fields": 285,
+   "n": 246,
+   "pct": 77.19298245614036,
+   "med": 241,
+   "p90": 312
+  },
+  {
+   "k": "sarvam-v4-flash",
+   "right": 25,
+   "fields": 30,
+   "n": 24,
+   "pct": 83.33333333333333,
+   "med": 255,
+   "p90": 427
+  },
+  {
+   "k": "mac",
+   "right": 8,
+   "fields": 30,
+   "n": 30,
+   "pct": 26.666666666666668,
+   "med": 237,
+   "p90": 290
+  }
+ ],
+ "pitch": [
+  {
+   "k": "0",
+   "right": 120,
+   "fields": 165,
+   "n": 150,
+   "pct": 72.72727272727273,
+   "med": 239,
+   "p90": 440
+  },
+  {
+   "k": "2",
+   "right": 74,
+   "fields": 93,
+   "n": 75,
+   "pct": 79.56989247311827,
+   "med": 246,
+   "p90": 299
+  },
+  {
+   "k": "-2",
+   "right": 59,
+   "fields": 87,
+   "n": 75,
+   "pct": 67.816091954023,
+   "med": 238,
+   "p90": 279
+  }
+ ],
+ "variant": [
+  {
+   "k": "normal",
+   "right": 89,
+   "fields": 115,
+   "n": 100,
+   "pct": 77.3913043478261,
+   "med": 241,
+   "p90": 317
+  },
+  {
+   "k": "fast",
+   "right": 87,
+   "fields": 115,
+   "n": 100,
+   "pct": 75.65217391304348,
+   "med": 241,
+   "p90": 397
+  },
+  {
+   "k": "noisy",
+   "right": 77,
+   "fields": 115,
+   "n": 100,
+   "pct": 66.95652173913044,
+   "med": 240,
+   "p90": 296
+  }
+ ],
+ "cat": [
+  {
+   "k": "fractions",
+   "right": 24,
+   "fields": 42,
+   "n": 42,
+   "pct": 57.142857142857146,
+   "med": 246,
+   "p90": 282
+  },
+  {
+   "k": "corrections",
+   "right": 28,
+   "fields": 36,
+   "n": 36,
+   "pct": 77.77777777777777,
+   "med": 261,
+   "p90": 434
+  },
+  {
+   "k": "numbers",
+   "right": 40,
+   "fields": 48,
+   "n": 36,
+   "pct": 83.33333333333333,
+   "med": 249,
+   "p90": 435
+  },
+  {
+   "k": "tamil-fields",
+   "right": 12,
+   "fields": 24,
+   "n": 24,
+   "pct": 50,
+   "med": 228,
+   "p90": 268
+  },
+  {
+   "k": "tamil-numbers",
+   "right": 30,
+   "fields": 39,
+   "n": 36,
+   "pct": 76.92307692307692,
+   "med": 241,
+   "p90": 295
+  },
+  {
+   "k": "commands",
+   "right": 25,
+   "fields": 36,
+   "n": 36,
+   "pct": 69.44444444444444,
+   "med": 225,
+   "p90": 272
+  },
+  {
+   "k": "home",
+   "right": 21,
+   "fields": 36,
+   "n": 36,
+   "pct": 58.333333333333336,
+   "med": 240,
+   "p90": 297
+  },
+  {
+   "k": "design",
+   "right": 37,
+   "fields": 42,
+   "n": 24,
+   "pct": 88.0952380952381,
+   "med": 246,
+   "p90": 311
+  },
+  {
+   "k": "order",
+   "right": 36,
+   "fields": 42,
+   "n": 30,
+   "pct": 85.71428571428571,
+   "med": 243,
+   "p90": 309
+  }
+ ],
+ "voice": [
+  {
+   "k": "sarvam-v3:shubh",
+   "right": 8,
+   "fields": 9,
+   "n": 9,
+   "pct": 88.88888888888889,
+   "med": 238,
+   "p90": 806
+  },
+  {
+   "k": "sarvam-v3:aditya",
+   "right": 11,
+   "fields": 12,
+   "n": 9,
+   "pct": 91.66666666666667,
+   "med": 261,
+   "p90": 381
+  },
+  {
+   "k": "sarvam-v3:ritu",
+   "right": 5,
+   "fields": 12,
+   "n": 9,
+   "pct": 41.666666666666664,
+   "med": 230,
+   "p90": 273
+  },
+  {
+   "k": "sarvam-v3:priya",
+   "right": 13,
+   "fields": 15,
+   "n": 9,
+   "pct": 86.66666666666667,
+   "med": 264,
+   "p90": 510
+  },
+  {
+   "k": "sarvam-v3:neha",
+   "right": 7,
+   "fields": 9,
+   "n": 9,
+   "pct": 77.77777777777777,
+   "med": 266,
+   "p90": 772
+  },
+  {
+   "k": "sarvam-v3:rahul",
+   "right": 5,
+   "fields": 9,
+   "n": 9,
+   "pct": 55.55555555555556,
+   "med": 217,
+   "p90": 260
+  },
+  {
+   "k": "sarvam-v3:pooja",
+   "right": 11,
+   "fields": 12,
+   "n": 9,
+   "pct": 91.66666666666667,
+   "med": 212,
+   "p90": 553
+  },
+  {
+   "k": "sarvam-v3:rohan",
+   "right": 4,
+   "fields": 9,
+   "n": 9,
+   "pct": 44.44444444444444,
+   "med": 243,
+   "p90": 280
+  },
+  {
+   "k": "sarvam-v3:simran",
+   "right": 4,
+   "fields": 6,
+   "n": 6,
+   "pct": 66.66666666666667,
+   "med": 268,
+   "p90": 322
+  },
+  {
+   "k": "sarvam-v3:kavya",
+   "right": 3,
+   "fields": 6,
+   "n": 6,
+   "pct": 50,
+   "med": 228,
+   "p90": 253
+  },
+  {
+   "k": "sarvam-v3:amit",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 212,
+   "p90": 251
+  },
+  {
+   "k": "sarvam-v3:dev",
+   "right": 11,
+   "fields": 12,
+   "n": 6,
+   "pct": 91.66666666666667,
+   "med": 286,
+   "p90": 412
+  },
+  {
+   "k": "sarvam-v3:ishita",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 265,
+   "p90": 397
+  },
+  {
+   "k": "sarvam-v3:shreya",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 253,
+   "p90": 288
+  },
+  {
+   "k": "sarvam-v3:ratan",
+   "right": 4,
+   "fields": 6,
+   "n": 6,
+   "pct": 66.66666666666667,
+   "med": 254,
+   "p90": 317
+  },
+  {
+   "k": "sarvam-v3:varun",
+   "right": 0,
+   "fields": 6,
+   "n": 6,
+   "pct": 0,
+   "med": 256,
+   "p90": 285
+  },
+  {
+   "k": "sarvam-v3:manan",
+   "right": 5,
+   "fields": 6,
+   "n": 6,
+   "pct": 83.33333333333333,
+   "med": 272,
+   "p90": 1117
+  },
+  {
+   "k": "sarvam-v3:sumit",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 219,
+   "p90": 229
+  },
+  {
+   "k": "sarvam-v3:roopa",
+   "right": 6,
+   "fields": 9,
+   "n": 6,
+   "pct": 66.66666666666667,
+   "med": 241,
+   "p90": 264
+  },
+  {
+   "k": "sarvam-v3:kabir",
+   "right": 2,
+   "fields": 6,
+   "n": 6,
+   "pct": 33.333333333333336,
+   "med": 251,
+   "p90": 279
+  },
+  {
+   "k": "sarvam-v3:aayan",
+   "right": 4,
+   "fields": 6,
+   "n": 6,
+   "pct": 66.66666666666667,
+   "med": 226,
+   "p90": 682
+  },
+  {
+   "k": "sarvam-v3:ashutosh",
+   "right": 6,
+   "fields": 9,
+   "n": 6,
+   "pct": 66.66666666666667,
+   "med": 253,
+   "p90": 274
+  },
+  {
+   "k": "sarvam-v3:advait",
+   "right": 5,
+   "fields": 6,
+   "n": 6,
+   "pct": 83.33333333333333,
+   "med": 312,
+   "p90": 524
+  },
+  {
+   "k": "sarvam-v3:anand",
+   "right": 9,
+   "fields": 9,
+   "n": 6,
+   "pct": 100,
+   "med": 270,
+   "p90": 435
+  },
+  {
+   "k": "sarvam-v3:tanya",
+   "right": 2,
+   "fields": 6,
+   "n": 6,
+   "pct": 33.333333333333336,
+   "med": 246,
+   "p90": 297
+  },
+  {
+   "k": "sarvam-v3:tarun",
+   "right": 5,
+   "fields": 6,
+   "n": 6,
+   "pct": 83.33333333333333,
+   "med": 245,
+   "p90": 255
+  },
+  {
+   "k": "sarvam-v3:sunny",
+   "right": 5,
+   "fields": 9,
+   "n": 6,
+   "pct": 55.55555555555556,
+   "med": 247,
+   "p90": 265
+  },
+  {
+   "k": "sarvam-v3:mani",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 254,
+   "p90": 300
+  },
+  {
+   "k": "sarvam-v3:gokul",
+   "right": 5,
+   "fields": 6,
+   "n": 6,
+   "pct": 83.33333333333333,
+   "med": 228,
+   "p90": 316
+  },
+  {
+   "k": "sarvam-v3:vijay",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 232,
+   "p90": 489
+  },
+  {
+   "k": "sarvam-v3:shruti",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 249,
+   "p90": 434
+  },
+  {
+   "k": "sarvam-v3:suhani",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 239,
+   "p90": 247
+  },
+  {
+   "k": "sarvam-v3:mohit",
+   "right": 3,
+   "fields": 6,
+   "n": 6,
+   "pct": 50,
+   "med": 263,
+   "p90": 270
+  },
+  {
+   "k": "sarvam-v3:kavitha",
+   "right": 9,
+   "fields": 9,
+   "n": 6,
+   "pct": 100,
+   "med": 246,
+   "p90": 289
+  },
+  {
+   "k": "sarvam-v3:rehan",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 261,
+   "p90": 957
+  },
+  {
+   "k": "sarvam-v3:soham",
+   "right": 8,
+   "fields": 9,
+   "n": 6,
+   "pct": 88.88888888888889,
+   "med": 237,
+   "p90": 279
+  },
+  {
+   "k": "sarvam-v3:rupali",
+   "right": 6,
+   "fields": 6,
+   "n": 6,
+   "pct": 100,
+   "med": 232,
+   "p90": 526
+  },
+  {
+   "k": "sarvam-v4-flash:aravind_ta_ads",
+   "right": 9,
+   "fields": 9,
+   "n": 6,
+   "pct": 100,
+   "med": 287,
+   "p90": 427
+  },
+  {
+   "k": "sarvam-v4-flash:aravind_ta_suspense",
+   "right": 8,
+   "fields": 9,
+   "n": 6,
+   "pct": 88.88888888888889,
+   "med": 236,
+   "p90": 1101
+  },
+  {
+   "k": "sarvam-v4-flash:gokul_ta_narration",
+   "right": 5,
+   "fields": 6,
+   "n": 6,
+   "pct": 83.33333333333333,
+   "med": 255,
+   "p90": 299
+  },
+  {
+   "k": "sarvam-v4-flash:vijay_ta_narration",
+   "right": 3,
+   "fields": 6,
+   "n": 6,
+   "pct": 50,
+   "med": 244,
+   "p90": 257
+  },
+  {
+   "k": "mac:Vani",
+   "right": 1,
+   "fields": 6,
+   "n": 6,
+   "pct": 16.666666666666668,
+   "med": 228,
+   "p90": 259
+  },
+  {
+   "k": "mac:Aman",
+   "right": 3,
+   "fields": 6,
+   "n": 6,
+   "pct": 50,
+   "med": 254,
+   "p90": 662
+  },
+  {
+   "k": "mac:Rishi",
+   "right": 2,
+   "fields": 6,
+   "n": 6,
+   "pct": 33.333333333333336,
+   "med": 234,
+   "p90": 260
+  },
+  {
+   "k": "mac:Tara",
+   "right": 2,
+   "fields": 6,
+   "n": 6,
+   "pct": 33.333333333333336,
+   "med": 256,
+   "p90": 488
+  },
+  {
+   "k": "mac:Lekha",
+   "right": 0,
+   "fields": 6,
+   "n": 6,
+   "pct": 0,
+   "med": 216,
+   "p90": 243
+  }
+ ]
+}

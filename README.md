@@ -31,6 +31,9 @@ Without Docker: `npm ci && npm run build && npm start` (Node 22), then open http
 Chrome's recogniser needs internet and a microphone permission. Firefox and Safari have no Tamil speech
 recognition, so use the typed box there.
 
+If Sarvam runs out of credit (HTTP 402) or rate-limits (429), Alavu switches by itself to Chrome's speech and the
+browser voice for the rest of the visit and shows a small "Basic speech mode" note, instead of an error.
+
 ## Try this (about two minutes)
 
 **Voice first:** Home's big mic takes shortcuts: "Priya, new blouse" (or "Priya blouse alavu") starts an
@@ -66,9 +69,23 @@ Copy `.env.example` to `.env` and fill in what you have. Placeholder values coun
 ## Measuring recognition accuracy
 
 Gear (⚙) → **Accuracy test** shows 20 realistic lines one at a time (fractions, corrections, Tamil and
-English numbers, commands), records what the active speech engine heard, and reports how many fields came
-out right. Choose *Quiet* or *Background noise* before starting; copy the report at the end. The script
-and scorer are in `lib/accuracy.ts`.
+English numbers, commands), records what the speech engine heard, and reports how many fields came out right.
+Type the **speaker's name**, pick the engine (**Sarvam** or **Chrome (free)**) and *Quiet* or *Background
+noise*; each run is saved on the phone per speaker and engine, so several people can each read the lines with
+each engine. The script and scorer are in `lib/accuracy.ts`.
+
+**Recorded voice test.** `voice-test/` holds 300 clips (100 tailor utterances × normal / 1.25× faster / noisy,
+in 46 voices: every Sarvam Tamil voice plus the Mac's Tamil and Indian-English voices, some pitch-shifted), with
+the cached transcripts and scores. `npx tsx scripts/voice-test.ts report` re-scores them; the results are in
+[`docs/voice-test-report.md`](docs/voice-test-report.md). The utterances and their expected fields are in
+`lib/voicetest.ts`.
+
+## Look and feel
+
+Light theme by default (dark is in Settings). Text is 18px, Tamil one step larger, and follows the phone's text
+size. On Measure, a large "Heard" line shows what was understood ("Chest 34½"), the field being filled scrolls
+into view, and short sounds made in code tell the tailor without looking: a tick when a value is captured, two
+notes when one needs checking, a chime on save (plus a short vibration).
 
 ## How it fits together
 

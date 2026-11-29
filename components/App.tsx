@@ -315,7 +315,11 @@ export default function App() {
     return r.json();
   };
 
-  const speech: SpeechMode = speechModeFor({ sarvamKey: !!cfg?.stt, sarvamDown, browserSpeech });
+  /** Accuracy test only: the engine the tester picked ("Sarvam" or "Chrome (free)"). */
+  const [accEngine, setAccEngine] = useState<"sarvam" | "browser">("sarvam");
+  const baseSpeech: SpeechMode = speechModeFor({ sarvamKey: !!cfg?.stt, sarvamDown, browserSpeech });
+  const speech: SpeechMode =
+    view.k === "accuracy" ? (accEngine === "sarvam" ? (cfg?.stt && !sarvamDown ? "sarvam" : "none") : browserSpeech ? "browser" : "none") : baseSpeech;
 
   /** Recognised text goes to the accuracy test when it is open, otherwise to the order. */
   const deliver = useCallback((text: string) => (sinkRef.current ? sinkRef.current(text) : processText(text)), [processText]);
@@ -705,6 +709,10 @@ export default function App() {
       <AccuracyTest
         repo={repo}
         engine={speech === "sarvam" ? "Sarvam (saaras)" : speech === "browser" ? "Chrome Web Speech (ta-IN)" : "None (typed)"}
+        engineChoice={accEngine}
+        sarvamAvailable={!!cfg?.stt && !sarvamDown}
+        chromeAvailable={browserSpeech}
+        onEngine={(e) => { stopMic(); setAccEngine(e); }}
         mic={mic}
         listening={listening}
         register={(fn) => (sinkRef.current = fn)}
@@ -826,7 +834,7 @@ export default function App() {
             onClose={() => setSheet(null)}
             onPractice={() => { setSheet(null); stopMic(); newOrder("practice"); }}
             onTour={() => { setSheet(null); if (!s) { setView({ k: "home" }); setTour(true); } }}
-            onAccuracy={() => { setSheet(null); stopMic(); setView({ k: "accuracy" }); }}
+            onAccuracy={() => { setSheet(null); stopMic(); setAccEngine(cfg?.stt && !sarvamDown ? "sarvam" : "browser"); setView({ k: "accuracy" }); }}
             note={speechNote}
           />
         )}

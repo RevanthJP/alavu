@@ -224,14 +224,14 @@ async function handleUtterance(state: EngineState, text: string, ctx: Ctx): Prom
 
 /* ---------------- global commands (no session open) ---------------- */
 
-function isTodayQuery(p: ParseResult) {
+export function isTodayQuery(p: ParseResult) {
   const t = p.tokens;
   const todayWord = t.some((w) => ["innaiku", "inniki", "innaikku", "today", "indru", "inaiku"].includes(w));
   const deliv = t.some((w) => w.startsWith("deliver"));
   return todayWord && deliv && !p.events.some((e) => e.t === "num" || e.t === "orphanNumber");
 }
 
-function detectGlobal(p: ParseResult): GlobalIntent | null {
+export function detectGlobal(p: ParseResult): GlobalIntent | null {
   const name = extractName(p.unknownWords);
   if (!name) return null;
   const t = p.tokens;

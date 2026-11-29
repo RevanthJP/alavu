@@ -90,3 +90,5 @@ export function tamilToRoman(text: string): string {
 }
 
 export const TAMIL_DICTIONARY_SIZE = Object.keys(WORDS).length;
+/** Tamil script -> romanised words (read only; the voice test inverts it to speak Tamil words in Tamil script). */
+export const TAMIL_WORDS: Readonly<Record<string, string>> = WORDS;

@@ -1,0 +1,5071 @@
+[
+ {
+  "clip": "u034-normal",
+  "voice": "shubh",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Waist irubathi ezhu kaal.",
+  "expected": [
+   "waist=27.25"
+  ],
+  "got": [
+   "waist=27.25"
+  ],
+  "correct": 1,
+  "ms": 806
+ },
+ {
+  "clip": "u034-fast",
+  "voice": "shubh",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Waist irubathi ezhu kaal.",
+  "expected": [
+   "waist=27.25"
+  ],
+  "got": [
+   "waist=27.25"
+  ],
+  "correct": 1,
+  "ms": 282
+ },
+ {
+  "clip": "u034-noisy",
+  "voice": "shubh",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Waist irubathi ezhu kaal.",
+  "expected": [
+   "waist=27.25"
+  ],
+  "got": [
+   "waist=27.25"
+  ],
+  "correct": 1,
+  "ms": 292
+ },
+ {
+  "clip": "u043-normal",
+  "voice": "aditya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Sleeve ten illai illai eleven.",
+  "expected": [
+   "sleeveLength=11"
+  ],
+  "got": [
+   "sleeveLength=11"
+  ],
+  "correct": 1,
+  "ms": 370
+ },
+ {
+  "clip": "u043-fast",
+  "voice": "aditya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Sleeve ten, illa illa, eleven.",
+  "expected": [
+   "sleeveLength=11"
+  ],
+  "got": [
+   "sleeveLength=11"
+  ],
+  "correct": 1,
+  "ms": 381
+ },
+ {
+  "clip": "u043-noisy",
+  "voice": "aditya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Sleeve em illa illa illave.",
+  "expected": [
+   "sleeveLength=11"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 296
+ },
+ {
+  "clip": "u029-normal",
+  "voice": "ritu",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Shoulder thirty mukkal.",
+  "expected": [
+   "shoulder=13.75"
+  ],
+  "got": [
+   "shoulder=30.75"
+  ],
+  "correct": 0,
+  "ms": 237
+ },
+ {
+  "clip": "u029-fast",
+  "voice": "ritu",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Shoulder thirty mukkal.",
+  "expected": [
+   "shoulder=13.75"
+  ],
+  "got": [
+   "shoulder=30.75"
+  ],
+  "correct": 0,
+  "ms": 236
+ },
+ {
+  "clip": "u029-noisy",
+  "voice": "ritu",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Shoulder thirteen mukkal.",
+  "expected": [
+   "shoulder=13.75"
+  ],
+  "got": [
+   "shoulder=13.75"
+  ],
+  "correct": 1,
+  "ms": 223
+ },
+ {
+  "clip": "u008-normal",
+  "voice": "priya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Front neck eight, back neck ten.",
+  "expected": [
+   "frontNeck=8",
+   "backNeck=10"
+  ],
+  "got": [
+   "frontNeck=8",
+   "backNeck=10"
+  ],
+  "correct": 2,
+  "ms": 220
+ },
+ {
+  "clip": "u008-fast",
+  "voice": "priya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Front neck eight, back neck ten.",
+  "expected": [
+   "frontNeck=8",
+   "backNeck=10"
+  ],
+  "got": [
+   "frontNeck=8",
+   "backNeck=10"
+  ],
+  "correct": 2,
+  "ms": 210
+ },
+ {
+  "clip": "u008-noisy",
+  "voice": "priya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Front neck ettu, back neck pathu.",
+  "expected": [
+   "frontNeck=8",
+   "backNeck=10"
+  ],
+  "got": [
+   "frontNeck=8",
+   "backNeck=10"
+  ],
+  "correct": 2,
+  "ms": 264
+ },
+ {
+  "clip": "u054-normal",
+  "voice": "neha",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-fields",
+  "transcript": "Neelam fifteen.",
+  "expected": [
+   "length=15"
+  ],
+  "got": [
+   "length=15"
+  ],
+  "correct": 1,
+  "ms": 772
+ },
+ {
+  "clip": "u054-fast",
+  "voice": "neha",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-fields",
+  "transcript": "Neelam fifteen.",
+  "expected": [
+   "length=15"
+  ],
+  "got": [
+   "length=15"
+  ],
+  "correct": 1,
+  "ms": 196
+ },
+ {
+  "clip": "u054-noisy",
+  "voice": "neha",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-fields",
+  "transcript": "Neelam fifteen.",
+  "expected": [
+   "length=15"
+  ],
+  "got": [
+   "length=15"
+  ],
+  "correct": 1,
+  "ms": 266
+ },
+ {
+  "clip": "u010-normal",
+  "voice": "rahul",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Shoulder thirteen.",
+  "expected": [
+   "shoulder=13"
+  ],
+  "got": [
+   "shoulder=13"
+  ],
+  "correct": 1,
+  "ms": 217
+ },
+ {
+  "clip": "u010-fast",
+  "voice": "rahul",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Shoulder thirteen.",
+  "expected": [
+   "shoulder=13"
+  ],
+  "got": [
+   "shoulder=13"
+  ],
+  "correct": 1,
+  "ms": 249
+ },
+ {
+  "clip": "u010-noisy",
+  "voice": "rahul",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Shoulder thirteen.",
+  "expected": [
+   "shoulder=13"
+  ],
+  "got": [
+   "shoulder=13"
+  ],
+  "correct": 1,
+  "ms": 215
+ },
+ {
+  "clip": "u055-normal",
+  "voice": "pooja",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-fields",
+  "transcript": "Kai neelam ten arai.",
+  "expected": [
+   "sleeveLength=10.5"
+  ],
+  "got": [
+   "sleeveLength=10.5"
+  ],
+  "correct": 1,
+  "ms": 207
+ },
+ {
+  "clip": "u055-fast",
+  "voice": "pooja",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-fields",
+  "transcript": "Kai neelam ten arai.",
+  "expected": [
+   "sleeveLength=10.5"
+  ],
+  "got": [
+   "sleeveLength=10.5"
+  ],
+  "correct": 1,
+  "ms": 198
+ },
+ {
+  "clip": "u055-noisy",
+  "voice": "pooja",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-fields",
+  "transcript": "Kaimeezham ten arai.",
+  "expected": [
+   "sleeveLength=10.5"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 205
+ },
+ {
+  "clip": "u016-normal",
+  "voice": "rohan",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Shoulder padhinaalu.",
+  "expected": [
+   "shoulder=14"
+  ],
+  "got": [
+   "shoulder=14"
+  ],
+  "correct": 1,
+  "ms": 243
+ },
+ {
+  "clip": "u016-fast",
+  "voice": "rohan",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Shoulder padhinaalu.",
+  "expected": [
+   "shoulder=14"
+  ],
+  "got": [
+   "shoulder=14"
+  ],
+  "correct": 1,
+  "ms": 198
+ },
+ {
+  "clip": "u016-noisy",
+  "voice": "rohan",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Shoulder padhinaalu.",
+  "expected": [
+   "shoulder=14"
+  ],
+  "got": [
+   "shoulder=14"
+  ],
+  "correct": 1,
+  "ms": 197
+ },
+ {
+  "clip": "u058-normal",
+  "voice": "simran",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-fields",
+  "transcript": "Pin kazhuthu nine arai.",
+  "expected": [
+   "backNeck=9.5"
+  ],
+  "got": [
+   "backNeck=9.5"
+  ],
+  "correct": 1,
+  "ms": 192
+ },
+ {
+  "clip": "u058-fast",
+  "voice": "simran",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-fields",
+  "transcript": "Pin kazhuthu naai arai.",
+  "expected": [
+   "backNeck=9.5"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 268
+ },
+ {
+  "clip": "u058-noisy",
+  "voice": "simran",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-fields",
+  "transcript": "Pin kazhuthu naai arai.",
+  "expected": [
+   "backNeck=9.5"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 245
+ },
+ {
+  "clip": "u028-normal",
+  "voice": "kavya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Waist twenty eight arai.",
+  "expected": [
+   "waist=28.5"
+  ],
+  "got": [
+   "waist=28.5"
+  ],
+  "correct": 1,
+  "ms": 228
+ },
+ {
+  "clip": "u028-fast",
+  "voice": "kavya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Waist twenty eight arai.",
+  "expected": [
+   "waist=28.5"
+  ],
+  "got": [
+   "waist=28.5"
+  ],
+  "correct": 1,
+  "ms": 253
+ },
+ {
+  "clip": "u028-noisy",
+  "voice": "kavya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Waist twenty eight arai.",
+  "expected": [
+   "waist=28.5"
+  ],
+  "got": [
+   "waist=28.5"
+  ],
+  "correct": 1,
+  "ms": 189
+ },
+ {
+  "clip": "u014-normal",
+  "voice": "amit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Waist irubathi ettu.",
+  "expected": [
+   "waist=28"
+  ],
+  "got": [
+   "waist=28"
+  ],
+  "correct": 1,
+  "ms": 251
+ },
+ {
+  "clip": "u014-fast",
+  "voice": "amit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Waist irubathi ettu.",
+  "expected": [
+   "waist=28"
+  ],
+  "got": [
+   "waist=28"
+  ],
+  "correct": 1,
+  "ms": 207
+ },
+ {
+  "clip": "u014-noisy",
+  "voice": "amit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Waist irubathi ettu.",
+  "expected": [
+   "waist=28"
+  ],
+  "got": [
+   "waist=28"
+  ],
+  "correct": 1,
+  "ms": 212
+ },
+ {
+  "clip": "u020-normal",
+  "voice": "dev",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Front neck ettu.",
+  "expected": [
+   "frontNeck=8"
+  ],
+  "got": [
+   "frontNeck=8"
+  ],
+  "correct": 1,
+  "ms": 238
+ },
+ {
+  "clip": "u020-fast",
+  "voice": "dev",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Front neck ettu.",
+  "expected": [
+   "frontNeck=8"
+  ],
+  "got": [
+   "frontNeck=8"
+  ],
+  "correct": 1,
+  "ms": 197
+ },
+ {
+  "clip": "u020-noisy",
+  "voice": "dev",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Front neck ittu.",
+  "expected": [
+   "frontNeck=8"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 286
+ },
+ {
+  "clip": "u018-normal",
+  "voice": "ishita",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Arm hole padhinaaru.",
+  "expected": [
+   "armhole=16"
+  ],
+  "got": [
+   "armhole=16"
+  ],
+  "correct": 1,
+  "ms": 303
+ },
+ {
+  "clip": "u018-fast",
+  "voice": "ishita",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Arm hole pathinaaru.",
+  "expected": [
+   "armhole=16"
+  ],
+  "got": [
+   "armhole=16"
+  ],
+  "correct": 1,
+  "ms": 397
+ },
+ {
+  "clip": "u018-noisy",
+  "voice": "ishita",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Armhole padhinaaru.",
+  "expected": [
+   "armhole=16"
+  ],
+  "got": [
+   "armhole=16"
+  ],
+  "correct": 1,
+  "ms": 265
+ },
+ {
+  "clip": "u050-normal",
+  "voice": "shreya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Chest thirty six kaal matrum thirty six arai.",
+  "expected": [
+   "chest=36.5"
+  ],
+  "got": [
+   "chest=36.5"
+  ],
+  "correct": 1,
+  "ms": 253
+ },
+ {
+  "clip": "u050-fast",
+  "voice": "shreya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Chest thirty six kaal, maathu thirty six arai.",
+  "expected": [
+   "chest=36.5"
+  ],
+  "got": [
+   "chest=36.5"
+  ],
+  "correct": 1,
+  "ms": 230
+ },
+ {
+  "clip": "u050-noisy",
+  "voice": "shreya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Chest thirty six kaal matrum thirty six arai.",
+  "expected": [
+   "chest=36.5"
+  ],
+  "got": [
+   "chest=36.5"
+  ],
+  "correct": 1,
+  "ms": 252
+ },
+ {
+  "clip": "u002-normal",
+  "voice": "ratan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Waist thirty.",
+  "expected": [
+   "waist=30"
+  ],
+  "got": [
+   "waist=30"
+  ],
+  "correct": 1,
+  "ms": 317
+ },
+ {
+  "clip": "u002-fast",
+  "voice": "ratan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Rest muppathi rendu.",
+  "expected": [
+   "waist=30"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 254
+ },
+ {
+  "clip": "u002-noisy",
+  "voice": "ratan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Advance thirty.",
+  "expected": [
+   "waist=30"
+  ],
+  "got": [
+   "advance=30"
+  ],
+  "correct": 0,
+  "ms": 254
+ },
+ {
+  "clip": "u095-normal",
+  "voice": "varun",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Arai olavu.",
+  "expected": [
+   "cmd:same"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 258
+ },
+ {
+  "clip": "u095-fast",
+  "voice": "varun",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Arai olive.",
+  "expected": [
+   "cmd:same"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 256
+ },
+ {
+  "clip": "u095-noisy",
+  "voice": "varun",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Maari Oliver.",
+  "expected": [
+   "cmd:same"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 206
+ },
+ {
+  "clip": "u023-normal",
+  "voice": "manan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Waist irubathi onbadhu.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [
+   "waist=29"
+  ],
+  "correct": 1,
+  "ms": 230
+ },
+ {
+  "clip": "u023-fast",
+  "voice": "manan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Waist irubathi onbadhu.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [
+   "waist=29"
+  ],
+  "correct": 1,
+  "ms": 280
+ },
+ {
+  "clip": "u023-noisy",
+  "voice": "manan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Waste ezhubathi onbadhu.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [
+   "waist=79"
+  ],
+  "correct": 0,
+  "ms": 1117
+ },
+ {
+  "clip": "u091-normal",
+  "voice": "sumit",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Sari.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 226
+ },
+ {
+  "clip": "u091-fast",
+  "voice": "sumit",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Sari.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 219
+ },
+ {
+  "clip": "u091-noisy",
+  "voice": "sumit",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Sari.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 187
+ },
+ {
+  "clip": "u087-normal",
+  "voice": "roopa",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Delivery enna?",
+  "expected": [
+   "intent:today"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 184
+ },
+ {
+  "clip": "u087-fast",
+  "voice": "roopa",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Ippa delivery enna?",
+  "expected": [
+   "intent:today"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 241
+ },
+ {
+  "clip": "u087-noisy",
+  "voice": "roopa",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Appadi delivery enna?",
+  "expected": [
+   "intent:today"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 220
+ },
+ {
+  "clip": "u027-normal",
+  "voice": "kabir",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Sleeve tenukkal.",
+  "expected": [
+   "sleeveLength=10.75"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 279
+ },
+ {
+  "clip": "u027-fast",
+  "voice": "kabir",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Sleeve tenukkal.",
+  "expected": [
+   "sleeveLength=10.75"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 224
+ },
+ {
+  "clip": "u027-noisy",
+  "voice": "kabir",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Sleeved blouse kaal.",
+  "expected": [
+   "sleeveLength=10.75"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 251
+ },
+ {
+  "clip": "u093-normal",
+  "voice": "aayan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Vidunga.",
+  "expected": [
+   "cmd:skip"
+  ],
+  "got": [
+   "cmd:skip"
+  ],
+  "correct": 1,
+  "ms": 226
+ },
+ {
+  "clip": "u093-fast",
+  "voice": "aayan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Varunga.",
+  "expected": [
+   "cmd:skip"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 185
+ },
+ {
+  "clip": "u093-noisy",
+  "voice": "aayan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Bidunga.",
+  "expected": [
+   "cmd:skip"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 213
+ },
+ {
+  "clip": "u082-normal",
+  "voice": "ashutosh",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Fatima new blouse.",
+  "expected": [
+   "intent:newOrder:fathima"
+  ],
+  "got": [
+   "intent:newOrder:fatima"
+  ],
+  "correct": 0,
+  "ms": 253
+ },
+ {
+  "clip": "u082-fast",
+  "voice": "ashutosh",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Paarthima, new blouse.",
+  "expected": [
+   "intent:newOrder:fathima"
+  ],
+  "got": [
+   "intent:newOrder:paarthima"
+  ],
+  "correct": 0,
+  "ms": 261
+ },
+ {
+  "clip": "u082-noisy",
+  "voice": "ashutosh",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Paathirukka new blouse.",
+  "expected": [
+   "intent:newOrder:fathima"
+  ],
+  "got": [
+   "intent:newOrder:paathirukka"
+  ],
+  "correct": 0,
+  "ms": 226
+ },
+ {
+  "clip": "u035-normal",
+  "voice": "advait",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Sleeve round eleven mukkal.",
+  "expected": [
+   "sleeveRound=11.75"
+  ],
+  "got": [
+   "sleeveRound=11.75"
+  ],
+  "correct": 1,
+  "ms": 258
+ },
+ {
+  "clip": "u035-fast",
+  "voice": "advait",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Sleeve round eleven mukkal.",
+  "expected": [
+   "sleeveRound=11.75"
+  ],
+  "got": [
+   "sleeveRound=11.75"
+  ],
+  "correct": 1,
+  "ms": 524
+ },
+ {
+  "clip": "u035-noisy",
+  "voice": "advait",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Sleeve round eleven mukkal.",
+  "expected": [
+   "sleeveRound=11.75"
+  ],
+  "got": [
+   "sleeveRound=11.75"
+  ],
+  "correct": 1,
+  "ms": 264
+ },
+ {
+  "clip": "u060-normal",
+  "voice": "anand",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "design",
+  "transcript": "Konjam loose.",
+  "expected": [
+   "fit=slightly loose"
+  ],
+  "got": [
+   "fit=slightly loose"
+  ],
+  "correct": 1,
+  "ms": 264
+ },
+ {
+  "clip": "u060-fast",
+  "voice": "anand",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "design",
+  "transcript": "Konjam loose.",
+  "expected": [
+   "fit=slightly loose"
+  ],
+  "got": [
+   "fit=slightly loose"
+  ],
+  "correct": 1,
+  "ms": 211
+ },
+ {
+  "clip": "u060-noisy",
+  "voice": "anand",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "design",
+  "transcript": "Konjam loose.",
+  "expected": [
+   "fit=slightly loose"
+  ],
+  "got": [
+   "fit=slightly loose"
+  ],
+  "correct": 1,
+  "ms": 235
+ },
+ {
+  "clip": "u080-normal",
+  "voice": "tanya",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Selfie deliver.",
+  "expected": [
+   "intent:delivered:selvi"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 207
+ },
+ {
+  "clip": "u080-fast",
+  "voice": "tanya",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Sallvi deliver.",
+  "expected": [
+   "intent:delivered:selvi"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 240
+ },
+ {
+  "clip": "u080-noisy",
+  "voice": "tanya",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Saree-ai deliver pannuvom.",
+  "expected": [
+   "intent:delivered:selvi"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 266
+ },
+ {
+  "clip": "u068-normal",
+  "voice": "tarun",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Advance five hundred.",
+  "expected": [
+   "advance=500"
+  ],
+  "got": [
+   "advance=500"
+  ],
+  "correct": 1,
+  "ms": 241
+ },
+ {
+  "clip": "u068-fast",
+  "voice": "tarun",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Advance five hundred.",
+  "expected": [
+   "advance=500"
+  ],
+  "got": [
+   "advance=500"
+  ],
+  "correct": 1,
+  "ms": 255
+ },
+ {
+  "clip": "u068-noisy",
+  "voice": "tarun",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Advance five hundred.",
+  "expected": [
+   "advance=500"
+  ],
+  "got": [
+   "advance=500"
+  ],
+  "correct": 1,
+  "ms": 245
+ },
+ {
+  "clip": "u031-normal",
+  "voice": "sunny",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Back neck main kaal.",
+  "expected": [
+   "backNeck=9.25"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 247
+ },
+ {
+  "clip": "u031-fast",
+  "voice": "sunny",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Back, neck, mai, kaal.",
+  "expected": [
+   "backNeck=9.25"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 207
+ },
+ {
+  "clip": "u031-noisy",
+  "voice": "sunny",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Back Mac Mang Kaal.",
+  "expected": [
+   "backNeck=9.25"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 244
+ },
+ {
+  "clip": "u086-normal",
+  "voice": "mani",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Malar blouse ready.",
+  "expected": [
+   "intent:ready:malar"
+  ],
+  "got": [
+   "intent:ready:malar"
+  ],
+  "correct": 1,
+  "ms": 286
+ },
+ {
+  "clip": "u086-fast",
+  "voice": "mani",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Malar blouse ready.",
+  "expected": [
+   "intent:ready:malar"
+  ],
+  "got": [
+   "intent:ready:malar"
+  ],
+  "correct": 1,
+  "ms": 254
+ },
+ {
+  "clip": "u086-noisy",
+  "voice": "mani",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Malar blouse ready.",
+  "expected": [
+   "intent:ready:malar"
+  ],
+  "got": [
+   "intent:ready:malar"
+  ],
+  "correct": 1,
+  "ms": 240
+ },
+ {
+  "clip": "u053-normal",
+  "voice": "gokul",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-fields",
+  "transcript": "Thol fourteen.",
+  "expected": [
+   "shoulder=14"
+  ],
+  "got": [
+   "shoulder=14"
+  ],
+  "correct": 1,
+  "ms": 209
+ },
+ {
+  "clip": "u053-fast",
+  "voice": "gokul",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-fields",
+  "transcript": "Thol padhinaangu.",
+  "expected": [
+   "shoulder=14"
+  ],
+  "got": [
+   "shoulder=14"
+  ],
+  "correct": 1,
+  "ms": 228
+ },
+ {
+  "clip": "u053-noisy",
+  "voice": "gokul",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-fields",
+  "transcript": "Total fourteen.",
+  "expected": [
+   "shoulder=14"
+  ],
+  "got": [
+   "total=14"
+  ],
+  "correct": 0,
+  "ms": 239
+ },
+ {
+  "clip": "u032-normal",
+  "voice": "vijay",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Armhole sixteen arai.",
+  "expected": [
+   "armhole=16.5"
+  ],
+  "got": [
+   "armhole=16.5"
+  ],
+  "correct": 1,
+  "ms": 225
+ },
+ {
+  "clip": "u032-fast",
+  "voice": "vijay",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Armhole sixteen arai.",
+  "expected": [
+   "armhole=16.5"
+  ],
+  "got": [
+   "armhole=16.5"
+  ],
+  "correct": 1,
+  "ms": 242
+ },
+ {
+  "clip": "u032-noisy",
+  "voice": "vijay",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Armhole sixteen arai.",
+  "expected": [
+   "armhole=16.5"
+  ],
+  "got": [
+   "armhole=16.5"
+  ],
+  "correct": 1,
+  "ms": 230
+ },
+ {
+  "clip": "u024-normal",
+  "voice": "shruti",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Sleeve round padhinondru.",
+  "expected": [
+   "sleeveRound=11"
+  ],
+  "got": [
+   "sleeveRound=11"
+  ],
+  "correct": 1,
+  "ms": 225
+ },
+ {
+  "clip": "u024-fast",
+  "voice": "shruti",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Sleeve round padhinondru.",
+  "expected": [
+   "sleeveRound=11"
+  ],
+  "got": [
+   "sleeveRound=11"
+  ],
+  "correct": 1,
+  "ms": 249
+ },
+ {
+  "clip": "u024-noisy",
+  "voice": "shruti",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Sleeve round padhinondru.",
+  "expected": [
+   "sleeveRound=11"
+  ],
+  "got": [
+   "sleeveRound=11"
+  ],
+  "correct": 1,
+  "ms": 219
+ },
+ {
+  "clip": "u096-normal",
+  "voice": "suhani",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Aama, sari.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 233
+ },
+ {
+  "clip": "u096-fast",
+  "voice": "suhani",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Aama sari.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 239
+ },
+ {
+  "clip": "u096-noisy",
+  "voice": "suhani",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Aama, sari.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 217
+ },
+ {
+  "clip": "u075-normal",
+  "voice": "mohit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Motham two thousand.",
+  "expected": [
+   "total=2000"
+  ],
+  "got": [
+   "total=2000"
+  ],
+  "correct": 1,
+  "ms": 267
+ },
+ {
+  "clip": "u075-fast",
+  "voice": "mohit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Motham two thousand.",
+  "expected": [
+   "total=2000"
+  ],
+  "got": [
+   "total=2000"
+  ],
+  "correct": 1,
+  "ms": 270
+ },
+ {
+  "clip": "u075-noisy",
+  "voice": "mohit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Motham two thousand.",
+  "expected": [
+   "total=2000"
+  ],
+  "got": [
+   "total=2000"
+  ],
+  "correct": 1,
+  "ms": 263
+ },
+ {
+  "clip": "u038-normal",
+  "voice": "kavitha",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Shoulder padhinaalu arai.",
+  "expected": [
+   "shoulder=14.5"
+  ],
+  "got": [
+   "shoulder=14.5"
+  ],
+  "correct": 1,
+  "ms": 232
+ },
+ {
+  "clip": "u038-fast",
+  "voice": "kavitha",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Shoulder padhinaalu arai.",
+  "expected": [
+   "shoulder=14.5"
+  ],
+  "got": [
+   "shoulder=14.5"
+  ],
+  "correct": 1,
+  "ms": 201
+ },
+ {
+  "clip": "u038-noisy",
+  "voice": "kavitha",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Shoulder padhinaalu arai.",
+  "expected": [
+   "shoulder=14.5"
+  ],
+  "got": [
+   "shoulder=14.5"
+  ],
+  "correct": 1,
+  "ms": 263
+ },
+ {
+  "clip": "u012-normal",
+  "voice": "rehan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Length fourteen.",
+  "expected": [
+   "length=14"
+  ],
+  "got": [
+   "length=14"
+  ],
+  "correct": 1,
+  "ms": 211
+ },
+ {
+  "clip": "u012-fast",
+  "voice": "rehan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Length fourteen.",
+  "expected": [
+   "length=14"
+  ],
+  "got": [
+   "length=14"
+  ],
+  "correct": 1,
+  "ms": 250
+ },
+ {
+  "clip": "u012-noisy",
+  "voice": "rehan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Length fourteen.",
+  "expected": [
+   "length=14"
+  ],
+  "got": [
+   "length=14"
+  ],
+  "correct": 1,
+  "ms": 240
+ },
+ {
+  "clip": "u040-normal",
+  "voice": "soham",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Chest thirty four, ilath thirty five.",
+  "expected": [
+   "chest=35"
+  ],
+  "got": [
+   "chest=35"
+  ],
+  "correct": 1,
+  "ms": 237
+ },
+ {
+  "clip": "u040-fast",
+  "voice": "soham",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Chest thirty four, inlet thirty five.",
+  "expected": [
+   "chest=35"
+  ],
+  "got": [
+   "chest=34"
+  ],
+  "correct": 0,
+  "ms": 279
+ },
+ {
+  "clip": "u040-noisy",
+  "voice": "soham",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Chest thirty four, ilath thirty five.",
+  "expected": [
+   "chest=35"
+  ],
+  "got": [
+   "chest=35"
+  ],
+  "correct": 1,
+  "ms": 279
+ },
+ {
+  "clip": "u006-normal",
+  "voice": "rupali",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Chest thirty eight.",
+  "expected": [
+   "chest=38"
+  ],
+  "got": [
+   "chest=38"
+  ],
+  "correct": 1,
+  "ms": 440
+ },
+ {
+  "clip": "u006-fast",
+  "voice": "rupali",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Chest thirty eight.",
+  "expected": [
+   "chest=38"
+  ],
+  "got": [
+   "chest=38"
+  ],
+  "correct": 1,
+  "ms": 223
+ },
+ {
+  "clip": "u006-noisy",
+  "voice": "rupali",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Chest thirty eight.",
+  "expected": [
+   "chest=38"
+  ],
+  "got": [
+   "chest=38"
+  ],
+  "correct": 1,
+  "ms": 210
+ },
+ {
+  "clip": "u066-normal",
+  "voice": "aravind_ta_ads",
+  "source": "sarvam-v4-flash",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "design",
+  "transcript": "Keyhole neck three quarter sleeve.",
+  "expected": [
+   "neckStyle=keyhole",
+   "sleeveStyle=three-quarter"
+  ],
+  "got": [
+   "neckStyle=keyhole",
+   "sleeveStyle=three-quarter"
+  ],
+  "correct": 2,
+  "ms": 311
+ },
+ {
+  "clip": "u066-fast",
+  "voice": "aravind_ta_ads",
+  "source": "sarvam-v4-flash",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "design",
+  "transcript": "Keyhole neck three quarter sleeve.",
+  "expected": [
+   "neckStyle=keyhole",
+   "sleeveStyle=three-quarter"
+  ],
+  "got": [
+   "neckStyle=keyhole",
+   "sleeveStyle=three-quarter"
+  ],
+  "correct": 2,
+  "ms": 287
+ },
+ {
+  "clip": "u066-noisy",
+  "voice": "aravind_ta_ads",
+  "source": "sarvam-v4-flash",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "design",
+  "transcript": "Keyhole neck three quarter sleeve.",
+  "expected": [
+   "neckStyle=keyhole",
+   "sleeveStyle=three-quarter"
+  ],
+  "got": [
+   "neckStyle=keyhole",
+   "sleeveStyle=three-quarter"
+  ],
+  "correct": 2,
+  "ms": 268
+ },
+ {
+  "clip": "u062-normal",
+  "voice": "aravind_ta_suspense",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "design",
+  "transcript": "Silk Sweetheart neck.",
+  "expected": [
+   "fabric=silk",
+   "neckStyle=sweetheart"
+  ],
+  "got": [
+   "fabric=silk",
+   "neckStyle=sweetheart"
+  ],
+  "correct": 2,
+  "ms": 456
+ },
+ {
+  "clip": "u062-fast",
+  "voice": "aravind_ta_suspense",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "design",
+  "transcript": "Silk sweetheart neck.",
+  "expected": [
+   "fabric=silk",
+   "neckStyle=sweetheart"
+  ],
+  "got": [
+   "fabric=silk",
+   "neckStyle=sweetheart"
+  ],
+  "correct": 2,
+  "ms": 1101
+ },
+ {
+  "clip": "u062-noisy",
+  "voice": "aravind_ta_suspense",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "design",
+  "transcript": "Sik sweetheart neck.",
+  "expected": [
+   "fabric=silk",
+   "neckStyle=sweetheart"
+  ],
+  "got": [
+   "neckStyle=sweetheart"
+  ],
+  "correct": 1,
+  "ms": 210
+ },
+ {
+  "clip": "u079-normal",
+  "voice": "gokul_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Kavitha order ready.",
+  "expected": [
+   "intent:ready:kavitha"
+  ],
+  "got": [
+   "intent:ready:kavitha"
+  ],
+  "correct": 1,
+  "ms": 219
+ },
+ {
+  "clip": "u079-fast",
+  "voice": "gokul_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Kavitha order ready.",
+  "expected": [
+   "intent:ready:kavitha"
+  ],
+  "got": [
+   "intent:ready:kavitha"
+  ],
+  "correct": 1,
+  "ms": 260
+ },
+ {
+  "clip": "u079-noisy",
+  "voice": "gokul_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Kavitha order ready.",
+  "expected": [
+   "intent:ready:kavitha"
+  ],
+  "got": [
+   "intent:ready:kavitha"
+  ],
+  "correct": 1,
+  "ms": 225
+ },
+ {
+  "clip": "u026-normal",
+  "voice": "vijay_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Length fifteen kaal.",
+  "expected": [
+   "length=15.25"
+  ],
+  "got": [
+   "length=15.25"
+  ],
+  "correct": 1,
+  "ms": 246
+ },
+ {
+  "clip": "u026-fast",
+  "voice": "vijay_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Length fifteen kaal.",
+  "expected": [
+   "length=15.25"
+  ],
+  "got": [
+   "length=15.25"
+  ],
+  "correct": 1,
+  "ms": 257
+ },
+ {
+  "clip": "u026-noisy",
+  "voice": "vijay_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Length fifteen kaal.",
+  "expected": [
+   "length=15.25"
+  ],
+  "got": [
+   "length=15.25"
+  ],
+  "correct": 1,
+  "ms": 244
+ },
+ {
+  "clip": "u092-normal",
+  "voice": "Vani",
+  "source": "mac",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Save pannu.",
+  "expected": [
+   "cmd:save"
+  ],
+  "got": [
+   "cmd:save"
+  ],
+  "correct": 1,
+  "ms": 209
+ },
+ {
+  "clip": "u092-fast",
+  "voice": "Vani",
+  "source": "mac",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "See pannu.",
+  "expected": [
+   "cmd:save"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 259
+ },
+ {
+  "clip": "u092-noisy",
+  "voice": "Vani",
+  "source": "mac",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Saree pannunga.",
+  "expected": [
+   "cmd:save"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 228
+ },
+ {
+  "clip": "u004-normal",
+  "voice": "Aman",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Sleeve padhinondru.",
+  "expected": [
+   "sleeveLength=11"
+  ],
+  "got": [
+   "sleeveLength=11"
+  ],
+  "correct": 1,
+  "ms": 662
+ },
+ {
+  "clip": "u004-fast",
+  "voice": "Aman",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Sleeve padhinondru.",
+  "expected": [
+   "sleeveLength=11"
+  ],
+  "got": [
+   "sleeveLength=11"
+  ],
+  "correct": 1,
+  "ms": 206
+ },
+ {
+  "clip": "u004-noisy",
+  "voice": "Aman",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Sleeve eleven.",
+  "expected": [
+   "sleeveLength=11"
+  ],
+  "got": [
+   "sleeveLength=11"
+  ],
+  "correct": 1,
+  "ms": 284
+ },
+ {
+  "clip": "u052-normal",
+  "voice": "Rishi",
+  "source": "mac",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "tamil-fields",
+  "transcript": "Aidu aru irubathi onbadhu.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 203
+ },
+ {
+  "clip": "u052-fast",
+  "voice": "Rishi",
+  "source": "mac",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "tamil-fields",
+  "transcript": "I W twenty nine.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 204
+ },
+ {
+  "clip": "u052-noisy",
+  "voice": "Rishi",
+  "source": "mac",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "tamil-fields",
+  "transcript": "IW twenty nine.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 244
+ },
+ {
+  "clip": "u083-normal",
+  "voice": "Tara",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Anita order ready.",
+  "expected": [
+   "intent:ready:anitha"
+  ],
+  "got": [
+   "intent:ready:anita"
+  ],
+  "correct": 0,
+  "ms": 237
+ },
+ {
+  "clip": "u083-fast",
+  "voice": "Tara",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Anita order ready.",
+  "expected": [
+   "intent:ready:anitha"
+  ],
+  "got": [
+   "intent:ready:anita"
+  ],
+  "correct": 0,
+  "ms": 233
+ },
+ {
+  "clip": "u083-noisy",
+  "voice": "Tara",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Anita order ready.",
+  "expected": [
+   "intent:ready:anitha"
+  ],
+  "got": [
+   "intent:ready:anita"
+  ],
+  "correct": 0,
+  "ms": 488
+ },
+ {
+  "clip": "u074-normal",
+  "voice": "Lekha",
+  "source": "mac",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Advance on thousand.",
+  "expected": [
+   "advance=1000"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 206
+ },
+ {
+  "clip": "u074-fast",
+  "voice": "Lekha",
+  "source": "mac",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Advance on thousand.",
+  "expected": [
+   "advance=1000"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 212
+ },
+ {
+  "clip": "u074-noisy",
+  "voice": "Lekha",
+  "source": "mac",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Advance on thousand.",
+  "expected": [
+   "advance=1000"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 243
+ },
+ {
+  "clip": "u042-normal",
+  "voice": "shubh",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Length sixteen, maathu fifteen.",
+  "expected": [
+   "length=15"
+  ],
+  "got": [
+   "length=15"
+  ],
+  "correct": 1,
+  "ms": 273
+ },
+ {
+  "clip": "u042-fast",
+  "voice": "shubh",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Length sixteen, maathu fifteen.",
+  "expected": [
+   "length=15"
+  ],
+  "got": [
+   "length=15"
+  ],
+  "correct": 1,
+  "ms": 229
+ },
+ {
+  "clip": "u042-noisy",
+  "voice": "shubh",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Length sixteen mattu fifteen.",
+  "expected": [
+   "length=15"
+  ],
+  "got": [
+   "length=15"
+  ],
+  "correct": 1,
+  "ms": 238
+ },
+ {
+  "clip": "u064-normal",
+  "voice": "aditya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "design",
+  "transcript": "Pattu halter neck.",
+  "expected": [
+   "fabric=silk",
+   "neckStyle=halter"
+  ],
+  "got": [
+   "fabric=silk",
+   "neckStyle=halter"
+  ],
+  "correct": 2,
+  "ms": 228
+ },
+ {
+  "clip": "u064-fast",
+  "voice": "aditya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "design",
+  "transcript": "Pattu, halter neck.",
+  "expected": [
+   "fabric=silk",
+   "neckStyle=halter"
+  ],
+  "got": [
+   "fabric=silk",
+   "neckStyle=halter"
+  ],
+  "correct": 2,
+  "ms": 229
+ },
+ {
+  "clip": "u064-noisy",
+  "voice": "aditya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "design",
+  "transcript": "Pattu halter neck.",
+  "expected": [
+   "fabric=silk",
+   "neckStyle=halter"
+  ],
+  "got": [
+   "fabric=silk",
+   "neckStyle=halter"
+  ],
+  "correct": 2,
+  "ms": 206
+ },
+ {
+  "clip": "u007-normal",
+  "voice": "ritu",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Base thirty two, length sixteen.",
+  "expected": [
+   "waist=32",
+   "length=16"
+  ],
+  "got": [
+   "length=16"
+  ],
+  "correct": 1,
+  "ms": 215
+ },
+ {
+  "clip": "u007-fast",
+  "voice": "ritu",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Base thirty two, length sixteen.",
+  "expected": [
+   "waist=32",
+   "length=16"
+  ],
+  "got": [
+   "length=16"
+  ],
+  "correct": 1,
+  "ms": 194
+ },
+ {
+  "clip": "u007-noisy",
+  "voice": "ritu",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Base thirty two, length sixteen.",
+  "expected": [
+   "waist=32",
+   "length=16"
+  ],
+  "got": [
+   "length=16"
+  ],
+  "correct": 1,
+  "ms": 273
+ },
+ {
+  "clip": "u019-normal",
+  "voice": "priya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Chest muppathi naangu, waist muppathu.",
+  "expected": [
+   "chest=34",
+   "waist=30"
+  ],
+  "got": [
+   "chest=34",
+   "waist=30"
+  ],
+  "correct": 2,
+  "ms": 284
+ },
+ {
+  "clip": "u019-fast",
+  "voice": "priya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Chest muppathi naangu, waist muppathu.",
+  "expected": [
+   "chest=34",
+   "waist=30"
+  ],
+  "got": [
+   "chest=34",
+   "waist=30"
+  ],
+  "correct": 2,
+  "ms": 295
+ },
+ {
+  "clip": "u019-noisy",
+  "voice": "priya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Chest muppathi naangu, waist muppadhu.",
+  "expected": [
+   "chest=34",
+   "waist=30"
+  ],
+  "got": [
+   "chest=34",
+   "waist=30"
+  ],
+  "correct": 2,
+  "ms": 221
+ },
+ {
+  "clip": "u067-normal",
+  "voice": "neha",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Delivery Friday.",
+  "expected": [
+   "delivery"
+  ],
+  "got": [
+   "delivery"
+  ],
+  "correct": 1,
+  "ms": 227
+ },
+ {
+  "clip": "u067-fast",
+  "voice": "neha",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Delivery Friday.",
+  "expected": [
+   "delivery"
+  ],
+  "got": [
+   "delivery"
+  ],
+  "correct": 1,
+  "ms": 221
+ },
+ {
+  "clip": "u067-noisy",
+  "voice": "neha",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Delivery Friday.",
+  "expected": [
+   "delivery"
+  ],
+  "got": [
+   "delivery"
+  ],
+  "correct": 1,
+  "ms": 515
+ },
+ {
+  "clip": "u076-normal",
+  "voice": "rahul",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Muppadhu poonam seven hundred.",
+  "expected": [
+   "advance=700"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 260
+ },
+ {
+  "clip": "u076-fast",
+  "voice": "rahul",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Mundonam seven hundred.",
+  "expected": [
+   "advance=700"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 254
+ },
+ {
+  "clip": "u076-noisy",
+  "voice": "rahul",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Munponam seven hundred.",
+  "expected": [
+   "advance=700"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 187
+ },
+ {
+  "clip": "u003-normal",
+  "voice": "pooja",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Length fifteen, shoulder fourteen.",
+  "expected": [
+   "length=15",
+   "shoulder=14"
+  ],
+  "got": [
+   "length=15",
+   "shoulder=14"
+  ],
+  "correct": 2,
+  "ms": 266
+ },
+ {
+  "clip": "u003-fast",
+  "voice": "pooja",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Length fifteen, shoulder fourteen.",
+  "expected": [
+   "length=15",
+   "shoulder=14"
+  ],
+  "got": [
+   "length=15",
+   "shoulder=14"
+  ],
+  "correct": 2,
+  "ms": 207
+ },
+ {
+  "clip": "u003-noisy",
+  "voice": "pooja",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Length fifteen, shoulder fourteen.",
+  "expected": [
+   "length=15",
+   "shoulder=14"
+  ],
+  "got": [
+   "length=15",
+   "shoulder=14"
+  ],
+  "correct": 2,
+  "ms": 212
+ },
+ {
+  "clip": "u037-normal",
+  "voice": "rohan",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Just thirty eight and a half.",
+  "expected": [
+   "chest=38.5"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 267
+ },
+ {
+  "clip": "u037-fast",
+  "voice": "rohan",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Just thirty eight and a half.",
+  "expected": [
+   "chest=38.5"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 257
+ },
+ {
+  "clip": "u037-noisy",
+  "voice": "rohan",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Just thirty eight and a half.",
+  "expected": [
+   "chest=38.5"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 280
+ },
+ {
+  "clip": "u045-normal",
+  "voice": "simran",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Front neck eight, sorry seven.",
+  "expected": [
+   "frontNeck=7"
+  ],
+  "got": [
+   "frontNeck=7"
+  ],
+  "correct": 1,
+  "ms": 292
+ },
+ {
+  "clip": "u045-fast",
+  "voice": "simran",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Front neck eight, sorry seven.",
+  "expected": [
+   "frontNeck=7"
+  ],
+  "got": [
+   "frontNeck=7"
+  ],
+  "correct": 1,
+  "ms": 219
+ },
+ {
+  "clip": "u045-noisy",
+  "voice": "simran",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Front neck eight, sorry seven.",
+  "expected": [
+   "frontNeck=7"
+  ],
+  "got": [
+   "frontNeck=7"
+  ],
+  "correct": 1,
+  "ms": 322
+ },
+ {
+  "clip": "u025-normal",
+  "voice": "kavya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Chest thirty four aayiruchu.",
+  "expected": [
+   "chest=34.5"
+  ],
+  "got": [
+   "chest=34"
+  ],
+  "correct": 0,
+  "ms": 217
+ },
+ {
+  "clip": "u025-fast",
+  "voice": "kavya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Chest thirty four aara?",
+  "expected": [
+   "chest=34.5"
+  ],
+  "got": [
+   "chest=34"
+  ],
+  "correct": 0,
+  "ms": 253
+ },
+ {
+  "clip": "u025-noisy",
+  "voice": "kavya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Chest thirty four aa right.",
+  "expected": [
+   "chest=34.5"
+  ],
+  "got": [
+   "chest=34"
+  ],
+  "correct": 0,
+  "ms": 204
+ },
+ {
+  "clip": "u036-normal",
+  "voice": "amit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Length fifteen and a half.",
+  "expected": [
+   "length=15.5"
+  ],
+  "got": [
+   "length=15.5"
+  ],
+  "correct": 1,
+  "ms": 196
+ },
+ {
+  "clip": "u036-fast",
+  "voice": "amit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Length fifteen and a half.",
+  "expected": [
+   "length=15.5"
+  ],
+  "got": [
+   "length=15.5"
+  ],
+  "correct": 1,
+  "ms": 236
+ },
+ {
+  "clip": "u036-noisy",
+  "voice": "amit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Length fifteen and a half.",
+  "expected": [
+   "length=15.5"
+  ],
+  "got": [
+   "length=15.5"
+  ],
+  "correct": 1,
+  "ms": 201
+ },
+ {
+  "clip": "u070-normal",
+  "voice": "dev",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Delivery Friday, advance five hundred, total fifteen hundred.",
+  "expected": [
+   "delivery",
+   "advance=500",
+   "total=1500"
+  ],
+  "got": [
+   "delivery",
+   "advance=500",
+   "total=1500"
+  ],
+  "correct": 3,
+  "ms": 282
+ },
+ {
+  "clip": "u070-fast",
+  "voice": "dev",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Delivery Friday, advance five hundred, total fifteen hundred.",
+  "expected": [
+   "delivery",
+   "advance=500",
+   "total=1500"
+  ],
+  "got": [
+   "delivery",
+   "advance=500",
+   "total=1500"
+  ],
+  "correct": 3,
+  "ms": 412
+ },
+ {
+  "clip": "u070-noisy",
+  "voice": "dev",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Delivery Friday, advance five hundred, total fifteen hundred.",
+  "expected": [
+   "delivery",
+   "advance=500",
+   "total=1500"
+  ],
+  "got": [
+   "delivery",
+   "advance=500",
+   "total=1500"
+  ],
+  "correct": 3,
+  "ms": 309
+ },
+ {
+  "clip": "u085-normal",
+  "voice": "ishita",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Deepa pudhu blouse.",
+  "expected": [
+   "intent:newOrder:deepa"
+  ],
+  "got": [
+   "intent:newOrder:deepa"
+  ],
+  "correct": 1,
+  "ms": 215
+ },
+ {
+  "clip": "u085-fast",
+  "voice": "ishita",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Deepa pudhu blouse.",
+  "expected": [
+   "intent:newOrder:deepa"
+  ],
+  "got": [
+   "intent:newOrder:deepa"
+  ],
+  "correct": 1,
+  "ms": 238
+ },
+ {
+  "clip": "u085-noisy",
+  "voice": "ishita",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Deepa pudhu blouse.",
+  "expected": [
+   "intent:newOrder:deepa"
+  ],
+  "got": [
+   "intent:newOrder:deepa"
+  ],
+  "correct": 1,
+  "ms": 239
+ },
+ {
+  "clip": "u088-normal",
+  "voice": "shreya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Sumathi, new blouse.",
+  "expected": [
+   "intent:newOrder:sumathi"
+  ],
+  "got": [
+   "intent:newOrder:sumathi"
+  ],
+  "correct": 1,
+  "ms": 260
+ },
+ {
+  "clip": "u088-fast",
+  "voice": "shreya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Sumathi, new blouse.",
+  "expected": [
+   "intent:newOrder:sumathi"
+  ],
+  "got": [
+   "intent:newOrder:sumathi"
+  ],
+  "correct": 1,
+  "ms": 288
+ },
+ {
+  "clip": "u088-noisy",
+  "voice": "shreya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Sumathi, new blouse.",
+  "expected": [
+   "intent:newOrder:sumathi"
+  ],
+  "got": [
+   "intent:newOrder:sumathi"
+  ],
+  "correct": 1,
+  "ms": 248
+ },
+ {
+  "clip": "u081-normal",
+  "voice": "ratan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Innaikku delivery enna?",
+  "expected": [
+   "intent:today"
+  ],
+  "got": [
+   "delivery",
+   "intent:today"
+  ],
+  "correct": 1,
+  "ms": 268
+ },
+ {
+  "clip": "u081-fast",
+  "voice": "ratan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Innaikku delivery enna?",
+  "expected": [
+   "intent:today"
+  ],
+  "got": [
+   "delivery",
+   "intent:today"
+  ],
+  "correct": 1,
+  "ms": 196
+ },
+ {
+  "clip": "u081-noisy",
+  "voice": "ratan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Innaikku delivery enna?",
+  "expected": [
+   "intent:today"
+  ],
+  "got": [
+   "delivery",
+   "intent:today"
+  ],
+  "correct": 1,
+  "ms": 202
+ },
+ {
+  "clip": "u013-normal",
+  "voice": "varun",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Chest mukkal thiyar.",
+  "expected": [
+   "chest=36"
+  ],
+  "got": [
+   "chest=0.75"
+  ],
+  "correct": 0,
+  "ms": 285
+ },
+ {
+  "clip": "u013-fast",
+  "voice": "varun",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Chest mukkalai.",
+  "expected": [
+   "chest=36"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 227
+ },
+ {
+  "clip": "u013-noisy",
+  "voice": "varun",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Chest mukkal thiyandhu.",
+  "expected": [
+   "chest=36"
+  ],
+  "got": [
+   "chest=0.75"
+  ],
+  "correct": 0,
+  "ms": 229
+ },
+ {
+  "clip": "u098-normal",
+  "voice": "manan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Skip.",
+  "expected": [
+   "cmd:skip"
+  ],
+  "got": [
+   "cmd:skip"
+  ],
+  "correct": 1,
+  "ms": 196
+ },
+ {
+  "clip": "u098-fast",
+  "voice": "manan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Skip.",
+  "expected": [
+   "cmd:skip"
+  ],
+  "got": [
+   "cmd:skip"
+  ],
+  "correct": 1,
+  "ms": 200
+ },
+ {
+  "clip": "u098-noisy",
+  "voice": "manan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Skip.",
+  "expected": [
+   "cmd:skip"
+  ],
+  "got": [
+   "cmd:skip"
+  ],
+  "correct": 1,
+  "ms": 272
+ },
+ {
+  "clip": "u072-normal",
+  "voice": "sumit",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Naalaikku delivery.",
+  "expected": [
+   "delivery"
+  ],
+  "got": [
+   "delivery"
+  ],
+  "correct": 1,
+  "ms": 210
+ },
+ {
+  "clip": "u072-fast",
+  "voice": "sumit",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Naalaikku delivery.",
+  "expected": [
+   "delivery"
+  ],
+  "got": [
+   "delivery"
+  ],
+  "correct": 1,
+  "ms": 229
+ },
+ {
+  "clip": "u072-noisy",
+  "voice": "sumit",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Naalaikku delivery.",
+  "expected": [
+   "delivery"
+  ],
+  "got": [
+   "delivery"
+  ],
+  "correct": 1,
+  "ms": 194
+ },
+ {
+  "clip": "u063-normal",
+  "voice": "roopa",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "design",
+  "transcript": "Elbow sleeve romba tight.",
+  "expected": [
+   "sleeveStyle=elbow",
+   "fit=very tight"
+  ],
+  "got": [
+   "sleeveStyle=elbow",
+   "fit=very tight"
+  ],
+  "correct": 2,
+  "ms": 252
+ },
+ {
+  "clip": "u063-fast",
+  "voice": "roopa",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "design",
+  "transcript": "Elbow sleeve romba tight.",
+  "expected": [
+   "sleeveStyle=elbow",
+   "fit=very tight"
+  ],
+  "got": [
+   "sleeveStyle=elbow",
+   "fit=very tight"
+  ],
+  "correct": 2,
+  "ms": 219
+ },
+ {
+  "clip": "u063-noisy",
+  "voice": "roopa",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "design",
+  "transcript": "Elbow sleeve romba tight.",
+  "expected": [
+   "sleeveStyle=elbow",
+   "fit=very tight"
+  ],
+  "got": [
+   "sleeveStyle=elbow",
+   "fit=very tight"
+  ],
+  "correct": 2,
+  "ms": 264
+ },
+ {
+  "clip": "u039-normal",
+  "voice": "kabir",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Waist twenty eight, ilaiyam twenty nine.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [
+   "waist=29"
+  ],
+  "correct": 1,
+  "ms": 266
+ },
+ {
+  "clip": "u039-fast",
+  "voice": "kabir",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Waist twenty eight, ilaiyam twenty nine.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [
+   "waist=29"
+  ],
+  "correct": 1,
+  "ms": 246
+ },
+ {
+  "clip": "u039-noisy",
+  "voice": "kabir",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Waist twenty eight, ilak twenty nine.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [
+   "waist=28"
+  ],
+  "correct": 0,
+  "ms": 250
+ },
+ {
+  "clip": "u097-normal",
+  "voice": "aayan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Done.",
+  "expected": [
+   "cmd:save"
+  ],
+  "got": [
+   "cmd:save"
+  ],
+  "correct": 1,
+  "ms": 682
+ },
+ {
+  "clip": "u097-fast",
+  "voice": "aayan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Done.",
+  "expected": [
+   "cmd:save"
+  ],
+  "got": [
+   "cmd:save"
+  ],
+  "correct": 1,
+  "ms": 261
+ },
+ {
+  "clip": "u097-noisy",
+  "voice": "aayan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Done.",
+  "expected": [
+   "cmd:save"
+  ],
+  "got": [
+   "cmd:save"
+  ],
+  "correct": 1,
+  "ms": 210
+ },
+ {
+  "clip": "u071-normal",
+  "voice": "ashutosh",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Total twelve hundred, advance three hundred.",
+  "expected": [
+   "total=1200",
+   "advance=300"
+  ],
+  "got": [
+   "total=1200",
+   "advance=300"
+  ],
+  "correct": 2,
+  "ms": 274
+ },
+ {
+  "clip": "u071-fast",
+  "voice": "ashutosh",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Total twelve hundred, advance three hundred.",
+  "expected": [
+   "total=1200",
+   "advance=300"
+  ],
+  "got": [
+   "total=1200",
+   "advance=300"
+  ],
+  "correct": 2,
+  "ms": 241
+ },
+ {
+  "clip": "u071-noisy",
+  "voice": "ashutosh",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Total twelve hundred, advance three hundred.",
+  "expected": [
+   "total=1200",
+   "advance=300"
+  ],
+  "got": [
+   "total=1200",
+   "advance=300"
+  ],
+  "correct": 2,
+  "ms": 213
+ },
+ {
+  "clip": "u084-normal",
+  "voice": "advait",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Revathi delivered.",
+  "expected": [
+   "intent:delivered:revathi"
+  ],
+  "got": [
+   "intent:delivered:revathi"
+  ],
+  "correct": 1,
+  "ms": 312
+ },
+ {
+  "clip": "u084-fast",
+  "voice": "advait",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Revathi delivered.",
+  "expected": [
+   "intent:delivered:revathi"
+  ],
+  "got": [
+   "intent:delivered:revathi"
+  ],
+  "correct": 1,
+  "ms": 416
+ },
+ {
+  "clip": "u084-noisy",
+  "voice": "advait",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Revathi benivult.",
+  "expected": [
+   "intent:delivered:revathi"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 204
+ },
+ {
+  "clip": "u011-normal",
+  "voice": "anand",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Chest forty, waist thirty four.",
+  "expected": [
+   "chest=40",
+   "waist=34"
+  ],
+  "got": [
+   "chest=40",
+   "waist=34"
+  ],
+  "correct": 2,
+  "ms": 287
+ },
+ {
+  "clip": "u011-fast",
+  "voice": "anand",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Chest forty, waist thirty four.",
+  "expected": [
+   "chest=40",
+   "waist=34"
+  ],
+  "got": [
+   "chest=40",
+   "waist=34"
+  ],
+  "correct": 2,
+  "ms": 270
+ },
+ {
+  "clip": "u011-noisy",
+  "voice": "anand",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Chest forty, waist thirty four.",
+  "expected": [
+   "chest=40",
+   "waist=34"
+  ],
+  "got": [
+   "chest=40",
+   "waist=34"
+  ],
+  "correct": 2,
+  "ms": 435
+ },
+ {
+  "clip": "u078-normal",
+  "voice": "tanya",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Lakshmi blouse alavukku.",
+  "expected": [
+   "intent:newOrder:lakshmi"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 297
+ },
+ {
+  "clip": "u078-fast",
+  "voice": "tanya",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Lakshmi blouse alavu.",
+  "expected": [
+   "intent:newOrder:lakshmi"
+  ],
+  "got": [
+   "intent:newOrder:lakshmi"
+  ],
+  "correct": 1,
+  "ms": 237
+ },
+ {
+  "clip": "u078-noisy",
+  "voice": "tanya",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Lakshmi blouse alavu.",
+  "expected": [
+   "intent:newOrder:lakshmi"
+  ],
+  "got": [
+   "intent:newOrder:lakshmi"
+  ],
+  "correct": 1,
+  "ms": 246
+ },
+ {
+  "clip": "u094-normal",
+  "voice": "tarun",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Rendaam.",
+  "expected": [
+   "cmd:cancel"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 230
+ },
+ {
+  "clip": "u094-fast",
+  "voice": "tarun",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Vendam.",
+  "expected": [
+   "cmd:cancel"
+  ],
+  "got": [
+   "cmd:cancel"
+  ],
+  "correct": 1,
+  "ms": 197
+ },
+ {
+  "clip": "u094-noisy",
+  "voice": "tarun",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Vendam.",
+  "expected": [
+   "cmd:cancel"
+  ],
+  "got": [
+   "cmd:cancel"
+  ],
+  "correct": 1,
+  "ms": 249
+ },
+ {
+  "clip": "u059-normal",
+  "voice": "sunny",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "design",
+  "transcript": "Boat Mac cotton.",
+  "expected": [
+   "neckStyle=boat",
+   "fabric=cotton"
+  ],
+  "got": [
+   "neckStyle=boat",
+   "fabric=cotton"
+  ],
+  "correct": 2,
+  "ms": 257
+ },
+ {
+  "clip": "u059-fast",
+  "voice": "sunny",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "design",
+  "transcript": "Boot Mac cotton.",
+  "expected": [
+   "neckStyle=boat",
+   "fabric=cotton"
+  ],
+  "got": [
+   "fabric=cotton"
+  ],
+  "correct": 1,
+  "ms": 265
+ },
+ {
+  "clip": "u059-noisy",
+  "voice": "sunny",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "design",
+  "transcript": "Armhole, boat neck, cotton.",
+  "expected": [
+   "neckStyle=boat",
+   "fabric=cotton"
+  ],
+  "got": [
+   "neckStyle=boat",
+   "fabric=cotton"
+  ],
+  "correct": 2,
+  "ms": 192
+ },
+ {
+  "clip": "u069-normal",
+  "voice": "mani",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Total fifteen hundred.",
+  "expected": [
+   "total=1500"
+  ],
+  "got": [
+   "total=1500"
+  ],
+  "correct": 1,
+  "ms": 211
+ },
+ {
+  "clip": "u069-fast",
+  "voice": "mani",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Total fifteen hundred.",
+  "expected": [
+   "total=1500"
+  ],
+  "got": [
+   "total=1500"
+  ],
+  "correct": 1,
+  "ms": 246
+ },
+ {
+  "clip": "u069-noisy",
+  "voice": "mani",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Total fifteen hundred.",
+  "expected": [
+   "total=1500"
+  ],
+  "got": [
+   "total=1500"
+  ],
+  "correct": 1,
+  "ms": 300
+ },
+ {
+  "clip": "u090-normal",
+  "voice": "gokul",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Aama.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 208
+ },
+ {
+  "clip": "u090-fast",
+  "voice": "gokul",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Aama.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 316
+ },
+ {
+  "clip": "u090-noisy",
+  "voice": "gokul",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Aama.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 197
+ },
+ {
+  "clip": "u005-normal",
+  "voice": "vijay",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Armhole seventeen.",
+  "expected": [
+   "armhole=17"
+  ],
+  "got": [
+   "armhole=17"
+  ],
+  "correct": 1,
+  "ms": 226
+ },
+ {
+  "clip": "u005-fast",
+  "voice": "vijay",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Armhole seventeen.",
+  "expected": [
+   "armhole=17"
+  ],
+  "got": [
+   "armhole=17"
+  ],
+  "correct": 1,
+  "ms": 489
+ },
+ {
+  "clip": "u005-noisy",
+  "voice": "vijay",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Armhole seventeen.",
+  "expected": [
+   "armhole=17"
+  ],
+  "got": [
+   "armhole=17"
+  ],
+  "correct": 1,
+  "ms": 232
+ },
+ {
+  "clip": "u048-normal",
+  "voice": "shruti",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Adhu thappu.",
+  "expected": [
+   "cmd:undo"
+  ],
+  "got": [
+   "cmd:undo"
+  ],
+  "correct": 1,
+  "ms": 206
+ },
+ {
+  "clip": "u048-fast",
+  "voice": "shruti",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Adhu thappu.",
+  "expected": [
+   "cmd:undo"
+  ],
+  "got": [
+   "cmd:undo"
+  ],
+  "correct": 1,
+  "ms": 434
+ },
+ {
+  "clip": "u048-noisy",
+  "voice": "shruti",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Adhu thappu.",
+  "expected": [
+   "cmd:undo"
+  ],
+  "got": [
+   "cmd:undo"
+  ],
+  "correct": 1,
+  "ms": 320
+ },
+ {
+  "clip": "u017-normal",
+  "voice": "suhani",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Cleve pannirendu.",
+  "expected": [
+   "sleeveLength=12"
+  ],
+  "got": [
+   "sleeveLength=12"
+  ],
+  "correct": 1,
+  "ms": 247
+ },
+ {
+  "clip": "u017-fast",
+  "voice": "suhani",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Cleave pannirendu.",
+  "expected": [
+   "sleeveLength=12"
+  ],
+  "got": [
+   "sleeveLength=12"
+  ],
+  "correct": 1,
+  "ms": 239
+ },
+ {
+  "clip": "u017-noisy",
+  "voice": "suhani",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Cleave pannirendu.",
+  "expected": [
+   "sleeveLength=12"
+  ],
+  "got": [
+   "sleeveLength=12"
+  ],
+  "correct": 1,
+  "ms": 208
+ },
+ {
+  "clip": "u056-normal",
+  "voice": "mohit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-fields",
+  "transcript": "Aakula sixteen.",
+  "expected": [
+   "armhole=16"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 218
+ },
+ {
+  "clip": "u056-fast",
+  "voice": "mohit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-fields",
+  "transcript": "A kul sixteen.",
+  "expected": [
+   "armhole=16"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 243
+ },
+ {
+  "clip": "u056-noisy",
+  "voice": "mohit",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-fields",
+  "transcript": "Arai sixteen.",
+  "expected": [
+   "armhole=16"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 186
+ },
+ {
+  "clip": "u065-normal",
+  "voice": "kavitha",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "design",
+  "transcript": "Sleeveless konjam tight.",
+  "expected": [
+   "sleeveStyle=sleeveless",
+   "fit=slightly tight"
+  ],
+  "got": [
+   "sleeveStyle=sleeveless",
+   "fit=slightly tight"
+  ],
+  "correct": 2,
+  "ms": 242
+ },
+ {
+  "clip": "u065-fast",
+  "voice": "kavitha",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "design",
+  "transcript": "Sleeveless, konjam tight.",
+  "expected": [
+   "sleeveStyle=sleeveless",
+   "fit=slightly tight"
+  ],
+  "got": [
+   "sleeveStyle=sleeveless",
+   "fit=slightly tight"
+  ],
+  "correct": 2,
+  "ms": 289
+ },
+ {
+  "clip": "u065-noisy",
+  "voice": "kavitha",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "design",
+  "transcript": "Sleeveless, konjam tight.",
+  "expected": [
+   "sleeveStyle=sleeveless",
+   "fit=slightly tight"
+  ],
+  "got": [
+   "sleeveStyle=sleeveless",
+   "fit=slightly tight"
+  ],
+  "correct": 2,
+  "ms": 246
+ },
+ {
+  "clip": "u044-normal",
+  "voice": "rehan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Armhole fifteen, are matrum sixteen.",
+  "expected": [
+   "armhole=16"
+  ],
+  "got": [
+   "armhole=16"
+  ],
+  "correct": 1,
+  "ms": 261
+ },
+ {
+  "clip": "u044-fast",
+  "voice": "rehan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Armhole fifteen array matrum sixteen.",
+  "expected": [
+   "armhole=16"
+  ],
+  "got": [
+   "armhole=16"
+  ],
+  "correct": 1,
+  "ms": 957
+ },
+ {
+  "clip": "u044-noisy",
+  "voice": "rehan",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Armhole fifteen, are matru sixteen.",
+  "expected": [
+   "armhole=16"
+  ],
+  "got": [
+   "armhole=16"
+  ],
+  "correct": 1,
+  "ms": 552
+ },
+ {
+  "clip": "u073-normal",
+  "voice": "soham",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "order",
+  "transcript": "Delivery Monday total nine hundred.",
+  "expected": [
+   "delivery",
+   "total=900"
+  ],
+  "got": [
+   "delivery",
+   "total=900"
+  ],
+  "correct": 2,
+  "ms": 208
+ },
+ {
+  "clip": "u073-fast",
+  "voice": "soham",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "order",
+  "transcript": "Delivery Monday, total nine hundred.",
+  "expected": [
+   "delivery",
+   "total=900"
+  ],
+  "got": [
+   "delivery",
+   "total=900"
+  ],
+  "correct": 2,
+  "ms": 230
+ },
+ {
+  "clip": "u073-noisy",
+  "voice": "soham",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "order",
+  "transcript": "Delivery Monday, total nine hundred.",
+  "expected": [
+   "delivery",
+   "total=900"
+  ],
+  "got": [
+   "delivery",
+   "total=900"
+  ],
+  "correct": 2,
+  "ms": 224
+ },
+ {
+  "clip": "u047-normal",
+  "voice": "rupali",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Thappu.",
+  "expected": [
+   "cmd:undo"
+  ],
+  "got": [
+   "cmd:undo"
+  ],
+  "correct": 1,
+  "ms": 232
+ },
+ {
+  "clip": "u047-fast",
+  "voice": "rupali",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Thappu.",
+  "expected": [
+   "cmd:undo"
+  ],
+  "got": [
+   "cmd:undo"
+  ],
+  "correct": 1,
+  "ms": 526
+ },
+ {
+  "clip": "u047-noisy",
+  "voice": "rupali",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Thappu.",
+  "expected": [
+   "cmd:undo"
+  ],
+  "got": [
+   "cmd:undo"
+  ],
+  "correct": 1,
+  "ms": 218
+ },
+ {
+  "clip": "u049-normal",
+  "voice": "aravind_ta_ads",
+  "source": "sarvam-v4-flash",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Back neck eleven illa ten araikku.",
+  "expected": [
+   "backNeck=10.5"
+  ],
+  "got": [
+   "backNeck=10.5"
+  ],
+  "correct": 1,
+  "ms": 262
+ },
+ {
+  "clip": "u049-fast",
+  "voice": "aravind_ta_ads",
+  "source": "sarvam-v4-flash",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Back neck eleven illa ten araikku.",
+  "expected": [
+   "backNeck=10.5"
+  ],
+  "got": [
+   "backNeck=10.5"
+  ],
+  "correct": 1,
+  "ms": 427
+ },
+ {
+  "clip": "u049-noisy",
+  "voice": "aravind_ta_ads",
+  "source": "sarvam-v4-flash",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Back neck eleven illa ten arai.",
+  "expected": [
+   "backNeck=10.5"
+  ],
+  "got": [
+   "backNeck=10.5"
+  ],
+  "correct": 1,
+  "ms": 275
+ },
+ {
+  "clip": "u100-normal",
+  "voice": "aravind_ta_suspense",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Yes.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 236
+ },
+ {
+  "clip": "u100-fast",
+  "voice": "aravind_ta_suspense",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Yes.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 225
+ },
+ {
+  "clip": "u100-noisy",
+  "voice": "aravind_ta_suspense",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Yes.",
+  "expected": [
+   "cmd:yes"
+  ],
+  "got": [
+   "cmd:yes"
+  ],
+  "correct": 1,
+  "ms": 204
+ },
+ {
+  "clip": "u057-normal",
+  "voice": "gokul_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "tamil-fields",
+  "transcript": "Munkazhuthu seven.",
+  "expected": [
+   "frontNeck=7"
+  ],
+  "got": [
+   "frontNeck=7"
+  ],
+  "correct": 1,
+  "ms": 299
+ },
+ {
+  "clip": "u057-fast",
+  "voice": "gokul_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "tamil-fields",
+  "transcript": "Mun kazhuthu seven.",
+  "expected": [
+   "frontNeck=7"
+  ],
+  "got": [
+   "frontNeck=7"
+  ],
+  "correct": 1,
+  "ms": 255
+ },
+ {
+  "clip": "u057-noisy",
+  "voice": "gokul_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "tamil-fields",
+  "transcript": "Mun kazhuthu Agni seven.",
+  "expected": [
+   "frontNeck=7"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 237
+ },
+ {
+  "clip": "u061-normal",
+  "voice": "vijay_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "design",
+  "transcript": "Off sleeve.",
+  "expected": [
+   "sleeveStyle=puff"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 203
+ },
+ {
+  "clip": "u061-fast",
+  "voice": "vijay_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "design",
+  "transcript": "Off sleeve.",
+  "expected": [
+   "sleeveStyle=puff"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 230
+ },
+ {
+  "clip": "u061-noisy",
+  "voice": "vijay_ta_narration",
+  "source": "sarvam-v4-flash",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "design",
+  "transcript": "Off sleeve.",
+  "expected": [
+   "sleeveStyle=puff"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 197
+ },
+ {
+  "clip": "u009-normal",
+  "voice": "Vani",
+  "source": "mac",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Sleeve grand twelve.",
+  "expected": [
+   "sleeveRound=12"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 221
+ },
+ {
+  "clip": "u009-fast",
+  "voice": "Vani",
+  "source": "mac",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Sleeve grand twelve.",
+  "expected": [
+   "sleeveRound=12"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 205
+ },
+ {
+  "clip": "u009-noisy",
+  "voice": "Vani",
+  "source": "mac",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Slee grand plain.",
+  "expected": [
+   "sleeveRound=12"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 250
+ },
+ {
+  "clip": "u046-normal",
+  "voice": "Aman",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Waist muppathu, ila irupathi anbathu.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [
+   "waist=20"
+  ],
+  "correct": 0,
+  "ms": 239
+ },
+ {
+  "clip": "u046-fast",
+  "voice": "Aman",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Waist muppathu, ila irupathi anbathu.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [
+   "waist=20"
+  ],
+  "correct": 0,
+  "ms": 254
+ },
+ {
+  "clip": "u046-noisy",
+  "voice": "Aman",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Waist muppathu, ila irupathi anbathu.",
+  "expected": [
+   "waist=29"
+  ],
+  "got": [
+   "waist=20"
+  ],
+  "correct": 0,
+  "ms": 245
+ },
+ {
+  "clip": "u077-normal",
+  "voice": "Rishi",
+  "source": "mac",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "home",
+  "transcript": "Priya New Blouse.",
+  "expected": [
+   "intent:newOrder:priya"
+  ],
+  "got": [
+   "intent:newOrder:priya"
+  ],
+  "correct": 1,
+  "ms": 260
+ },
+ {
+  "clip": "u077-fast",
+  "voice": "Rishi",
+  "source": "mac",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "home",
+  "transcript": "Priya New Blouse.",
+  "expected": [
+   "intent:newOrder:priya"
+  ],
+  "got": [
+   "intent:newOrder:priya"
+  ],
+  "correct": 1,
+  "ms": 234
+ },
+ {
+  "clip": "u077-noisy",
+  "voice": "Rishi",
+  "source": "mac",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "home",
+  "transcript": "Priya New Blouses.",
+  "expected": [
+   "intent:newOrder:priya"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 223
+ },
+ {
+  "clip": "u015-normal",
+  "voice": "Tara",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Length padhinaindhu.",
+  "expected": [
+   "length=15"
+  ],
+  "got": [
+   "length=15"
+  ],
+  "correct": 1,
+  "ms": 256
+ },
+ {
+  "clip": "u015-fast",
+  "voice": "Tara",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Length padhinaindhu.",
+  "expected": [
+   "length=15"
+  ],
+  "got": [
+   "length=15"
+  ],
+  "correct": 1,
+  "ms": 241
+ },
+ {
+  "clip": "u015-noisy",
+  "voice": "Tara",
+  "source": "mac",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Length pudhinannu.",
+  "expected": [
+   "length=15"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 290
+ },
+ {
+  "clip": "u089-normal",
+  "voice": "Lekha",
+  "source": "mac",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "New Delhi-yil.",
+  "expected": [
+   "cmd:save"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 223
+ },
+ {
+  "clip": "u089-fast",
+  "voice": "Lekha",
+  "source": "mac",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "New Delhi-yil.",
+  "expected": [
+   "cmd:save"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 216
+ },
+ {
+  "clip": "u089-noisy",
+  "voice": "Lekha",
+  "source": "mac",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "New Gen G two.",
+  "expected": [
+   "cmd:save"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 208
+ },
+ {
+  "clip": "u021-normal",
+  "voice": "shubh",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Back neck pattu.",
+  "expected": [
+   "backNeck=10"
+  ],
+  "got": [
+   "fabric=silk"
+  ],
+  "correct": 0,
+  "ms": 213
+ },
+ {
+  "clip": "u021-fast",
+  "voice": "shubh",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Back neck patthu.",
+  "expected": [
+   "backNeck=10"
+  ],
+  "got": [
+   "backNeck=10"
+  ],
+  "correct": 1,
+  "ms": 218
+ },
+ {
+  "clip": "u021-noisy",
+  "voice": "shubh",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Back neck patthu.",
+  "expected": [
+   "backNeck=10"
+  ],
+  "got": [
+   "backNeck=10"
+  ],
+  "correct": 1,
+  "ms": 217
+ },
+ {
+  "clip": "u001-normal",
+  "voice": "aditya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "numbers",
+  "transcript": "Chest muppathi aaru.",
+  "expected": [
+   "chest=36"
+  ],
+  "got": [
+   "chest=36"
+  ],
+  "correct": 1,
+  "ms": 294
+ },
+ {
+  "clip": "u001-fast",
+  "voice": "aditya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "numbers",
+  "transcript": "Chest thirty six.",
+  "expected": [
+   "chest=36"
+  ],
+  "got": [
+   "chest=36"
+  ],
+  "correct": 1,
+  "ms": 232
+ },
+ {
+  "clip": "u001-noisy",
+  "voice": "aditya",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "numbers",
+  "transcript": "Chest thirty six.",
+  "expected": [
+   "chest=36"
+  ],
+  "got": [
+   "chest=36"
+  ],
+  "correct": 1,
+  "ms": 261
+ },
+ {
+  "clip": "u030-normal",
+  "voice": "ritu",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Front neck seven arrive.",
+  "expected": [
+   "frontNeck=7.5"
+  ],
+  "got": [
+   "frontNeck=7"
+  ],
+  "correct": 0,
+  "ms": 230
+ },
+ {
+  "clip": "u030-fast",
+  "voice": "ritu",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Front neck seven arai.",
+  "expected": [
+   "frontNeck=7.5"
+  ],
+  "got": [
+   "frontNeck=7.5"
+  ],
+  "correct": 1,
+  "ms": 213
+ },
+ {
+  "clip": "u030-noisy",
+  "voice": "ritu",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Front neck seven arrive.",
+  "expected": [
+   "frontNeck=7.5"
+  ],
+  "got": [
+   "frontNeck=7"
+  ],
+  "correct": 0,
+  "ms": 258
+ },
+ {
+  "clip": "u033-normal",
+  "voice": "priya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "fractions",
+  "transcript": "Chis muppathi aaru varai.",
+  "expected": [
+   "chest=36.5"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 510
+ },
+ {
+  "clip": "u033-fast",
+  "voice": "priya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "fractions",
+  "transcript": "Chees muppathi aaru arai.",
+  "expected": [
+   "chest=36.5"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 256
+ },
+ {
+  "clip": "u033-noisy",
+  "voice": "priya",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "fractions",
+  "transcript": "Chest muppathi aaru arai.",
+  "expected": [
+   "chest=36.5"
+  ],
+  "got": [
+   "chest=36.5"
+  ],
+  "correct": 1,
+  "ms": 270
+ },
+ {
+  "clip": "u022-normal",
+  "voice": "neha",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "tamil-numbers",
+  "transcript": "Chest naadpaddal.",
+  "expected": [
+   "chest=40"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 193
+ },
+ {
+  "clip": "u022-fast",
+  "voice": "neha",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "tamil-numbers",
+  "transcript": "Chest naarpadhal.",
+  "expected": [
+   "chest=40"
+  ],
+  "got": [
+   "chest=40"
+  ],
+  "correct": 1,
+  "ms": 274
+ },
+ {
+  "clip": "u022-noisy",
+  "voice": "neha",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "tamil-numbers",
+  "transcript": "Chest, kaal mudinjichu.",
+  "expected": [
+   "chest=40"
+  ],
+  "got": [
+   "cmd:save",
+   "chest=0.25"
+  ],
+  "correct": 0,
+  "ms": 271
+ },
+ {
+  "clip": "u051-normal",
+  "voice": "rahul",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "normal",
+  "cat": "tamil-fields",
+  "transcript": "Malbo thirty four.",
+  "expected": [
+   "chest=34"
+  ],
+  "got": [
+   "chest=34"
+  ],
+  "correct": 1,
+  "ms": 205
+ },
+ {
+  "clip": "u051-fast",
+  "voice": "rahul",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "fast",
+  "cat": "tamil-fields",
+  "transcript": "Maalbo thirty four.",
+  "expected": [
+   "chest=34"
+  ],
+  "got": [
+   "chest=34"
+  ],
+  "correct": 1,
+  "ms": 242
+ },
+ {
+  "clip": "u051-noisy",
+  "voice": "rahul",
+  "source": "sarvam-v3",
+  "pitch": 2,
+  "variant": "noisy",
+  "cat": "tamil-fields",
+  "transcript": "Maavu thirty four.",
+  "expected": [
+   "chest=34"
+  ],
+  "got": [],
+  "correct": 0,
+  "ms": 206
+ },
+ {
+  "clip": "u099-normal",
+  "voice": "pooja",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "normal",
+  "cat": "commands",
+  "transcript": "Same.",
+  "expected": [
+   "cmd:same"
+  ],
+  "got": [
+   "cmd:same"
+  ],
+  "correct": 1,
+  "ms": 553
+ },
+ {
+  "clip": "u099-fast",
+  "voice": "pooja",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "fast",
+  "cat": "commands",
+  "transcript": "Same.",
+  "expected": [
+   "cmd:same"
+  ],
+  "got": [
+   "cmd:same"
+  ],
+  "correct": 1,
+  "ms": 216
+ },
+ {
+  "clip": "u099-noisy",
+  "voice": "pooja",
+  "source": "sarvam-v3",
+  "pitch": 0,
+  "variant": "noisy",
+  "cat": "commands",
+  "transcript": "Same.",
+  "expected": [
+   "cmd:same"
+  ],
+  "got": [
+   "cmd:same"
+  ],
+  "correct": 1,
+  "ms": 225
+ },
+ {
+  "clip": "u041-normal",
+  "voice": "rohan",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "normal",
+  "cat": "corrections",
+  "transcript": "Shoulder thirteen, illai fourteen, arai.",
+  "expected": [
+   "shoulder=14.5"
+  ],
+  "got": [
+   "shoulder=14.5"
+  ],
+  "correct": 1,
+  "ms": 219
+ },
+ {
+  "clip": "u041-fast",
+  "voice": "rohan",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "fast",
+  "cat": "corrections",
+  "transcript": "Shoulder thirteen illana fourteen are.",
+  "expected": [
+   "shoulder=14.5"
+  ],
+  "got": [
+   "shoulder=13"
+  ],
+  "correct": 0,
+  "ms": 209
+ },
+ {
+  "clip": "u041-noisy",
+  "voice": "rohan",
+  "source": "sarvam-v3",
+  "pitch": -2,
+  "variant": "noisy",
+  "cat": "corrections",
+  "transcript": "Shoulder thirteen illana fourteen are.",
+  "expected": [
+   "shoulder=14.5"
+  ],
+  "got": [
+   "shoulder=13"
+  ],
+  "correct": 0,
+  "ms": 244
+ }
+]

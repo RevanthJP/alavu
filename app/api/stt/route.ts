@@ -1,5 +1,6 @@
 import { realKey } from "@/lib/keys";
 import { sarvamFailure } from "@/lib/fallback";
+import { sttForm } from "@/lib/sttConfig";
 import { NextRequest, NextResponse } from "next/server";
 
 // Sarvam speech-to-text (REST). Docs read 2026-11-24: POST /speech-to-text, header api-subscription-key,
@@ -15,13 +16,7 @@ export async function POST(req: NextRequest) {
   const out = new FormData();
   const ext = /mpeg|mp3/.test(audio.type) ? "mp3" : /wav/.test(audio.type) ? "wav" : /ogg/.test(audio.type) ? "ogg" : /mp4|m4a|aac/.test(audio.type) ? "m4a" : "webm";
   out.append("file", audio, `chunk.${ext}`);
-  out.append("model", process.env.SARVAM_STT_MODEL || "saaras:v4");
-  out.append("mode", process.env.SARVAM_STT_MODE || "translit");
-  out.append("language_code", "ta-IN");
-  out.append(
-    "keyterms",
-    JSON.stringify(["chest", "waist", "shoulder", "sleeve", "armhole", "arai", "kaal", "mukkal", "mudinjichu", "illa", "blouse", "advance", "total", "delivery"]),
-  );
+  for (const [k, v] of Object.entries(sttForm(process.env))) out.append(k, v);
   const r = await fetch("https://api.sarvam.ai/speech-to-text", {
     method: "POST",
     headers: { "api-subscription-key": key },

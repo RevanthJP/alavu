@@ -1,0 +1,1502 @@
+{
+ "u034-normal": {
+  "clip": "u034-normal",
+  "transcript": "Waist irubathi ezhu kaal.",
+  "ms": 806
+ },
+ "u034-fast": {
+  "clip": "u034-fast",
+  "transcript": "Waist irubathi ezhu kaal.",
+  "ms": 282
+ },
+ "u034-noisy": {
+  "clip": "u034-noisy",
+  "transcript": "Waist irubathi ezhu kaal.",
+  "ms": 292
+ },
+ "u043-normal": {
+  "clip": "u043-normal",
+  "transcript": "Sleeve ten illai illai eleven.",
+  "ms": 370
+ },
+ "u043-fast": {
+  "clip": "u043-fast",
+  "transcript": "Sleeve ten, illa illa, eleven.",
+  "ms": 381
+ },
+ "u043-noisy": {
+  "clip": "u043-noisy",
+  "transcript": "Sleeve em illa illa illave.",
+  "ms": 296
+ },
+ "u029-normal": {
+  "clip": "u029-normal",
+  "transcript": "Shoulder thirty mukkal.",
+  "ms": 237
+ },
+ "u029-fast": {
+  "clip": "u029-fast",
+  "transcript": "Shoulder thirty mukkal.",
+  "ms": 236
+ },
+ "u029-noisy": {
+  "clip": "u029-noisy",
+  "transcript": "Shoulder thirteen mukkal.",
+  "ms": 223
+ },
+ "u008-normal": {
+  "clip": "u008-normal",
+  "transcript": "Front neck eight, back neck ten.",
+  "ms": 220
+ },
+ "u008-fast": {
+  "clip": "u008-fast",
+  "transcript": "Front neck eight, back neck ten.",
+  "ms": 210
+ },
+ "u008-noisy": {
+  "clip": "u008-noisy",
+  "transcript": "Front neck ettu, back neck pathu.",
+  "ms": 264
+ },
+ "u054-normal": {
+  "clip": "u054-normal",
+  "transcript": "Neelam fifteen.",
+  "ms": 772
+ },
+ "u054-fast": {
+  "clip": "u054-fast",
+  "transcript": "Neelam fifteen.",
+  "ms": 196
+ },
+ "u054-noisy": {
+  "clip": "u054-noisy",
+  "transcript": "Neelam fifteen.",
+  "ms": 266
+ },
+ "u010-normal": {
+  "clip": "u010-normal",
+  "transcript": "Shoulder thirteen.",
+  "ms": 217
+ },
+ "u010-fast": {
+  "clip": "u010-fast",
+  "transcript": "Shoulder thirteen.",
+  "ms": 249
+ },
+ "u010-noisy": {
+  "clip": "u010-noisy",
+  "transcript": "Shoulder thirteen.",
+  "ms": 215
+ },
+ "u055-normal": {
+  "clip": "u055-normal",
+  "transcript": "Kai neelam ten arai.",
+  "ms": 207
+ },
+ "u055-fast": {
+  "clip": "u055-fast",
+  "transcript": "Kai neelam ten arai.",
+  "ms": 198
+ },
+ "u055-noisy": {
+  "clip": "u055-noisy",
+  "transcript": "Kaimeezham ten arai.",
+  "ms": 205
+ },
+ "u016-normal": {
+  "clip": "u016-normal",
+  "transcript": "Shoulder padhinaalu.",
+  "ms": 243
+ },
+ "u016-fast": {
+  "clip": "u016-fast",
+  "transcript": "Shoulder padhinaalu.",
+  "ms": 198
+ },
+ "u016-noisy": {
+  "clip": "u016-noisy",
+  "transcript": "Shoulder padhinaalu.",
+  "ms": 197
+ },
+ "u058-normal": {
+  "clip": "u058-normal",
+  "transcript": "Pin kazhuthu nine arai.",
+  "ms": 192
+ },
+ "u058-fast": {
+  "clip": "u058-fast",
+  "transcript": "Pin kazhuthu naai arai.",
+  "ms": 268
+ },
+ "u058-noisy": {
+  "clip": "u058-noisy",
+  "transcript": "Pin kazhuthu naai arai.",
+  "ms": 245
+ },
+ "u028-normal": {
+  "clip": "u028-normal",
+  "transcript": "Waist twenty eight arai.",
+  "ms": 228
+ },
+ "u028-fast": {
+  "clip": "u028-fast",
+  "transcript": "Waist twenty eight arai.",
+  "ms": 253
+ },
+ "u028-noisy": {
+  "clip": "u028-noisy",
+  "transcript": "Waist twenty eight arai.",
+  "ms": 189
+ },
+ "u014-normal": {
+  "clip": "u014-normal",
+  "transcript": "Waist irubathi ettu.",
+  "ms": 251
+ },
+ "u014-fast": {
+  "clip": "u014-fast",
+  "transcript": "Waist irubathi ettu.",
+  "ms": 207
+ },
+ "u014-noisy": {
+  "clip": "u014-noisy",
+  "transcript": "Waist irubathi ettu.",
+  "ms": 212
+ },
+ "u020-normal": {
+  "clip": "u020-normal",
+  "transcript": "Front neck ettu.",
+  "ms": 238
+ },
+ "u020-fast": {
+  "clip": "u020-fast",
+  "transcript": "Front neck ettu.",
+  "ms": 197
+ },
+ "u020-noisy": {
+  "clip": "u020-noisy",
+  "transcript": "Front neck ittu.",
+  "ms": 286
+ },
+ "u018-normal": {
+  "clip": "u018-normal",
+  "transcript": "Arm hole padhinaaru.",
+  "ms": 303
+ },
+ "u018-fast": {
+  "clip": "u018-fast",
+  "transcript": "Arm hole pathinaaru.",
+  "ms": 397
+ },
+ "u018-noisy": {
+  "clip": "u018-noisy",
+  "transcript": "Armhole padhinaaru.",
+  "ms": 265
+ },
+ "u050-normal": {
+  "clip": "u050-normal",
+  "transcript": "Chest thirty six kaal matrum thirty six arai.",
+  "ms": 253
+ },
+ "u050-fast": {
+  "clip": "u050-fast",
+  "transcript": "Chest thirty six kaal, maathu thirty six arai.",
+  "ms": 230
+ },
+ "u050-noisy": {
+  "clip": "u050-noisy",
+  "transcript": "Chest thirty six kaal matrum thirty six arai.",
+  "ms": 252
+ },
+ "u002-normal": {
+  "clip": "u002-normal",
+  "transcript": "Waist thirty.",
+  "ms": 317
+ },
+ "u002-fast": {
+  "clip": "u002-fast",
+  "transcript": "Rest muppathi rendu.",
+  "ms": 254
+ },
+ "u002-noisy": {
+  "clip": "u002-noisy",
+  "transcript": "Advance thirty.",
+  "ms": 254
+ },
+ "u095-normal": {
+  "clip": "u095-normal",
+  "transcript": "Arai olavu.",
+  "ms": 258
+ },
+ "u095-fast": {
+  "clip": "u095-fast",
+  "transcript": "Arai olive.",
+  "ms": 256
+ },
+ "u095-noisy": {
+  "clip": "u095-noisy",
+  "transcript": "Maari Oliver.",
+  "ms": 206
+ },
+ "u023-normal": {
+  "clip": "u023-normal",
+  "transcript": "Waist irubathi onbadhu.",
+  "ms": 230
+ },
+ "u023-fast": {
+  "clip": "u023-fast",
+  "transcript": "Waist irubathi onbadhu.",
+  "ms": 280
+ },
+ "u023-noisy": {
+  "clip": "u023-noisy",
+  "transcript": "Waste ezhubathi onbadhu.",
+  "ms": 1117
+ },
+ "u091-normal": {
+  "clip": "u091-normal",
+  "transcript": "Sari.",
+  "ms": 226
+ },
+ "u091-fast": {
+  "clip": "u091-fast",
+  "transcript": "Sari.",
+  "ms": 219
+ },
+ "u091-noisy": {
+  "clip": "u091-noisy",
+  "transcript": "Sari.",
+  "ms": 187
+ },
+ "u087-normal": {
+  "clip": "u087-normal",
+  "transcript": "Delivery enna?",
+  "ms": 184
+ },
+ "u087-fast": {
+  "clip": "u087-fast",
+  "transcript": "Ippa delivery enna?",
+  "ms": 241
+ },
+ "u087-noisy": {
+  "clip": "u087-noisy",
+  "transcript": "Appadi delivery enna?",
+  "ms": 220
+ },
+ "u027-normal": {
+  "clip": "u027-normal",
+  "transcript": "Sleeve tenukkal.",
+  "ms": 279
+ },
+ "u027-fast": {
+  "clip": "u027-fast",
+  "transcript": "Sleeve tenukkal.",
+  "ms": 224
+ },
+ "u027-noisy": {
+  "clip": "u027-noisy",
+  "transcript": "Sleeved blouse kaal.",
+  "ms": 251
+ },
+ "u093-normal": {
+  "clip": "u093-normal",
+  "transcript": "Vidunga.",
+  "ms": 226
+ },
+ "u093-fast": {
+  "clip": "u093-fast",
+  "transcript": "Varunga.",
+  "ms": 185
+ },
+ "u093-noisy": {
+  "clip": "u093-noisy",
+  "transcript": "Bidunga.",
+  "ms": 213
+ },
+ "u082-normal": {
+  "clip": "u082-normal",
+  "transcript": "Fatima new blouse.",
+  "ms": 253
+ },
+ "u082-fast": {
+  "clip": "u082-fast",
+  "transcript": "Paarthima, new blouse.",
+  "ms": 261
+ },
+ "u082-noisy": {
+  "clip": "u082-noisy",
+  "transcript": "Paathirukka new blouse.",
+  "ms": 226
+ },
+ "u035-normal": {
+  "clip": "u035-normal",
+  "transcript": "Sleeve round eleven mukkal.",
+  "ms": 258
+ },
+ "u035-fast": {
+  "clip": "u035-fast",
+  "transcript": "Sleeve round eleven mukkal.",
+  "ms": 524
+ },
+ "u035-noisy": {
+  "clip": "u035-noisy",
+  "transcript": "Sleeve round eleven mukkal.",
+  "ms": 264
+ },
+ "u060-normal": {
+  "clip": "u060-normal",
+  "transcript": "Konjam loose.",
+  "ms": 264
+ },
+ "u060-fast": {
+  "clip": "u060-fast",
+  "transcript": "Konjam loose.",
+  "ms": 211
+ },
+ "u060-noisy": {
+  "clip": "u060-noisy",
+  "transcript": "Konjam loose.",
+  "ms": 235
+ },
+ "u080-normal": {
+  "clip": "u080-normal",
+  "transcript": "Selfie deliver.",
+  "ms": 207
+ },
+ "u080-fast": {
+  "clip": "u080-fast",
+  "transcript": "Sallvi deliver.",
+  "ms": 240
+ },
+ "u080-noisy": {
+  "clip": "u080-noisy",
+  "transcript": "Saree-ai deliver pannuvom.",
+  "ms": 266
+ },
+ "u068-normal": {
+  "clip": "u068-normal",
+  "transcript": "Advance five hundred.",
+  "ms": 241
+ },
+ "u068-fast": {
+  "clip": "u068-fast",
+  "transcript": "Advance five hundred.",
+  "ms": 255
+ },
+ "u068-noisy": {
+  "clip": "u068-noisy",
+  "transcript": "Advance five hundred.",
+  "ms": 245
+ },
+ "u031-normal": {
+  "clip": "u031-normal",
+  "transcript": "Back neck main kaal.",
+  "ms": 247
+ },
+ "u031-fast": {
+  "clip": "u031-fast",
+  "transcript": "Back, neck, mai, kaal.",
+  "ms": 207
+ },
+ "u031-noisy": {
+  "clip": "u031-noisy",
+  "transcript": "Back Mac Mang Kaal.",
+  "ms": 244
+ },
+ "u086-normal": {
+  "clip": "u086-normal",
+  "transcript": "Malar blouse ready.",
+  "ms": 286
+ },
+ "u086-fast": {
+  "clip": "u086-fast",
+  "transcript": "Malar blouse ready.",
+  "ms": 254
+ },
+ "u086-noisy": {
+  "clip": "u086-noisy",
+  "transcript": "Malar blouse ready.",
+  "ms": 240
+ },
+ "u053-normal": {
+  "clip": "u053-normal",
+  "transcript": "Thol fourteen.",
+  "ms": 209
+ },
+ "u053-fast": {
+  "clip": "u053-fast",
+  "transcript": "Thol padhinaangu.",
+  "ms": 228
+ },
+ "u053-noisy": {
+  "clip": "u053-noisy",
+  "transcript": "Total fourteen.",
+  "ms": 239
+ },
+ "u032-normal": {
+  "clip": "u032-normal",
+  "transcript": "Armhole sixteen arai.",
+  "ms": 225
+ },
+ "u032-fast": {
+  "clip": "u032-fast",
+  "transcript": "Armhole sixteen arai.",
+  "ms": 242
+ },
+ "u032-noisy": {
+  "clip": "u032-noisy",
+  "transcript": "Armhole sixteen arai.",
+  "ms": 230
+ },
+ "u024-normal": {
+  "clip": "u024-normal",
+  "transcript": "Sleeve round padhinondru.",
+  "ms": 225
+ },
+ "u024-fast": {
+  "clip": "u024-fast",
+  "transcript": "Sleeve round padhinondru.",
+  "ms": 249
+ },
+ "u024-noisy": {
+  "clip": "u024-noisy",
+  "transcript": "Sleeve round padhinondru.",
+  "ms": 219
+ },
+ "u096-normal": {
+  "clip": "u096-normal",
+  "transcript": "Aama, sari.",
+  "ms": 233
+ },
+ "u096-fast": {
+  "clip": "u096-fast",
+  "transcript": "Aama sari.",
+  "ms": 239
+ },
+ "u096-noisy": {
+  "clip": "u096-noisy",
+  "transcript": "Aama, sari.",
+  "ms": 217
+ },
+ "u075-normal": {
+  "clip": "u075-normal",
+  "transcript": "Motham two thousand.",
+  "ms": 267
+ },
+ "u075-fast": {
+  "clip": "u075-fast",
+  "transcript": "Motham two thousand.",
+  "ms": 270
+ },
+ "u075-noisy": {
+  "clip": "u075-noisy",
+  "transcript": "Motham two thousand.",
+  "ms": 263
+ },
+ "u038-normal": {
+  "clip": "u038-normal",
+  "transcript": "Shoulder padhinaalu arai.",
+  "ms": 232
+ },
+ "u038-fast": {
+  "clip": "u038-fast",
+  "transcript": "Shoulder padhinaalu arai.",
+  "ms": 201
+ },
+ "u038-noisy": {
+  "clip": "u038-noisy",
+  "transcript": "Shoulder padhinaalu arai.",
+  "ms": 263
+ },
+ "u012-normal": {
+  "clip": "u012-normal",
+  "transcript": "Length fourteen.",
+  "ms": 211
+ },
+ "u012-fast": {
+  "clip": "u012-fast",
+  "transcript": "Length fourteen.",
+  "ms": 250
+ },
+ "u012-noisy": {
+  "clip": "u012-noisy",
+  "transcript": "Length fourteen.",
+  "ms": 240
+ },
+ "u040-normal": {
+  "clip": "u040-normal",
+  "transcript": "Chest thirty four, ilath thirty five.",
+  "ms": 237
+ },
+ "u040-fast": {
+  "clip": "u040-fast",
+  "transcript": "Chest thirty four, inlet thirty five.",
+  "ms": 279
+ },
+ "u040-noisy": {
+  "clip": "u040-noisy",
+  "transcript": "Chest thirty four, ilath thirty five.",
+  "ms": 279
+ },
+ "u006-normal": {
+  "clip": "u006-normal",
+  "transcript": "Chest thirty eight.",
+  "ms": 440
+ },
+ "u006-fast": {
+  "clip": "u006-fast",
+  "transcript": "Chest thirty eight.",
+  "ms": 223
+ },
+ "u006-noisy": {
+  "clip": "u006-noisy",
+  "transcript": "Chest thirty eight.",
+  "ms": 210
+ },
+ "u066-normal": {
+  "clip": "u066-normal",
+  "transcript": "Keyhole neck three quarter sleeve.",
+  "ms": 311
+ },
+ "u066-fast": {
+  "clip": "u066-fast",
+  "transcript": "Keyhole neck three quarter sleeve.",
+  "ms": 287
+ },
+ "u066-noisy": {
+  "clip": "u066-noisy",
+  "transcript": "Keyhole neck three quarter sleeve.",
+  "ms": 268
+ },
+ "u062-normal": {
+  "clip": "u062-normal",
+  "transcript": "Silk Sweetheart neck.",
+  "ms": 456
+ },
+ "u062-fast": {
+  "clip": "u062-fast",
+  "transcript": "Silk sweetheart neck.",
+  "ms": 1101
+ },
+ "u062-noisy": {
+  "clip": "u062-noisy",
+  "transcript": "Sik sweetheart neck.",
+  "ms": 210
+ },
+ "u079-normal": {
+  "clip": "u079-normal",
+  "transcript": "Kavitha order ready.",
+  "ms": 219
+ },
+ "u079-fast": {
+  "clip": "u079-fast",
+  "transcript": "Kavitha order ready.",
+  "ms": 260
+ },
+ "u079-noisy": {
+  "clip": "u079-noisy",
+  "transcript": "Kavitha order ready.",
+  "ms": 225
+ },
+ "u026-normal": {
+  "clip": "u026-normal",
+  "transcript": "Length fifteen kaal.",
+  "ms": 246
+ },
+ "u026-fast": {
+  "clip": "u026-fast",
+  "transcript": "Length fifteen kaal.",
+  "ms": 257
+ },
+ "u026-noisy": {
+  "clip": "u026-noisy",
+  "transcript": "Length fifteen kaal.",
+  "ms": 244
+ },
+ "u092-normal": {
+  "clip": "u092-normal",
+  "transcript": "Save pannu.",
+  "ms": 209
+ },
+ "u092-fast": {
+  "clip": "u092-fast",
+  "transcript": "See pannu.",
+  "ms": 259
+ },
+ "u092-noisy": {
+  "clip": "u092-noisy",
+  "transcript": "Saree pannunga.",
+  "ms": 228
+ },
+ "u004-normal": {
+  "clip": "u004-normal",
+  "transcript": "Sleeve padhinondru.",
+  "ms": 662
+ },
+ "u004-fast": {
+  "clip": "u004-fast",
+  "transcript": "Sleeve padhinondru.",
+  "ms": 206
+ },
+ "u004-noisy": {
+  "clip": "u004-noisy",
+  "transcript": "Sleeve eleven.",
+  "ms": 284
+ },
+ "u052-normal": {
+  "clip": "u052-normal",
+  "transcript": "Aidu aru irubathi onbadhu.",
+  "ms": 203
+ },
+ "u052-fast": {
+  "clip": "u052-fast",
+  "transcript": "I W twenty nine.",
+  "ms": 204
+ },
+ "u052-noisy": {
+  "clip": "u052-noisy",
+  "transcript": "IW twenty nine.",
+  "ms": 244
+ },
+ "u083-normal": {
+  "clip": "u083-normal",
+  "transcript": "Anita order ready.",
+  "ms": 237
+ },
+ "u083-fast": {
+  "clip": "u083-fast",
+  "transcript": "Anita order ready.",
+  "ms": 233
+ },
+ "u083-noisy": {
+  "clip": "u083-noisy",
+  "transcript": "Anita order ready.",
+  "ms": 488
+ },
+ "u074-normal": {
+  "clip": "u074-normal",
+  "transcript": "Advance on thousand.",
+  "ms": 206
+ },
+ "u074-fast": {
+  "clip": "u074-fast",
+  "transcript": "Advance on thousand.",
+  "ms": 212
+ },
+ "u074-noisy": {
+  "clip": "u074-noisy",
+  "transcript": "Advance on thousand.",
+  "ms": 243
+ },
+ "u042-normal": {
+  "clip": "u042-normal",
+  "transcript": "Length sixteen, maathu fifteen.",
+  "ms": 273
+ },
+ "u042-fast": {
+  "clip": "u042-fast",
+  "transcript": "Length sixteen, maathu fifteen.",
+  "ms": 229
+ },
+ "u042-noisy": {
+  "clip": "u042-noisy",
+  "transcript": "Length sixteen mattu fifteen.",
+  "ms": 238
+ },
+ "u064-normal": {
+  "clip": "u064-normal",
+  "transcript": "Pattu halter neck.",
+  "ms": 228
+ },
+ "u064-fast": {
+  "clip": "u064-fast",
+  "transcript": "Pattu, halter neck.",
+  "ms": 229
+ },
+ "u064-noisy": {
+  "clip": "u064-noisy",
+  "transcript": "Pattu halter neck.",
+  "ms": 206
+ },
+ "u007-normal": {
+  "clip": "u007-normal",
+  "transcript": "Base thirty two, length sixteen.",
+  "ms": 215
+ },
+ "u007-fast": {
+  "clip": "u007-fast",
+  "transcript": "Base thirty two, length sixteen.",
+  "ms": 194
+ },
+ "u007-noisy": {
+  "clip": "u007-noisy",
+  "transcript": "Base thirty two, length sixteen.",
+  "ms": 273
+ },
+ "u019-normal": {
+  "clip": "u019-normal",
+  "transcript": "Chest muppathi naangu, waist muppathu.",
+  "ms": 284
+ },
+ "u019-fast": {
+  "clip": "u019-fast",
+  "transcript": "Chest muppathi naangu, waist muppathu.",
+  "ms": 295
+ },
+ "u019-noisy": {
+  "clip": "u019-noisy",
+  "transcript": "Chest muppathi naangu, waist muppadhu.",
+  "ms": 221
+ },
+ "u067-normal": {
+  "clip": "u067-normal",
+  "transcript": "Delivery Friday.",
+  "ms": 227
+ },
+ "u067-fast": {
+  "clip": "u067-fast",
+  "transcript": "Delivery Friday.",
+  "ms": 221
+ },
+ "u067-noisy": {
+  "clip": "u067-noisy",
+  "transcript": "Delivery Friday.",
+  "ms": 515
+ },
+ "u076-normal": {
+  "clip": "u076-normal",
+  "transcript": "Muppadhu poonam seven hundred.",
+  "ms": 260
+ },
+ "u076-fast": {
+  "clip": "u076-fast",
+  "transcript": "Mundonam seven hundred.",
+  "ms": 254
+ },
+ "u076-noisy": {
+  "clip": "u076-noisy",
+  "transcript": "Munponam seven hundred.",
+  "ms": 187
+ },
+ "u003-normal": {
+  "clip": "u003-normal",
+  "transcript": "Length fifteen, shoulder fourteen.",
+  "ms": 266
+ },
+ "u003-fast": {
+  "clip": "u003-fast",
+  "transcript": "Length fifteen, shoulder fourteen.",
+  "ms": 207
+ },
+ "u003-noisy": {
+  "clip": "u003-noisy",
+  "transcript": "Length fifteen, shoulder fourteen.",
+  "ms": 212
+ },
+ "u037-normal": {
+  "clip": "u037-normal",
+  "transcript": "Just thirty eight and a half.",
+  "ms": 267
+ },
+ "u037-fast": {
+  "clip": "u037-fast",
+  "transcript": "Just thirty eight and a half.",
+  "ms": 257
+ },
+ "u037-noisy": {
+  "clip": "u037-noisy",
+  "transcript": "Just thirty eight and a half.",
+  "ms": 280
+ },
+ "u045-normal": {
+  "clip": "u045-normal",
+  "transcript": "Front neck eight, sorry seven.",
+  "ms": 292
+ },
+ "u045-fast": {
+  "clip": "u045-fast",
+  "transcript": "Front neck eight, sorry seven.",
+  "ms": 219
+ },
+ "u045-noisy": {
+  "clip": "u045-noisy",
+  "transcript": "Front neck eight, sorry seven.",
+  "ms": 322
+ },
+ "u025-normal": {
+  "clip": "u025-normal",
+  "transcript": "Chest thirty four aayiruchu.",
+  "ms": 217
+ },
+ "u025-fast": {
+  "clip": "u025-fast",
+  "transcript": "Chest thirty four aara?",
+  "ms": 253
+ },
+ "u025-noisy": {
+  "clip": "u025-noisy",
+  "transcript": "Chest thirty four aa right.",
+  "ms": 204
+ },
+ "u036-normal": {
+  "clip": "u036-normal",
+  "transcript": "Length fifteen and a half.",
+  "ms": 196
+ },
+ "u036-fast": {
+  "clip": "u036-fast",
+  "transcript": "Length fifteen and a half.",
+  "ms": 236
+ },
+ "u036-noisy": {
+  "clip": "u036-noisy",
+  "transcript": "Length fifteen and a half.",
+  "ms": 201
+ },
+ "u070-normal": {
+  "clip": "u070-normal",
+  "transcript": "Delivery Friday, advance five hundred, total fifteen hundred.",
+  "ms": 282
+ },
+ "u070-fast": {
+  "clip": "u070-fast",
+  "transcript": "Delivery Friday, advance five hundred, total fifteen hundred.",
+  "ms": 412
+ },
+ "u070-noisy": {
+  "clip": "u070-noisy",
+  "transcript": "Delivery Friday, advance five hundred, total fifteen hundred.",
+  "ms": 309
+ },
+ "u085-normal": {
+  "clip": "u085-normal",
+  "transcript": "Deepa pudhu blouse.",
+  "ms": 215
+ },
+ "u085-fast": {
+  "clip": "u085-fast",
+  "transcript": "Deepa pudhu blouse.",
+  "ms": 238
+ },
+ "u085-noisy": {
+  "clip": "u085-noisy",
+  "transcript": "Deepa pudhu blouse.",
+  "ms": 239
+ },
+ "u088-normal": {
+  "clip": "u088-normal",
+  "transcript": "Sumathi, new blouse.",
+  "ms": 260
+ },
+ "u088-fast": {
+  "clip": "u088-fast",
+  "transcript": "Sumathi, new blouse.",
+  "ms": 288
+ },
+ "u088-noisy": {
+  "clip": "u088-noisy",
+  "transcript": "Sumathi, new blouse.",
+  "ms": 248
+ },
+ "u081-normal": {
+  "clip": "u081-normal",
+  "transcript": "Innaikku delivery enna?",
+  "ms": 268
+ },
+ "u081-fast": {
+  "clip": "u081-fast",
+  "transcript": "Innaikku delivery enna?",
+  "ms": 196
+ },
+ "u081-noisy": {
+  "clip": "u081-noisy",
+  "transcript": "Innaikku delivery enna?",
+  "ms": 202
+ },
+ "u013-normal": {
+  "clip": "u013-normal",
+  "transcript": "Chest mukkal thiyar.",
+  "ms": 285
+ },
+ "u013-fast": {
+  "clip": "u013-fast",
+  "transcript": "Chest mukkalai.",
+  "ms": 227
+ },
+ "u013-noisy": {
+  "clip": "u013-noisy",
+  "transcript": "Chest mukkal thiyandhu.",
+  "ms": 229
+ },
+ "u098-normal": {
+  "clip": "u098-normal",
+  "transcript": "Skip.",
+  "ms": 196
+ },
+ "u098-fast": {
+  "clip": "u098-fast",
+  "transcript": "Skip.",
+  "ms": 200
+ },
+ "u098-noisy": {
+  "clip": "u098-noisy",
+  "transcript": "Skip.",
+  "ms": 272
+ },
+ "u072-normal": {
+  "clip": "u072-normal",
+  "transcript": "Naalaikku delivery.",
+  "ms": 210
+ },
+ "u072-fast": {
+  "clip": "u072-fast",
+  "transcript": "Naalaikku delivery.",
+  "ms": 229
+ },
+ "u072-noisy": {
+  "clip": "u072-noisy",
+  "transcript": "Naalaikku delivery.",
+  "ms": 194
+ },
+ "u063-normal": {
+  "clip": "u063-normal",
+  "transcript": "Elbow sleeve romba tight.",
+  "ms": 252
+ },
+ "u063-fast": {
+  "clip": "u063-fast",
+  "transcript": "Elbow sleeve romba tight.",
+  "ms": 219
+ },
+ "u063-noisy": {
+  "clip": "u063-noisy",
+  "transcript": "Elbow sleeve romba tight.",
+  "ms": 264
+ },
+ "u039-normal": {
+  "clip": "u039-normal",
+  "transcript": "Waist twenty eight, ilaiyam twenty nine.",
+  "ms": 266
+ },
+ "u039-fast": {
+  "clip": "u039-fast",
+  "transcript": "Waist twenty eight, ilaiyam twenty nine.",
+  "ms": 246
+ },
+ "u039-noisy": {
+  "clip": "u039-noisy",
+  "transcript": "Waist twenty eight, ilak twenty nine.",
+  "ms": 250
+ },
+ "u097-normal": {
+  "clip": "u097-normal",
+  "transcript": "Done.",
+  "ms": 682
+ },
+ "u097-fast": {
+  "clip": "u097-fast",
+  "transcript": "Done.",
+  "ms": 261
+ },
+ "u097-noisy": {
+  "clip": "u097-noisy",
+  "transcript": "Done.",
+  "ms": 210
+ },
+ "u071-normal": {
+  "clip": "u071-normal",
+  "transcript": "Total twelve hundred, advance three hundred.",
+  "ms": 274
+ },
+ "u071-fast": {
+  "clip": "u071-fast",
+  "transcript": "Total twelve hundred, advance three hundred.",
+  "ms": 241
+ },
+ "u071-noisy": {
+  "clip": "u071-noisy",
+  "transcript": "Total twelve hundred, advance three hundred.",
+  "ms": 213
+ },
+ "u084-normal": {
+  "clip": "u084-normal",
+  "transcript": "Revathi delivered.",
+  "ms": 312
+ },
+ "u084-fast": {
+  "clip": "u084-fast",
+  "transcript": "Revathi delivered.",
+  "ms": 416
+ },
+ "u084-noisy": {
+  "clip": "u084-noisy",
+  "transcript": "Revathi benivult.",
+  "ms": 204
+ },
+ "u011-normal": {
+  "clip": "u011-normal",
+  "transcript": "Chest forty, waist thirty four.",
+  "ms": 287
+ },
+ "u011-fast": {
+  "clip": "u011-fast",
+  "transcript": "Chest forty, waist thirty four.",
+  "ms": 270
+ },
+ "u011-noisy": {
+  "clip": "u011-noisy",
+  "transcript": "Chest forty, waist thirty four.",
+  "ms": 435
+ },
+ "u078-normal": {
+  "clip": "u078-normal",
+  "transcript": "Lakshmi blouse alavukku.",
+  "ms": 297
+ },
+ "u078-fast": {
+  "clip": "u078-fast",
+  "transcript": "Lakshmi blouse alavu.",
+  "ms": 237
+ },
+ "u078-noisy": {
+  "clip": "u078-noisy",
+  "transcript": "Lakshmi blouse alavu.",
+  "ms": 246
+ },
+ "u094-normal": {
+  "clip": "u094-normal",
+  "transcript": "Rendaam.",
+  "ms": 230
+ },
+ "u094-fast": {
+  "clip": "u094-fast",
+  "transcript": "Vendam.",
+  "ms": 197
+ },
+ "u094-noisy": {
+  "clip": "u094-noisy",
+  "transcript": "Vendam.",
+  "ms": 249
+ },
+ "u059-normal": {
+  "clip": "u059-normal",
+  "transcript": "Boat Mac cotton.",
+  "ms": 257
+ },
+ "u059-fast": {
+  "clip": "u059-fast",
+  "transcript": "Boot Mac cotton.",
+  "ms": 265
+ },
+ "u059-noisy": {
+  "clip": "u059-noisy",
+  "transcript": "Armhole, boat neck, cotton.",
+  "ms": 192
+ },
+ "u069-normal": {
+  "clip": "u069-normal",
+  "transcript": "Total fifteen hundred.",
+  "ms": 211
+ },
+ "u069-fast": {
+  "clip": "u069-fast",
+  "transcript": "Total fifteen hundred.",
+  "ms": 246
+ },
+ "u069-noisy": {
+  "clip": "u069-noisy",
+  "transcript": "Total fifteen hundred.",
+  "ms": 300
+ },
+ "u090-normal": {
+  "clip": "u090-normal",
+  "transcript": "Aama.",
+  "ms": 208
+ },
+ "u090-fast": {
+  "clip": "u090-fast",
+  "transcript": "Aama.",
+  "ms": 316
+ },
+ "u090-noisy": {
+  "clip": "u090-noisy",
+  "transcript": "Aama.",
+  "ms": 197
+ },
+ "u005-normal": {
+  "clip": "u005-normal",
+  "transcript": "Armhole seventeen.",
+  "ms": 226
+ },
+ "u005-fast": {
+  "clip": "u005-fast",
+  "transcript": "Armhole seventeen.",
+  "ms": 489
+ },
+ "u005-noisy": {
+  "clip": "u005-noisy",
+  "transcript": "Armhole seventeen.",
+  "ms": 232
+ },
+ "u048-normal": {
+  "clip": "u048-normal",
+  "transcript": "Adhu thappu.",
+  "ms": 206
+ },
+ "u048-fast": {
+  "clip": "u048-fast",
+  "transcript": "Adhu thappu.",
+  "ms": 434
+ },
+ "u048-noisy": {
+  "clip": "u048-noisy",
+  "transcript": "Adhu thappu.",
+  "ms": 320
+ },
+ "u017-normal": {
+  "clip": "u017-normal",
+  "transcript": "Cleve pannirendu.",
+  "ms": 247
+ },
+ "u017-fast": {
+  "clip": "u017-fast",
+  "transcript": "Cleave pannirendu.",
+  "ms": 239
+ },
+ "u017-noisy": {
+  "clip": "u017-noisy",
+  "transcript": "Cleave pannirendu.",
+  "ms": 208
+ },
+ "u056-normal": {
+  "clip": "u056-normal",
+  "transcript": "Aakula sixteen.",
+  "ms": 218
+ },
+ "u056-fast": {
+  "clip": "u056-fast",
+  "transcript": "A kul sixteen.",
+  "ms": 243
+ },
+ "u056-noisy": {
+  "clip": "u056-noisy",
+  "transcript": "Arai sixteen.",
+  "ms": 186
+ },
+ "u065-normal": {
+  "clip": "u065-normal",
+  "transcript": "Sleeveless konjam tight.",
+  "ms": 242
+ },
+ "u065-fast": {
+  "clip": "u065-fast",
+  "transcript": "Sleeveless, konjam tight.",
+  "ms": 289
+ },
+ "u065-noisy": {
+  "clip": "u065-noisy",
+  "transcript": "Sleeveless, konjam tight.",
+  "ms": 246
+ },
+ "u044-normal": {
+  "clip": "u044-normal",
+  "transcript": "Armhole fifteen, are matrum sixteen.",
+  "ms": 261
+ },
+ "u044-fast": {
+  "clip": "u044-fast",
+  "transcript": "Armhole fifteen array matrum sixteen.",
+  "ms": 957
+ },
+ "u044-noisy": {
+  "clip": "u044-noisy",
+  "transcript": "Armhole fifteen, are matru sixteen.",
+  "ms": 552
+ },
+ "u073-normal": {
+  "clip": "u073-normal",
+  "transcript": "Delivery Monday total nine hundred.",
+  "ms": 208
+ },
+ "u073-fast": {
+  "clip": "u073-fast",
+  "transcript": "Delivery Monday, total nine hundred.",
+  "ms": 230
+ },
+ "u073-noisy": {
+  "clip": "u073-noisy",
+  "transcript": "Delivery Monday, total nine hundred.",
+  "ms": 224
+ },
+ "u047-normal": {
+  "clip": "u047-normal",
+  "transcript": "Thappu.",
+  "ms": 232
+ },
+ "u047-fast": {
+  "clip": "u047-fast",
+  "transcript": "Thappu.",
+  "ms": 526
+ },
+ "u047-noisy": {
+  "clip": "u047-noisy",
+  "transcript": "Thappu.",
+  "ms": 218
+ },
+ "u049-normal": {
+  "clip": "u049-normal",
+  "transcript": "Back neck eleven illa ten araikku.",
+  "ms": 262
+ },
+ "u049-fast": {
+  "clip": "u049-fast",
+  "transcript": "Back neck eleven illa ten araikku.",
+  "ms": 427
+ },
+ "u049-noisy": {
+  "clip": "u049-noisy",
+  "transcript": "Back neck eleven illa ten arai.",
+  "ms": 275
+ },
+ "u100-normal": {
+  "clip": "u100-normal",
+  "transcript": "Yes.",
+  "ms": 236
+ },
+ "u100-fast": {
+  "clip": "u100-fast",
+  "transcript": "Yes.",
+  "ms": 225
+ },
+ "u100-noisy": {
+  "clip": "u100-noisy",
+  "transcript": "Yes.",
+  "ms": 204
+ },
+ "u057-normal": {
+  "clip": "u057-normal",
+  "transcript": "Munkazhuthu seven.",
+  "ms": 299
+ },
+ "u057-fast": {
+  "clip": "u057-fast",
+  "transcript": "Mun kazhuthu seven.",
+  "ms": 255
+ },
+ "u057-noisy": {
+  "clip": "u057-noisy",
+  "transcript": "Mun kazhuthu Agni seven.",
+  "ms": 237
+ },
+ "u061-normal": {
+  "clip": "u061-normal",
+  "transcript": "Off sleeve.",
+  "ms": 203
+ },
+ "u061-fast": {
+  "clip": "u061-fast",
+  "transcript": "Off sleeve.",
+  "ms": 230
+ },
+ "u061-noisy": {
+  "clip": "u061-noisy",
+  "transcript": "Off sleeve.",
+  "ms": 197
+ },
+ "u009-normal": {
+  "clip": "u009-normal",
+  "transcript": "Sleeve grand twelve.",
+  "ms": 221
+ },
+ "u009-fast": {
+  "clip": "u009-fast",
+  "transcript": "Sleeve grand twelve.",
+  "ms": 205
+ },
+ "u009-noisy": {
+  "clip": "u009-noisy",
+  "transcript": "Slee grand plain.",
+  "ms": 250
+ },
+ "u046-normal": {
+  "clip": "u046-normal",
+  "transcript": "Waist muppathu, ila irupathi anbathu.",
+  "ms": 239
+ },
+ "u046-fast": {
+  "clip": "u046-fast",
+  "transcript": "Waist muppathu, ila irupathi anbathu.",
+  "ms": 254
+ },
+ "u046-noisy": {
+  "clip": "u046-noisy",
+  "transcript": "Waist muppathu, ila irupathi anbathu.",
+  "ms": 245
+ },
+ "u077-normal": {
+  "clip": "u077-normal",
+  "transcript": "Priya New Blouse.",
+  "ms": 260
+ },
+ "u077-fast": {
+  "clip": "u077-fast",
+  "transcript": "Priya New Blouse.",
+  "ms": 234
+ },
+ "u077-noisy": {
+  "clip": "u077-noisy",
+  "transcript": "Priya New Blouses.",
+  "ms": 223
+ },
+ "u015-normal": {
+  "clip": "u015-normal",
+  "transcript": "Length padhinaindhu.",
+  "ms": 256
+ },
+ "u015-fast": {
+  "clip": "u015-fast",
+  "transcript": "Length padhinaindhu.",
+  "ms": 241
+ },
+ "u015-noisy": {
+  "clip": "u015-noisy",
+  "transcript": "Length pudhinannu.",
+  "ms": 290
+ },
+ "u089-normal": {
+  "clip": "u089-normal",
+  "transcript": "New Delhi-yil.",
+  "ms": 223
+ },
+ "u089-fast": {
+  "clip": "u089-fast",
+  "transcript": "New Delhi-yil.",
+  "ms": 216
+ },
+ "u089-noisy": {
+  "clip": "u089-noisy",
+  "transcript": "New Gen G two.",
+  "ms": 208
+ },
+ "u021-normal": {
+  "clip": "u021-normal",
+  "transcript": "Back neck pattu.",
+  "ms": 213
+ },
+ "u021-fast": {
+  "clip": "u021-fast",
+  "transcript": "Back neck patthu.",
+  "ms": 218
+ },
+ "u021-noisy": {
+  "clip": "u021-noisy",
+  "transcript": "Back neck patthu.",
+  "ms": 217
+ },
+ "u001-normal": {
+  "clip": "u001-normal",
+  "transcript": "Chest muppathi aaru.",
+  "ms": 294
+ },
+ "u001-fast": {
+  "clip": "u001-fast",
+  "transcript": "Chest thirty six.",
+  "ms": 232
+ },
+ "u001-noisy": {
+  "clip": "u001-noisy",
+  "transcript": "Chest thirty six.",
+  "ms": 261
+ },
+ "u030-normal": {
+  "clip": "u030-normal",
+  "transcript": "Front neck seven arrive.",
+  "ms": 230
+ },
+ "u030-fast": {
+  "clip": "u030-fast",
+  "transcript": "Front neck seven arai.",
+  "ms": 213
+ },
+ "u030-noisy": {
+  "clip": "u030-noisy",
+  "transcript": "Front neck seven arrive.",
+  "ms": 258
+ },
+ "u033-normal": {
+  "clip": "u033-normal",
+  "transcript": "Chis muppathi aaru varai.",
+  "ms": 510
+ },
+ "u033-fast": {
+  "clip": "u033-fast",
+  "transcript": "Chees muppathi aaru arai.",
+  "ms": 256
+ },
+ "u033-noisy": {
+  "clip": "u033-noisy",
+  "transcript": "Chest muppathi aaru arai.",
+  "ms": 270
+ },
+ "u022-normal": {
+  "clip": "u022-normal",
+  "transcript": "Chest naadpaddal.",
+  "ms": 193
+ },
+ "u022-fast": {
+  "clip": "u022-fast",
+  "transcript": "Chest naarpadhal.",
+  "ms": 274
+ },
+ "u022-noisy": {
+  "clip": "u022-noisy",
+  "transcript": "Chest, kaal mudinjichu.",
+  "ms": 271
+ },
+ "u051-normal": {
+  "clip": "u051-normal",
+  "transcript": "Malbo thirty four.",
+  "ms": 205
+ },
+ "u051-fast": {
+  "clip": "u051-fast",
+  "transcript": "Maalbo thirty four.",
+  "ms": 242
+ },
+ "u051-noisy": {
+  "clip": "u051-noisy",
+  "transcript": "Maavu thirty four.",
+  "ms": 206
+ },
+ "u099-normal": {
+  "clip": "u099-normal",
+  "transcript": "Same.",
+  "ms": 553
+ },
+ "u099-fast": {
+  "clip": "u099-fast",
+  "transcript": "Same.",
+  "ms": 216
+ },
+ "u099-noisy": {
+  "clip": "u099-noisy",
+  "transcript": "Same.",
+  "ms": 225
+ },
+ "u041-normal": {
+  "clip": "u041-normal",
+  "transcript": "Shoulder thirteen, illai fourteen, arai.",
+  "ms": 219
+ },
+ "u041-fast": {
+  "clip": "u041-fast",
+  "transcript": "Shoulder thirteen illana fourteen are.",
+  "ms": 209
+ },
+ "u041-noisy": {
+  "clip": "u041-noisy",
+  "transcript": "Shoulder thirteen illana fourteen are.",
+  "ms": 244
+ }
+}

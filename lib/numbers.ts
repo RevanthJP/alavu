@@ -11,8 +11,8 @@ const EN_SMALL: Record<string, number> = {
 const TA_EXACT: Record<string, number> = {
   onnu: 1, ondru: 1, onru: 1, rendu: 2, randu: 2, irandu: 2, moonu: 3, munu: 3, moondru: 3,
   naalu: 4, nalu: 4, naangu: 4, anju: 5, ainthu: 5, aindhu: 5, aaru: 6, ezhu: 7, elu: 7, yezhu: 7,
-  ettu: 8, onbathu: 9, ombodhu: 9, ombathu: 9, onbadhu: 9, pathu: 10, paththu: 10, padhu: 10,
-  pathinonnu: 11, padhinonnu: 11, pannendu: 12, pannandu: 12, pathimoonu: 13, padhimoonu: 13,
+  ettu: 8, onbathu: 9, ombodhu: 9, ombathu: 9, onbadhu: 9, pathu: 10, paththu: 10, padhu: 10, patthu: 10, // patthu: Sarvam, voice test 2026-11-29
+  pathinonnu: 11, padhinonnu: 11, pannendu: 12, pannandu: 12, pannirendu: 12, // pannirendu: Sarvam, voice test pathimoonu: 13, padhimoonu: 13,
   pathinaalu: 14, padhinaalu: 14, pathinanju: 15, padhinanju: 15, pathinaaru: 16, padhinaaru: 16, padinaaru: 16,
   pathinezhu: 17, padhinezhu: 17, pathinettu: 18, padhinettu: 18, pathonbathu: 19, patthonbathu: 19,
   nooru: 100, nuru: 100, irunooru: 200, munnooru: 300, naanooru: 400, ainooru: 500, ainnooru: 500, ainuru: 500, arunooru: 600,
@@ -57,6 +57,7 @@ const FRACTIONS: [string[], number][] = [
   [["mukkaal"], 0.75],
   [["mukaal"], 0.75],
   [["araai"], 0.5],
+  [["araikku"], 0.5], // Sarvam, voice test 2026-11-29 ("ten araikku")
   [["1/2"], 0.5],
   [["1/4"], 0.25],
   [["3/4"], 0.75],

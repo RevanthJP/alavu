@@ -49,13 +49,13 @@ const P: [string, Kind][] = [];
 const add = (phrases: string[], kind: Kind) => phrases.forEach((p) => P.push([p, kind]));
 
 add(["blouse length", "full length", "length", "neelam", "height"], { k: "field", v: "length" });
-add(["chest round", "chest", "bust", "maarbu", "marbu"], { k: "field", v: "chest" });
+add(["chest round", "chest", "bust", "maarbu", "marbu", "malbo", "maalbo"], { k: "field", v: "chest" }); // malbo, maalbo: Sarvam, voice test
 add(["waist round", "waist", "idupu", "iduppu", "waste", "iruppu"], { k: "field", v: "waist" }); // "waste", "iruppu": Sarvam's spellings in testing
 add(["shoulder", "tholpattai", "thol"], { k: "field", v: "shoulder" });
-add(["sleeve length", "kai neelam", "sleeve", "sleeves", "kai"], { k: "field", v: "sleeveLength" });
+add(["sleeve length", "kai neelam", "sleeve", "sleeves", "kai", "cleve", "cleave"], { k: "field", v: "sleeveLength" }); // cleve, cleave: Sarvam, voice test
 add(["sleeve round", "arm round", "kai suthu", "kai round", "sleeve width", "bicep"], { k: "field", v: "sleeveRound" });
 add(["armhole", "arm hole", "kakkam", "akkul"], { k: "field", v: "armhole" });
-add(["front neck depth", "front neck", "front depth", "munn kazhuthu", "mun kazhuthu", "front"], { k: "field", v: "frontNeck" });
+add(["front neck depth", "front neck", "front depth", "munn kazhuthu", "mun kazhuthu", "munkazhuthu", "front"], { k: "field", v: "frontNeck" }); // munkazhuthu: Sarvam, voice test
 add(["back neck depth", "back neck", "back depth", "pin kazhuthu", "back"], { k: "field", v: "backNeck" });
 
 for (const s of ["boat", "round", "v", "square", "high", "collar", "sweetheart", "u", "deep", "halter", "keyhole"]) {
@@ -88,7 +88,7 @@ add(["kurta"], { k: "garment", v: "kurti" });
 add(["pavadai", "paavadai", "skirt"], { k: "garment", v: "pavadai" });
 add(["pant", "pants"], { k: "garment", v: "pant" });
 
-add(["illa", "illai", "no", "wait", "maathu", "maaththu", "mathu", "change", "sorry", "alla", "ille"], { k: "correction" });
+add(["illa", "illai", "no", "wait", "maathu", "maaththu", "mathu", "change", "sorry", "alla", "ille", "ila", "ilath", "ilaiyam", "matrum", "mattu", "matru"], { k: "correction" }); // ila..matru: Sarvam, voice test 2026-11-29
 add(["mudinjichu", "mudinjuchu", "mudinjiduchu", "mudinjidichu", "mudinjiruchu", "mudinjidhu", "mudinjathu", "mudinchu", "mudichachu", "done", "save", "save pannu", "finish"], { k: "save" });
 add(["sari", "seri", "correct", "aamaa", "aama", "ama", "aam", "yes", "yeah"], { k: "yes" });
 add(["vidunga", "vidungo", "viduga", "vidu", "vittudunga", "vittudu", "skip", "leave it", "blank"], { k: "skip" });

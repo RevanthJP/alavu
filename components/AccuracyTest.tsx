@@ -8,9 +8,16 @@ import { L, TopBar, useT } from "./ui";
  * Hidden accuracy test (gear menu): shows one line at a time, records what the current speech engine heard,
  * and reports how many fields came out right. Nothing here touches orders.
  */
-export default function AccuracyTest({ repo, engine, mic, listening, register, onBack }: {
+/** One saved run: who read the lines, with which engine, in which condition. */
+export interface AccuracyRun { speaker: string; engine: string; condition: string; date: string; right: number; fields: number; pct: number; report: string }
+
+export default function AccuracyTest({ repo, engine, engineChoice, sarvamAvailable, chromeAvailable, onEngine, mic, listening, register, onBack }: {
   repo: Repo;
   engine: string;
+  engineChoice: "sarvam" | "browser";
+  sarvamAvailable: boolean;
+  chromeAvailable: boolean;
+  onEngine: (e: "sarvam" | "browser") => void;
   mic: React.ReactNode;
   listening: boolean;
   /** Route recognised text here while this screen is open (null to stop). */
@@ -22,6 +29,11 @@ export default function AccuracyTest({ repo, engine, mic, listening, register, o
   const [results, setResults] = useState<LineResult[]>([]);
   const [typed, setTyped] = useState("");
   const [copied, setCopied] = useState(false);
+  const [speaker, setSpeaker] = useState("");
+  const [runs, setRuns] = useState<AccuracyRun[]>([]);
+  useEffect(() => {
+    void repo.getMeta<AccuracyRun[]>("accuracyRunsV2").then((r) => setRuns(r ?? []));
+  }, [repo]);
   const iRef = useRef(0);
   const i = results.length;
   iRef.current = i;
@@ -40,8 +52,16 @@ export default function AccuracyTest({ repo, engine, mic, listening, register, o
 
   useEffect(() => {
     if (done) {
-      const text = report(results, engine, condition);
-      void repo.getMeta<string[]>("accuracyRuns").then((runs) => repo.setMeta("accuracyRuns", [...(runs ?? []), text].slice(-20)));
+      // Saved per speaker and engine, so several people can each read the lines with each engine.
+      const who = speaker.trim() || "Unnamed";
+      const text = report(results, `${engine} · ${who}`, condition);
+      const s = summary(results);
+      const run: AccuracyRun = { speaker: who, engine, condition, date: new Date().toISOString(), right: s.right, fields: s.fields, pct: s.pct, report: text };
+      void repo.getMeta<AccuracyRun[]>("accuracyRunsV2").then((r) => {
+        const all = [...(r ?? []), run].slice(-200);
+        setRuns(all);
+        return repo.setMeta("accuracyRunsV2", all);
+      });
     }
   }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -50,8 +70,22 @@ export default function AccuracyTest({ repo, engine, mic, listening, register, o
   return (
     <>
       <TopBar title={<L ta="துல்லிய சோதனை" en="Accuracy test" />} onBack={onBack} />
+      <label className="field">
+        <span className="fl"><L ta="படிப்பவர் பெயர்" en="Speaker name" /></span>
+        <input className="input" value={speaker} onChange={(e) => setSpeaker(e.target.value)} autoComplete="off" disabled={i > 0 && !done} />
+      </label>
+      <h2 className="label"><L ta="பேச்சு இயந்திரம்" en="Speech engine" /></h2>
+      <div className="chips" role="radiogroup" aria-label={t("பேச்சு இயந்திரம்", "Speech engine")} style={{ marginBottom: 14 }}>
+        {([["sarvam", "Sarvam", "Sarvam", sarvamAvailable], ["browser", "Chrome (இலவசம்)", "Chrome (free)", chromeAvailable]] as const).map(([k, ta, en, ok]) => (
+          <button key={k} role="radio" aria-checked={engineChoice === k} className={`chip ${engineChoice === k ? "on" : ""}`} style={{ minHeight: 56 }} onClick={() => onEngine(k)} disabled={!ok || (i > 0 && !done)}>
+            {engineChoice === k && <span className="chiptick">✓</span>}
+            <L ta={ta} en={en} />
+            {!ok && <span className="quiet small"><L ta="இல்லை" en="not available" /></span>}
+          </button>
+        ))}
+      </div>
       <p className="quiet small" style={{ margin: "0 4px 12px" }}>
-        <L ta="பேச்சு:" en="Speech engine:" /> <b>{engine}</b>
+        <L ta="இப்போது:" en="Now using:" /> <b>{engine}</b>
       </p>
       <div className="chips" role="radiogroup" aria-label={t("சூழல்", "Condition")} style={{ marginBottom: 14 }}>
         {(["Quiet", "Background noise"] as const).map((c) => (
@@ -88,6 +122,20 @@ export default function AccuracyTest({ repo, engine, mic, listening, register, o
             <button className="textbtn" onClick={() => { setResults([]); setCopied(false); }}><L ta="மீண்டும்" en="Run again" /></button>
           </div>
         </div>
+      )}
+
+      {runs.length > 0 && (
+        <>
+          <h2 className="sechead"><L ta="சேமித்த ஓட்டங்கள் (படிப்பவர் · இயந்திரம்)" en="Saved runs (speaker · engine)" /></h2>
+          <ul className="group">
+            {[...runs].reverse().slice(0, 30).map((r) => (
+              <li key={r.date} className="plainitem">
+                <b>{r.speaker} · {r.engine}</b> <span className="quiet">· {r.condition}</span>
+                <span className="block">{r.right}/{r.fields} ({r.pct}%) <span className="quiet small">{new Date(r.date).toLocaleString()}</span></span>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
       {last && (
