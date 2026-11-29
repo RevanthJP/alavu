@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Repo } from "@/lib/repo";
 import { displayDate, toISO } from "@/lib/dates";
 import { fmtInches } from "@/lib/whatsapp";
 import { NOISY_DB } from "@/lib/vad";
 import { BLOUSE_FIELDS, Customer, FIELD_LABELS, FieldKey, isCore, NUMERIC_FIELDS, Order, Session } from "@/lib/types";
 import { fmtPhone, Icon, L, PhonePad, Sheet, SpeakButton, TopBar, useT } from "./ui";
+import { fmtFraction } from "@/lib/feedback";
 
 export const PRACTICE_SCRIPT = [
   "chest 34 arai",
@@ -34,9 +35,14 @@ export function PromptLine({ prompt }: { prompt: Prompt }) {
 /* ---------------- gear menu ---------------- */
 
 /** The gear in the top bar: small things that don't belong on a screen. */
-export function GearSheet({ busy, note, onTour, onPractice, onAccuracy, onClose }: { busy: boolean; note?: React.ReactNode; onTour: () => void; onPractice: () => void; onAccuracy: () => void; onClose: () => void }) {
+export function GearSheet({ busy, note, theme, onTheme, onTour, onPractice, onAccuracy, onClose }: { busy: boolean; note?: React.ReactNode; theme: "light" | "dark"; onTheme: (t: "light" | "dark") => void; onTour: () => void; onPractice: () => void; onAccuracy: () => void; onClose: () => void }) {
+  const t = useT();
   return (
     <Sheet title={<L ta="அமைப்பு" en="Settings" />} onClose={onClose}>
+      <div className="langswitch wide" role="group" aria-label={t("திரை நிறம்", "Screen colours")}>
+        <button type="button" aria-pressed={theme === "light"} className={theme === "light" ? "on" : ""} onClick={() => onTheme("light")}>{Icon.sun()} <L ta="வெளிச்சம்" en="Light" /></button>
+        <button type="button" aria-pressed={theme === "dark"} className={theme === "dark" ? "on" : ""} onClick={() => onTheme("dark")}>{Icon.moon()} <L ta="இருட்டு" en="Dark" /></button>
+      </div>
       {busy ? (
         <p className="hint-warn">{Icon.info(18)} <L ta="முதலில் இந்த ஆர்டரை முடிக்கவும் அல்லது நீக்கவும்." en="Finish or discard the current order first." /></p>
       ) : (
@@ -106,7 +112,7 @@ export function Tour({ onDone, onSkip }: { onDone: () => void; onSkip: () => voi
 
 /* ---------------- Home ---------------- */
 
-export type HomeStats = { today: number; pending: number; ready: number };
+export type HomeStats = { today: number; pending: number; ready: number; total?: number };
 
 export function Home(props: {
   repo: Repo;
@@ -144,20 +150,22 @@ export function Home(props: {
 
       {props.mic}
 
-      <div className="hero" aria-label={t("இன்று", "Today")}>
-        <span className="heroLabel"><L ta="இன்று" en="Today" /></span>
-        <strong className="heroValue">{props.stats.today}</strong>
-        <span className="heroSub"><L ta="டெலிவரி இன்று" en={props.stats.today === 1 ? "delivery due" : "deliveries due"} /></span>
-        <div className="heroSplit">
-          <div><span><L ta="தைக்கணும்" en="To stitch" /></span><b>{props.stats.pending}</b></div>
-          <div><span><L ta="தயார்" en="Ready" /></span><b>{props.stats.ready}</b></div>
-        </div>
-      </div>
+      <ul className="statrow" aria-label={t("இன்றைய நிலை", "Today at a glance")}>
+        <li><b>{props.stats.today}</b><span><L ta="இன்று டெலிவரி" en="Due today" /></span></li>
+        <li><b>{props.stats.pending}</b><span><L ta="தைக்கணும்" en="To stitch" /></span></li>
+        <li><b>{props.stats.ready}</b><span><L ta="தயார்" en="Ready" /></span></li>
+      </ul>
 
       <section data-tour="deliveries">
         <h2 className="sechead"><L ta="இன்றைய டெலிவரி" en="Today's deliveries" /></h2>
         {props.today.length === 0 ? (
-          <div className="emptycard"><span className="emptyicon">{Icon.tick(22)}</span><p><L ta="இன்று டெலிவரி இல்லை" en="Nothing due today" /></p></div>
+          <div className="emptycard">
+            <span className="emptyicon">{props.stats.total ? Icon.tick(24) : Icon.mic(24)}</span>
+            <p>
+              <b>{props.stats.total ? <L ta="இன்று டெலிவரி இல்லை" en="Nothing due today" /> : <L ta="இன்னும் ஆர்டர் இல்லை" en="No orders yet" />}</b>
+              <span className="say"><L ta="சொல்லுங்க: 'Priya, new blouse'" en="Say 'Priya, new blouse'" /></span>
+            </p>
+          </div>
         ) : (
           <ul className="group">
             {props.today.map((x) => (
@@ -214,6 +222,7 @@ export function HomeMic(props: {
   onMicOff: () => void;
   typed: React.ReactNode;
 }) {
+  const t = useT();
   const live = props.listening && (props.mode === "auto" || props.holding);
   const word: [string, string] = !props.enabled
     ? ["பேச்சு இல்லை", "Speech off — type below"]
@@ -223,7 +232,7 @@ export function HomeMic(props: {
         ? props.holding ? ["கேட்கிறது", "Listening"] : ["அழுத்திப் பேசுங்க", "Hold to talk"]
         : ["கேட்கிறது", "Listening"];
   return (
-    <section className="homemic" aria-label="Voice">
+    <section className="homemic" aria-label={t("பேசி ஆர்டர் செய்ய", "Voice shortcuts")}>
       <button
         className={`bigmic ${live ? "live" : ""} ${props.listening && props.mode === "hold" && !props.holding ? "hold" : ""} ${props.talking || props.holding ? "talking" : ""}`}
         onClick={props.onMic}
@@ -233,12 +242,13 @@ export function HomeMic(props: {
         onContextMenu={(e) => props.mode === "hold" && e.preventDefault()}
         disabled={!props.enabled}
         aria-pressed={props.listening}
-        aria-label={word[1]}
+        aria-label={t(word[0], word[1])}
+        aria-describedby="homehint"
       >
-        {live ? Icon.listening(46) : props.listening && props.mode === "hold" ? Icon.hand(46) : Icon.mic(46)}
+        {live ? Icon.listening(56) : props.listening && props.mode === "hold" ? Icon.hand(56) : Icon.mic(56)}
       </button>
-      <span className="micword" aria-live="polite"><L ta={word[0]} en={word[1]} /></span>
-      <p className="homehint">{props.hint}</p>
+      <span className="micword" aria-hidden="true"><L ta={word[0]} en={word[1]} /></span>
+      <p className="homehint" id="homehint">{props.hint}</p>
       {props.listening && props.noise && <NoiseMeter {...props.noise} />}
       {props.listening && props.canHold !== false && (
         <div className="row center">
@@ -309,7 +319,13 @@ export function CustomerSearch({ repo, onPick, showAll }: { repo: Repo; onPick: 
       </label>
       {(q.trim() || showAll) && (
         hits.length === 0 ? (
-          <p className="quiet" style={{ marginTop: 10 }}><L ta="யாரும் இல்லை" en="No match" /></p>
+          <div className="emptycard" style={{ marginTop: 12 }}>
+            <span className="emptyicon">{q.trim() ? Icon.search(24) : Icon.people(24)}</span>
+            <p>
+              <b>{q.trim() ? <L ta="யாரும் இல்லை" en="No match" /> : <L ta="இன்னும் வாடிக்கையாளர் இல்லை" en="No customers yet" />}</b>
+              <span className="say">{q.trim() ? <L ta="பெயர் அல்லது கடைசி 4 எண்களை முயற்சிக்கவும்" en="Try the name or the last 4 digits" /> : <L ta="முகப்பில் சொல்லுங்க: 'Priya, new blouse'" en="On Home, say 'Priya, new blouse'" />}</span>
+            </p>
+          </div>
         ) : (
           <ul className="group" style={{ marginTop: 12 }}>
             {hits.map((c) => (
@@ -378,7 +394,7 @@ export function CustomerScreen(props: {
 
       <div className="dock"><div className="in">
         <button className="btn primary block" disabled={!ok} onClick={() => props.onNext({ name, phone, consent })}>
-          <L ta="அடுத்து" en="Next" />
+          <L ta="அடுத்து: உடை" en="Next: garment" /> {Icon.forward()}
         </button>
       </div></div>
     </>
@@ -392,11 +408,14 @@ export function GarmentScreen({ name, status, onPick, onBack }: { name?: string;
     <>
       <TopBar title={<L ta="என்ன தைக்கணும்?" en="Which garment?" />} onBack={onBack} step={2} status={status} />
       <p className="quiet">{name}</p>
-      <button className="garment" onClick={() => onPick("blouse")}>
+      <button className="garment" onClick={() => onPick("blouse")} aria-pressed="true">
         <span className="gi">{Icon.blouse()}</span>
         <L ta="ரவிக்கை" en="Blouse" />
       </button>
       <p className="quiet small center" style={{ marginTop: 16 }}><L ta="மற்ற உடைகள் விரைவில்" en="More garments later" /></p>
+      <div className="dock"><div className="in">
+        <button className="btn primary block" onClick={() => onPick("blouse")}><L ta="அடுத்து: அளவு" en="Next: measure" /> {Icon.forward()}</button>
+      </div></div>
     </>
   );
 }
@@ -413,12 +432,23 @@ export function MeasureScreen(props: {
   note?: React.ReactNode;
   dock: React.ReactNode;
   debug: React.ReactNode;
+  heard?: string;
+  spot?: { f: FieldKey; n: number };
 }) {
   const s = props.session;
+  const t = useT();
   const asking = s.awaiting?.k === "field" ? s.awaiting.field : undefined;
+  const heardCheck = !!props.heard?.endsWith("?") || !!props.heard?.includes("? ·");
   return (
     <>
-      <TopBar title={<span className="lbl"><span className="ta">{s.customerName ?? "?"}</span><span className="en">{s.mode === "practice" ? <L ta="பயிற்சி" en="Practice" /> : <L ta="ரவிக்கை" en="Blouse" />}</span></span>} onBack={props.onBack} step={3} status={props.status} />
+      <TopBar title={<span className="lbl"><span className="ta">{s.customerName ?? "?"}</span><span className="en">{s.mode === "practice" ? <L ta="பயிற்சி" en="Practice" /> : <L ta="ரவிக்கை" en="Blouse" />}</span></span>} onBack={props.onBack} step={3} status={props.status}
+        below={
+          <div className={`heard ${props.heard ? "" : "empty"} ${heardCheck ? "check" : ""}`} role="status" aria-live="polite" aria-atomic="true">
+            <span className="hk" aria-hidden="true">{heardCheck ? Icon.question(22) : Icon.listening(22)}<L ta="கேட்டது" en="Heard" /></span>
+            <span className="sr-only">{t("கேட்டது:", "Heard:")}</span>
+            <span key={props.heard} className={`hv ${(props.heard?.length ?? 0) > 18 ? "long" : ""}`}>{props.heard ?? <L ta="சொன்னது இங்கே பெரிதாகத் தெரியும்" en="What you say shows here, large" />}</span>
+          </div>
+        } />
       {props.note}
       <PromptLine prompt={props.prompt} />
       {!!s.fitNotes?.length && (
@@ -434,8 +464,8 @@ export function MeasureScreen(props: {
         </div>
       )}
       <p className="legend"><span className="req" aria-hidden="true">*</span> <L ta="அவசியம்" en="Required" /> <span className="quiet">·</span> <L ta="தொட்டு மாற்றலாம்" en="Tap a field to edit" /></p>
-      <ul className="fields" aria-label="Measurements">
-        {BLOUSE_FIELDS.map((f) => <FieldRow key={f} f={f} s={s} asking={asking === f} onEdit={props.onEdit} />)}
+      <ul className="fields" aria-label={t("அளவுகள்", "Measurements")}>
+        {BLOUSE_FIELDS.map((f) => <FieldRow key={f} f={f} s={s} asking={asking === f} spot={props.spot?.f === f ? props.spot.n : undefined} onEdit={props.onEdit} />)}
       </ul>
       <div className="center" style={{ marginTop: 18 }}>
         <button className="textbtn" onClick={props.onDiscard}><L ta="ஆர்டரை நீக்கு" en="Discard order" /></button>
@@ -446,21 +476,34 @@ export function MeasureScreen(props: {
   );
 }
 
-function FieldRow({ f, s, asking, onEdit }: { f: FieldKey; s: Session; asking: boolean; onEdit: (f: FieldKey) => void }) {
+function FieldRow({ f, s, asking, spot, onEdit }: { f: FieldKey; s: Session; asking: boolean; spot?: number; onEdit: (f: FieldKey) => void }) {
+  const t = useT();
+  const ref = useRef<HTMLButtonElement>(null);
+  const [lit, setLit] = useState(false);
+  // The field just filled (or being asked about) scrolls into view and is highlighted for a moment.
+  useEffect(() => {
+    if (spot === undefined || !ref.current) return;
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    ref.current.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+    setLit(true);
+    const id = setTimeout(() => setLit(false), 1700);
+    return () => clearTimeout(id);
+  }, [spot]);
   const e = s.fields[f];
   const skipped = !e && s.skipped?.includes(f as never);
   const last = s.previous?.[f];
   const lbl = FIELD_LABELS[f];
   const core = isCore(f);
   const check = e?.status === "check";
-  const value = e ? (e.options ? e.options.map(fmtInches).join(" / ") : fmtInches(e.value)) : undefined;
+  const value = e ? (e.options ? e.options.map(fmtFraction).join(" / ") : fmtFraction(e.value)) : undefined;
   let sub: React.ReactNode = null;
-  if (check && e?.suggest !== undefined) sub = <L ta={`${fmtInches(e.suggest)}-ஆ? "ஆமா" சொல்லுங்க`} en={`${fmtInches(e.suggest)}? Say "aamaa"`} />;
-  if (last !== undefined && (skipped || check)) sub = <L ta={`போன முறை ${fmtInches(last)} · "same"`} en={`Last time ${fmtInches(last)} · say "same"`} />;
+  if (check && e?.suggest !== undefined) sub = <L ta={`${fmtFraction(e.suggest)}-ஆ? "ஆமா" சொல்லுங்க`} en={`${fmtFraction(e.suggest)}? Say "aamaa"`} />;
+  if (last !== undefined && (skipped || check)) sub = <L ta={`போன முறை ${fmtFraction(last)} · "same"`} en={`Last time ${fmtFraction(last)} · say "same"`} />;
   const state = check ? "check" : e ? "done" : skipped ? "blank" : "empty";
   return (
     <li>
-      <button className={`frow ${state} ${asking ? "asking" : ""}`} onClick={() => onEdit(f)} aria-label={`${lbl.en}${core ? ", required" : ""}: ${value ?? (skipped ? "blank" : "empty")}${check ? ", check" : ""}. Edit`}>
+      <button ref={ref} className={`frow ${state} ${asking ? "asking" : ""} ${lit ? "spot" : ""}`} onClick={() => onEdit(f)}>
+        {/* The visible text is the accessible name; hidden words add "required" and "tap to edit". */}
         <span className="fname">
           <span className="lblrow"><L ta={lbl.ta} en={lbl.en} />{core && <span className="req" aria-hidden="true">*</span>}</span>
           {core && !e && <span className="reqtag"><L ta="அவசியம்" en="Required" /></span>}
@@ -469,8 +512,9 @@ function FieldRow({ f, s, asking, onEdit }: { f: FieldKey; s: Session; asking: b
           {state === "done" && <span className="ico done">{Icon.tick()}</span>}
           {state === "check" && <span className="ico check">{Icon.question()}</span>}
           <span key={value ?? state} className={`v ${typeof e?.value === "string" ? "txt" : ""} ${value ? "fill" : ""}`}>
-            {value ?? (skipped ? <L ta="காலி" en="Blank" /> : "—")}
+            {value ?? (skipped ? <L ta="காலி" en="Blank" /> : <><span aria-hidden="true">—</span><span className="sr-only">{t(" இல்லை", " empty")}</span></>)}
           </span>
+          {core && e && <span className="sr-only">{t(", அவசியம்", ", required")}</span>}
         </span>
         {(check || sub) && (
           <span className="fsub">
@@ -478,6 +522,7 @@ function FieldRow({ f, s, asking, onEdit }: { f: FieldKey; s: Session; asking: b
             {sub}
           </span>
         )}
+        <span className="sr-only">{t(". மாற்ற தொடுங்க", ". Tap to edit")}</span>
       </button>
     </li>
   );
@@ -489,6 +534,7 @@ export function FieldSheet({ f, s, listening, onSave, onClose }: { f: FieldKey; 
   const numeric = (NUMERIC_FIELDS as readonly string[]).includes(f);
   const [v, setV] = useState(e ? String(e.value) : "");
   const lbl = FIELD_LABELS[f];
+  const t = useT();
   return (
     <Sheet title={<L ta={lbl.ta} en={lbl.en} />} onClose={onClose}>
       <form onSubmit={(ev) => { ev.preventDefault(); onSave(v); }} className="stack">
@@ -497,7 +543,7 @@ export function FieldSheet({ f, s, listening, onSave, onClose }: { f: FieldKey; 
           inputMode={numeric ? "decimal" : "text"}
           value={v}
           onChange={(ev) => setV(ev.target.value)}
-          aria-label={lbl.en}
+          aria-label={t(lbl.ta, lbl.en)}
           autoComplete="off"
         />
         {numeric && listening && (
@@ -515,7 +561,7 @@ export function FieldSheet({ f, s, listening, onSave, onClose }: { f: FieldKey; 
   );
 }
 
-/** Mic (the one primary action on Measure), noise meter, and quiet Undo / Next. */
+/** Measure's dock: Undo | mic | Type in one row, and the step's main action (Next) full width below it. */
 export function MicDock(props: {
   listening: boolean;
   talking: boolean;
@@ -531,8 +577,10 @@ export function MicDock(props: {
   onMode: (m: "auto" | "hold") => void;
   onMicOff: () => void;
   onUndo: () => void;
+  onType: () => void;
   onNext: () => void;
 }) {
+  const t = useT();
   const word: [string, string] = !props.enabled
     ? ["பேச்சு இல்லை", "Speech off"]
     : !props.listening
@@ -557,13 +605,13 @@ export function MicDock(props: {
               onContextMenu={(e) => props.mode === "hold" && e.preventDefault()}
               disabled={!props.enabled}
               aria-pressed={props.listening}
-              aria-label={word[1]}
+              aria-label={t(word[0], word[1])}
             >
               {live ? Icon.listening() : props.listening && props.mode === "hold" ? Icon.hand() : Icon.mic()}
             </button>
-            <span className="micword" aria-live="polite"><L ta={word[0]} en={word[1]} /></span>
+            <span className="micword" aria-hidden="true"><L ta={word[0]} en={word[1]} /></span>
           </div>
-          <button className="textbtn strong" onClick={props.onNext}><span className="flip">{Icon.back(22)}</span><L ta="அடுத்து" en="Next" /></button>
+          <button className="textbtn" onClick={props.onType}>{Icon.keyboard()} <L ta="டைப்" en="Type" /></button>
         </div>
         {props.listening && props.canHold !== false && (
           <div className="row center">
@@ -577,6 +625,7 @@ export function MicDock(props: {
             )}
           </div>
         )}
+        <button className="btn primary block" onClick={props.onNext}><L ta="அடுத்து: விவரம்" en="Next: details" /> {Icon.forward()}</button>
       </div>
     </div>
   );
@@ -628,6 +677,7 @@ export function DetailsScreen(props: {
   onNext: () => void;
 }) {
   const o = props.session.order;
+  const t = useT();
   const today = new Date();
   const chips: [string, string, string][] = [
     ["இன்று", "Today", toISO(today)],
@@ -646,9 +696,9 @@ export function DetailsScreen(props: {
       <TopBar title={<L ta="ஆர்டர் விவரம்" en="Order details" />} onBack={props.onBack} step={4} status={props.status} />
       <PromptLine prompt={props.prompt} />
       <h2 className="label"><L ta="டெலிவரி தேதி" en="Delivery date" /></h2>
-      <div className="chips" role="radiogroup" aria-label="Delivery date">
+      <div className="chips" role="radiogroup" aria-label={t("டெலிவரி தேதி", "Delivery date")}>
         {chips.map(([ta, en, iso]) => (
-          <button key={en} className={`chip ${o.deliveryDate === iso ? "on" : ""}`} role="radio" aria-checked={o.deliveryDate === iso} aria-label={`${en}, ${displayDate(iso)}`} onClick={() => props.onChange({ deliveryDate: iso })}>
+          <button key={en} className={`chip ${o.deliveryDate === iso ? "on" : ""}`} role="radio" aria-checked={o.deliveryDate === iso} aria-label={`${t(ta, en)}, ${displayDate(iso)}`} onClick={() => props.onChange({ deliveryDate: iso })}>
             {o.deliveryDate === iso && <span className="chiptick">{Icon.tick(18)}</span>}
             <L ta={ta} en={en} />
             <span className="quiet small">{displayDate(iso)}</span>
@@ -657,7 +707,7 @@ export function DetailsScreen(props: {
         <label className={`chip ${o.deliveryDate && !isChip ? "on" : ""}`}>
           {o.deliveryDate && !isChip && <span className="chiptick">{Icon.tick(18)}</span>}
           <L ta="வேறு தேதி" en="Pick date" />
-          <input type="date" aria-label="Pick a delivery date" min={toISO(today)} value={o.deliveryDate && !isChip ? o.deliveryDate : ""} onChange={(e) => e.target.value && props.onChange({ deliveryDate: e.target.value })} />
+          <input type="date" aria-label={t("வேறு டெலிவரி தேதி", "Pick a delivery date")} min={toISO(today)} value={o.deliveryDate && !isChip ? o.deliveryDate : ""} onChange={(e) => e.target.value && props.onChange({ deliveryDate: e.target.value })} />
         </label>
       </div>
 
@@ -665,13 +715,13 @@ export function DetailsScreen(props: {
         <label className="field">
           <span className="fl"><L ta="மொத்தம்" en="Total" /></span>
           <span className="money"><span aria-hidden="true">₹</span>
-            <input className="input" inputMode="numeric" aria-label="Total, rupees" value={total} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setTotal(v); props.onChange({ total: num(v) }); }} />
+            <input className="input" inputMode="numeric" aria-label={t("மொத்தம், ரூபாய்", "Total, rupees")} data-k="total" value={total} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setTotal(v); props.onChange({ total: num(v) }); }} />
           </span>
         </label>
         <label className="field">
           <span className="fl"><L ta="முன்பணம்" en="Advance" /></span>
           <span className="money"><span aria-hidden="true">₹</span>
-            <input className="input" inputMode="numeric" aria-label="Advance, rupees" value={adv} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setAdv(v); props.onChange({ advance: num(v) }); }} />
+            <input className="input" inputMode="numeric" aria-label={t("முன்பணம், ரூபாய்", "Advance, rupees")} data-k="advance" value={adv} onChange={(e) => { const v = e.target.value.replace(/\D/g, ""); setAdv(v); props.onChange({ advance: num(v) }); }} />
           </span>
         </label>
         <div className="balance">
@@ -683,7 +733,7 @@ export function DetailsScreen(props: {
       <div className="center" style={{ marginTop: 8 }}>{props.mic}</div>
       <div className="dock"><div className="in">
         <button className="btn primary block" disabled={!o.deliveryDate || o.total === undefined || (bal ?? 0) < 0} onClick={props.onNext}>
-          <L ta="அடுத்து: சரிபார்" en="Next: review" />
+          <L ta="அடுத்து: சரிபார்" en="Next: review" /> {Icon.forward()}
         </button>
       </div></div>
     </>
@@ -713,7 +763,7 @@ export function ReviewScreen(props: {
         <h2 className="who">{s.customerName}<span className="quiet small">{s.customerPhone ? ` · ${fmtPhone(s.customerPhone)}` : ""}</span></h2>
         <dl>
           {rows.map((f) => (
-            <div key={f} className="drow"><dt><L ta={FIELD_LABELS[f].ta} en={FIELD_LABELS[f].en} /></dt><dd>{fmtInches(s.fields[f]!.value)}</dd></div>
+            <div key={f} className="drow"><dt><L ta={FIELD_LABELS[f].ta} en={FIELD_LABELS[f].en} /></dt><dd>{fmtFraction(s.fields[f]!.value)}</dd></div>
           ))}
           {s.skipped?.map((f) => <div key={f} className="drow"><dt><L ta={FIELD_LABELS[f].ta} en={FIELD_LABELS[f].en} /></dt><dd className="quiet"><L ta="காலி" en="Blank" /></dd></div>)}
         </dl>
@@ -728,7 +778,7 @@ export function ReviewScreen(props: {
       </div>
       <div className="center" style={{ marginTop: 8 }}>{props.mic}</div>
       <div className="dock"><div className="in">
-        <button className="btn primary block" onClick={props.onSave}><L ta="சேமி" en="Save · or say “sari”" /></button>
+        <button className="btn primary block" onClick={props.onSave}>{Icon.tick()} <L ta="சேமி · அல்லது “sari”" en="Save · or say “sari”" /></button>
       </div></div>
     </>
   );
@@ -753,7 +803,7 @@ export function SavedScreen({ name, whatsapp, waHref, practice, onHome }: { name
             <button className="textbtn center-self" onClick={onHome}><L ta="முகப்பு" en="Home" /></button>
           </>
         ) : (
-          <button className="btn primary block" onClick={onHome}><L ta="முகப்பு" en="Home" /></button>
+          <button className="btn primary block" onClick={onHome}>{Icon.home()} <L ta="முகப்பு" en="Home" /></button>
         )}
       </div></div>
     </>

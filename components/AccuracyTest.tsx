@@ -65,7 +65,7 @@ export default function AccuracyTest({ repo, engine, mic, listening, register, o
       {!done ? (
         <div className="summary" style={{ padding: 18 }}>
           <p className="quiet small">{i + 1} / {SCRIPT.length}</p>
-          <p style={{ fontSize: "1.6rem", fontWeight: 700, margin: "6px 0" }}>“{SCRIPT[i].say}”</p>
+          <p style={{ fontSize: "var(--t-xl)", fontWeight: 700, margin: "6px 0" }}>“{SCRIPT[i].say}”</p>
           <p className="quiet">{SCRIPT[i].hint}</p>
           <div className="row" style={{ marginTop: 14, flexWrap: "wrap" }}>
             {mic}
@@ -79,7 +79,7 @@ export default function AccuracyTest({ repo, engine, mic, listening, register, o
         </div>
       ) : (
         <div className="summary" style={{ padding: 18 }}>
-          <p style={{ fontSize: "2rem", fontWeight: 700 }}>{s.right}/{s.fields} <span className="quiet small">({s.pct}%)</span></p>
+          <p style={{ fontSize: "var(--t-2xl)", fontWeight: 700 }}>{s.right}/{s.fields} <span className="quiet small">({s.pct}%)</span></p>
           <p><L ta={`சரியான புலங்கள் · முழுதும் சரியான வரிகள் ${s.lines}/${s.total}`} en={`fields right · lines fully right ${s.lines}/${s.total}`} /></p>
           <div className="row" style={{ marginTop: 12, flexWrap: "wrap" }}>
             <button className="btn primary" onClick={() => { void navigator.clipboard?.writeText(report(results, engine, condition)).then(() => setCopied(true)); }}>

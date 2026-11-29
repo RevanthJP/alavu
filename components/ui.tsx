@@ -67,16 +67,23 @@ export const Icon = {
   home: (s = 24) => svg(<><path d="M4 11 12 4l8 7" /><path d="M6 10v10h12V10" /></>, s),
   people: (s = 24) => svg(<><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14.6c2.8.2 5 2.2 5 5.4" /></>, s),
   resume: (s = 24) => svg(<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>, s),
+  sun: (s = 22) => svg(<><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>, s),
+  moon: (s = 22) => svg(<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />, s),
+  keyboard: (s = 22) => svg(<><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" /></>, s),
+  forward: (s = 22) => svg(<path d="M9 5l7 7-7 7" />, s, 2.4),
   backspace: (s = 30) => svg(<><path d="M21 5H9l-6 7 6 7h12z" /><path d="m12 9 6 6M18 9l-6 6" /></>, s),
 };
 
 /* ---------------- top bar (tools row, then a large title) ---------------- */
 
-export function TopBar({ title, onBack, status, step, brand }: { title: React.ReactNode; onBack?: () => void; status?: React.ReactNode; step?: number; brand?: boolean }) {
+/** The five steps of an order, shown under the title on every order screen. */
+export const STEPS: [string, string][] = [["யார்", "Customer"], ["உடை", "Garment"], ["அளவு", "Measure"], ["விவரம்", "Details"], ["சரிபார்", "Review"]];
+
+export function TopBar({ title, onBack, status, step, brand, below }: { title: React.ReactNode; onBack?: () => void; status?: React.ReactNode; step?: number; brand?: boolean; below?: React.ReactNode }) {
   const t = useT();
   const { onSettings } = useContext(ChromeContext);
   return (
-    <header className={`top ${brand ? "brand" : ""}`}>
+    <header className={`top ${brand ? "brand" : ""} ${step !== undefined ? "flow" : ""}`}>
       <div className="toolrow">
         {onBack ? (
           <button className="iconbtn back" onClick={onBack} aria-label={t("பின்", "Back")}>
@@ -89,16 +96,24 @@ export function TopBar({ title, onBack, status, step, brand }: { title: React.Re
           {status}
           <LangToggle />
           <button className="iconbtn gear" onClick={onSettings} aria-label={t("அமைப்பு", "Settings")} title={t("அமைப்பு", "Settings")} data-tour="settings">
-            {Icon.gear(22)}
+            {Icon.gear(24)}
           </button>
         </div>
       </div>
       <h1 className="bigtitle">{title}</h1>
       {step !== undefined && (
-        <div className="steps" role="progressbar" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step} aria-label={t(`படி ${step} / 5`, `Step ${step} of 5`)}>
-          {[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= step ? "on" : ""} />)}
-        </div>
+        <nav aria-label={t(`படி ${step} / 5`, `Step ${step} of 5`)}>
+          <ol className="stepper">
+            {STEPS.map(([ta, en], i) => (
+              <li key={en} className={i + 1 < step ? "done" : i + 1 === step ? "now" : ""} aria-current={i + 1 === step ? "step" : undefined}>
+                <span className="sw">{t(ta, en)}</span>
+                {i + 1 < step && <span className="sr-only">{t(" (முடிந்தது)", " (done)")}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
       )}
+      {below}
     </header>
   );
 }

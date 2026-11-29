@@ -10,7 +10,8 @@ import { ChunkRecorder } from "@/lib/recorder";
 import { BrowserRecognizer, webSpeechSupported } from "@/lib/webspeech";
 import { onServerVoiceDown, speak, stopSpeaking } from "@/lib/speak";
 import { SpeechMode, speechModeFor } from "@/lib/fallback";
-import { beep } from "@/lib/beep";
+import { beep, earcon } from "@/lib/beep";
+import { earconFor, focusTarget, heardLine } from "@/lib/feedback";
 import { toISO } from "@/lib/dates";
 import { readyMessage, waLink } from "@/lib/whatsapp";
 import { Customer, FieldKey, NUMERIC_FIELDS, NumericField, Order, Session } from "@/lib/types";
@@ -66,6 +67,8 @@ export default function App() {
   useEffect(() => setRepo(makeRepo(idbStore())), []);
   const [cfg, setCfg] = useState<Config | null>(null);
   const [lang, setLang] = useState<LabelLang>("ta");
+  const langRef = useRef<LabelLang>("ta");
+  langRef.current = lang;
   const [ready, setReady] = useState(false);
   const [tour, setTour] = useState(false);
   const [st, setSt] = useState<EngineState>({ session: null });
@@ -96,6 +99,10 @@ export default function App() {
   const [refresh, setRefresh] = useState(0);
   const [dictating, setDictating] = useState(false);
   const [heard, setHeard] = useState<string>();
+  /** Measure: the big "last heard" line and the field to bring into view (n changes on every update). */
+  const [lastHeard, setLastHeard] = useState<string>();
+  const [spotField, setSpotField] = useState<{ f: FieldKey; n: number }>();
+  const [theme, setThemeState] = useState<"light" | "dark">("light");
   const dictRef = useRef<Listener | null>(null);
   const recRef = useRef<Listener | null>(null);
   /** When the accuracy test is open, recognised text goes to it instead of the order. */
@@ -156,7 +163,7 @@ export default function App() {
       const orders = await repo.ordersDueOn(toISO(new Date()));
       setToday(await Promise.all(orders.map(async (o) => ({ order: o, customer: await repo.getCustomer(o.customerId) }))));
       const all = await repo.orders();
-      setStats({ today: orders.length, pending: all.filter((o) => o.status === "pending").length, ready: all.filter((o) => o.status === "ready").length });
+      setStats({ today: orders.length, pending: all.filter((o) => o.status === "pending").length, ready: all.filter((o) => o.status === "ready").length, total: all.length });
     })();
   }, [repo, refresh, st.session]);
 
@@ -240,10 +247,19 @@ export default function App() {
         if (changed.length) buzz();
         const sh = sheetRef.current;
         if (sh?.k === "field" && changed.includes(sh.f) && after.fields[sh.f]?.status === "ok") setSheet(null);
+        const line = heardLine(before, after, langRef.current);
+        if (line) setLastHeard(line);
+        const f = focusTarget(before, after);
+        if (f) setSpotField((x) => ({ f, n: (x?.n ?? 0) + 1 }));
       }
+      if (!after) setLastHeard(undefined);
       setPrompt(r.say ? { text: r.say, spoken: true } : r.show ? { text: r.show, spoken: false } : undefined);
+      // Eyes-free: tick when a value is captured, two notes when one needs checking, a chime on save.
+      const ear = earconFor(before, after, r.effects);
+      const sound = ear ? earcon(ear) : Promise.resolve();
       await applyEffects(r.effects, before);
       if (before && !after) stopMic(); // an order closed; Home commands keep the mic on
+      if (r.say) await sound; // the sound first, then the spoken reply, never on top of each other
       void say(r.say); // only what needs the tailor is spoken
     },
     [repo, applyEffects, say, stopMic],
@@ -503,6 +519,28 @@ export default function App() {
     setSheet(null);
     run(() => focusField(stRef.current, null));
   }
+  /** Measure's "Type" button: open the typed box and put the cursor in it. */
+  function openTyped() {
+    setDebug(true);
+    setTimeout(() => {
+      const el = document.getElementById("typed") as HTMLInputElement | null;
+      el?.scrollIntoView({ block: "center" });
+      el?.focus();
+    }, 60);
+  }
+  /** Light is the default (readable in a bright shop); dark is optional in Settings. */
+  useEffect(() => {
+    setThemeState(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  }, []);
+  function setTheme(x: "light" | "dark") {
+    setThemeState(x);
+    document.documentElement.dataset.theme = x;
+    try {
+      localStorage.setItem("alavu-theme", x);
+    } catch {
+      /* private mode: the choice lasts for this visit */
+    }
+  }
   /** The top-bar switch: all screen labels change at once. */
   function pickLang(l: LabelLang) {
     setLang(l);
@@ -535,15 +573,15 @@ export default function App() {
   const debugPanel = (
     <div className="debug">
       <button className="textbtn small" onClick={() => setDebug((x) => !x)} aria-expanded={debug}>
-        {debug ? "▾" : "▸"} <L ta="சொல்வதை டைப் செய்யுங்கள்" en="Type what you'd say" />
+        {Icon.keyboard(20)} <L ta="டைப் செய்யுங்கள்" en="Type what you'd say" /> <span aria-hidden="true">{debug ? "▾" : "▸"}</span>
       </button>
       {debug && s && (
         <>
           <form className="row" onSubmit={(e) => { e.preventDefault(); const t = typed; setTyped(""); if (t.trim()) processText(t); }}>
-            <input id="typed" className="input" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="chest 34 arai, waist 28…" autoComplete="off" aria-label="Type what you'd say" />
-            <button className="btn primary" type="submit" disabled={!typed.trim()}>Send</button>
+            <input id="typed" className="input" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="chest 34 arai, waist 28…" autoComplete="off" aria-label={lang === "en" ? "Type what you'd say" : "சொல்வதை டைப் செய்யுங்கள்"} />
+            <button className="btn primary" type="submit" disabled={!typed.trim()}><L ta="அனுப்பு" en="Send" /></button>
           </form>
-          <div className="log">
+          <div className="log" tabIndex={0} role="log" aria-label={lang === "en" ? "What was heard" : "கேட்டவை"}>
             {s.log.slice(-15).map((l, i) =>
               l.kind === "draft" ? (
                 <table key={i} className="logdraft"><tbody>
@@ -565,11 +603,11 @@ export default function App() {
   const homeTyped = (
     <div className="debug">
       <button className="textbtn small" onClick={() => setDebug((x) => !x)} aria-expanded={debug}>
-        {debug ? "▾" : "▸"} <L ta="சொல்வதை டைப் செய்யுங்கள்" en="Type what you'd say" />
+        {Icon.keyboard(20)} <L ta="டைப் செய்யுங்கள்" en="Type what you'd say" /> <span aria-hidden="true">{debug ? "▾" : "▸"}</span>
       </button>
       {debug && (
         <form className="row" onSubmit={(e) => { e.preventDefault(); const t = typed; setTyped(""); if (t.trim()) processText(t); }}>
-          <input className="input" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Priya, new blouse" autoComplete="off" aria-label="Type what you'd say" />
+          <input className="input" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Priya, new blouse" autoComplete="off" aria-label={lang === "en" ? "Type what you'd say" : "சொல்வதை டைப் செய்யுங்கள்"} />
           <button className="btn primary" type="submit" disabled={!typed.trim()}><L ta="அனுப்பு" en="Send" /></button>
         </form>
       )}
@@ -602,6 +640,8 @@ export default function App() {
         onBack={() => run(() => backToGarment(stRef.current))}
         onEdit={openField}
         note={speechNote}
+        heard={lastHeard}
+        spot={spotField}
         onDiscard={() => setSheet({ k: "discard" })}
         debug={debugPanel}
         dock={
@@ -620,6 +660,7 @@ export default function App() {
             onMode={setMode}
             onMicOff={stopMic}
             onUndo={() => run(() => undo(stRef.current))}
+            onType={openTyped}
             onNext={() => run(() => proceed(stRef.current, ctx()))}
           />
         }
@@ -725,9 +766,9 @@ export default function App() {
   return (
     <LangContext.Provider value={lang}>
     <ChromeContext.Provider value={{ setLang: pickLang, onSettings: () => setSheet({ k: "gear" }) }}>
-    <div className="app">
+    <div className="app" data-lang={lang} lang={lang}>
       <div className="scroll" id="scroll">
-        <main key={orderScreen ?? view.k} className={`wrap ${tabs ? "withtabs" : ""}`}>{body}</main>
+        <main key={orderScreen ?? view.k} className={`wrap ${tabs ? "withtabs" : ""} ${orderScreen === "measure" ? "measure" : ""}`}>{body}</main>
       </div>
       {tabs && (
         <nav className="tabs" aria-label={lang === "en" ? "Sections" : "பகுதிகள்"}>
@@ -780,6 +821,8 @@ export default function App() {
         {sheet?.k === "gear" && (
           <GearSheet
             busy={!!s}
+            theme={theme}
+            onTheme={setTheme}
             onClose={() => setSheet(null)}
             onPractice={() => { setSheet(null); stopMic(); newOrder("practice"); }}
             onTour={() => { setSheet(null); if (!s) { setView({ k: "home" }); setTour(true); } }}

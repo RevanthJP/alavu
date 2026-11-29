@@ -12,10 +12,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icons/192", apple: "/icons/192" },
 };
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f2f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  themeColor: "#f2f2f7", // light by default; dark is a choice in Settings
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover", // full-height screens; safe areas handled in CSS
@@ -23,7 +20,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ta" data-accent="teal" className={`${ta.variable} ${en.variable}`} suppressHydrationWarning>
+    <html lang="ta" data-accent="teal" data-theme="light" className={`${ta.variable} ${en.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Apply a saved dark-theme choice before the first paint (no flash). Light otherwise. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("alavu-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}` }} />
+      </head>
       <body>{children}</body>
     </html>
   );
