@@ -1,4 +1,5 @@
 import { realKey } from "@/lib/keys";
+import { sarvamFailure } from "@/lib/fallback";
 import { NextRequest, NextResponse } from "next/server";
 
 // Sarvam speech-to-text (REST). Docs read 2026-11-24: POST /speech-to-text, header api-subscription-key,
@@ -26,7 +27,10 @@ export async function POST(req: NextRequest) {
     headers: { "api-subscription-key": key },
     body: out,
   });
-  if (!r.ok) return NextResponse.json({ error: `Sarvam STT ${r.status}: ${(await r.text()).slice(0, 300)}` }, { status: 502 });
+  if (!r.ok) {
+    const f = sarvamFailure("STT", r.status, await r.text());
+    return NextResponse.json(f.body, { status: f.status });
+  }
   const data = await r.json();
   return NextResponse.json({ transcript: String(data.transcript ?? "") });
 }

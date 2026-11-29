@@ -1,4 +1,5 @@
 import { realKey } from "@/lib/keys";
+import { sarvamFailure } from "@/lib/fallback";
 import { NextRequest, NextResponse } from "next/server";
 
 import { toSpoken } from "@/lib/spoken";
@@ -26,7 +27,10 @@ export async function POST(req: NextRequest) {
       output_audio_codec: "mp3",
     }),
   });
-  if (!r.ok) return NextResponse.json({ error: `Sarvam TTS ${r.status}: ${(await r.text()).slice(0, 300)}` }, { status: 502 });
+  if (!r.ok) {
+    const f = sarvamFailure("TTS", r.status, await r.text());
+    return NextResponse.json(f.body, { status: f.status });
+  }
   const data = await r.json();
   return NextResponse.json({ audio: (data.audios ?? []).join(""), mime: "audio/mpeg", spoken });
 }

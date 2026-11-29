@@ -8,7 +8,8 @@ import {
 } from "@/lib/engine";
 import { ChunkRecorder } from "@/lib/recorder";
 import { BrowserRecognizer, webSpeechSupported } from "@/lib/webspeech";
-import { speak, stopSpeaking } from "@/lib/speak";
+import { onServerVoiceDown, speak, stopSpeaking } from "@/lib/speak";
+import { SpeechMode, speechModeFor } from "@/lib/fallback";
 import { beep } from "@/lib/beep";
 import { toISO } from "@/lib/dates";
 import { readyMessage, waLink } from "@/lib/whatsapp";
@@ -33,7 +34,6 @@ const HOME_HINT = "Sollunga: 'Priya, new blouse'";
 
 type Config = { stt: boolean; tts: boolean; llm: boolean };
 /** Sarvam (key set), Chrome's built-in speech (no key), or none (type instead). */
-type SpeechMode = "sarvam" | "browser" | "none";
 /** What the app needs from either listener. */
 type Listener = { paused: boolean; mode: "auto" | "hold"; held: boolean; stop(): void };
 type View =
@@ -101,6 +101,12 @@ export default function App() {
   /** When the accuracy test is open, recognised text goes to it instead of the order. */
   const sinkRef = useRef<((text: string) => void) | null>(null);
   const [browserSpeech, setBrowserSpeech] = useState(false);
+  /** Sarvam said 402 (credits) or 429 (rate limit): Chrome speech and the browser voice for the rest of the visit. */
+  const [sarvamDown, setSarvamDown] = useState(false);
+  useEffect(() => {
+    onServerVoiceDown(() => setSarvamDown(true));
+    return () => onServerVoiceDown(null);
+  }, []);
   useEffect(() => setBrowserSpeech(webSpeechSupported()), []);
   // No speech at all: the typed box is open by default so the whole flow can be tried by typing.
   useEffect(() => {
@@ -162,17 +168,18 @@ export default function App() {
       // Don't transcribe our own voice: the mic ignores everything until the last reply has finished, plus a short tail.
       speakingNow.current = true;
       if (recRef.current) recRef.current.paused = true;
-      await speak(text, !!cfg?.tts);
+      await speak(text, !!cfg?.tts && !sarvamDown);
       if (id !== sayGen.current) return; // a newer reply is playing; it will un-pause
       await new Promise((r) => setTimeout(r, ECHO_TAIL_MS));
       if (id !== sayGen.current) return;
       speakingNow.current = false;
       if (recRef.current) recRef.current.paused = false;
     },
-    [cfg],
+    [cfg, sarvamDown],
   );
 
   const stopMicRef = useRef<(() => void) | null>(null);
+  const restartAfterFallback = useRef(false);
   const stopMic = useCallback(() => {
     micGen.current++; // drops chunks still in flight
     recRef.current?.stop();
@@ -285,14 +292,14 @@ export default function App() {
   );
 
   /* ---------- mic ---------- */
-  const transcribe = async (blob: Blob): Promise<{ transcript?: string; error?: string }> => {
+  const transcribe = async (blob: Blob): Promise<{ transcript?: string; error?: string; fallback?: boolean }> => {
     const fd = new FormData();
     fd.append("audio", blob, "chunk.wav");
     const r = await fetch("/api/stt", { method: "POST", body: fd });
     return r.json();
   };
 
-  const speech: SpeechMode = cfg?.stt ? "sarvam" : browserSpeech ? "browser" : "none";
+  const speech: SpeechMode = speechModeFor({ sarvamKey: !!cfg?.stt, sarvamDown, browserSpeech });
 
   /** Recognised text goes to the accuracy test when it is open, otherwise to the order. */
   const deliver = useCallback((text: string) => (sinkRef.current ? sinkRef.current(text) : processText(text)), [processText]);
@@ -319,9 +326,15 @@ export default function App() {
         async (blob) => {
           if (gen !== micGen.current) return; // mic was turned off: discard
           try {
-            const { transcript, error } = await transcribe(blob);
+            const { transcript, error, fallback } = await transcribe(blob);
             if (gen !== micGen.current) return; // turned off while this was being transcribed: discard
-            if (error) setPrompt({ text: `Speech error: ${error}`, spoken: false });
+            if (fallback) {
+              // Out of Sarvam credit or rate limited: switch to Chrome speech (the effect below restarts the mic).
+              restartAfterFallback.current = true;
+              stopMicRef.current?.();
+              setSarvamDown(true);
+              setPrompt({ text: "Basic speech mode – thirumba sollunga.", spoken: false });
+            } else if (error) setPrompt({ text: `Speech error: ${error}`, spoken: false });
             else deliver(transcript ?? "");
           } catch {
             if (gen === micGen.current) setPrompt({ text: "Network illa – tap a field to type.", spoken: false });
@@ -359,6 +372,13 @@ export default function App() {
       setPrompt({ text: "Mic permission illa.", spoken: false });
     }
   }, [speech, deliver, say]);
+
+  // After a 402/429 the mic was turned off; turn it back on with Chrome speech (or leave the typed box).
+  useEffect(() => {
+    if (!restartAfterFallback.current || speech === "sarvam") return;
+    restartAfterFallback.current = false;
+    if (speech === "browser") void startMic();
+  }, [speech, startMic]);
 
   async function micTap() {
     if (listening) {
@@ -417,8 +437,9 @@ export default function App() {
         ? new BrowserRecognizer((text) => done(text), undefined, () => done())
         : new ChunkRecorder(async (blob) => {
             try {
-              const { transcript } = await transcribe(blob);
-              done(transcript);
+              const { transcript, fallback } = await transcribe(blob);
+              if (fallback) setSarvamDown(true);
+              done(fallback ? undefined : transcript);
             } catch {
               done(); // offline: type instead
             }
@@ -499,7 +520,9 @@ export default function App() {
   const status = <Status saved={!!s && saved} online={online} />;
   const micEnabled = speech !== "none" && online;
   const speechNote =
-    speech === "browser" ? (
+    sarvamDown ? (
+      <p className="speechnote">{Icon.info(16)} {speech === "none" ? <L ta="சாதாரண பேச்சு முறை — கீழே டைப் செய்யுங்கள்" en="Basic speech mode — type what you'd say below" /> : <L ta="சாதாரண பேச்சு முறை" en="Basic speech mode" />}</p>
+    ) : speech === "browser" ? (
       <p className="speechnote">{Icon.info(16)} <L ta="டெமோ: சாதாரண பேச்சு (Sarvam key இல்லை)" en="Demo mode: basic speech (no Sarvam key)" /></p>
     ) : speech === "none" && cfg ? (
       <p className="speechnote warn">{Icon.info(16)} <L ta="பேச்சு key இல்லை — கீழே டைப் செய்யுங்கள்" en="Speech key not set — type what you'd say below" /></p>

@@ -4,6 +4,12 @@
 import { toSpoken } from "./spoken";
 
 let seq = 0;
+/** Set once Sarvam says it is out of credit or rate limited (402/429): the browser voice is used from then on. */
+let serverVoiceDown = false;
+let onDown: (() => void) | null = null;
+export function onServerVoiceDown(fn: (() => void) | null) {
+  onDown = fn;
+}
 let current: HTMLAudioElement | null = null;
 let finishCurrent: (() => void) | null = null;
 
@@ -26,11 +32,17 @@ export async function speak(text: string, useServer: boolean): Promise<void> {
   stopSpeaking();
   if (!text) return;
   const my = seq;
-  if (useServer && navigator.onLine) {
+  if (useServer && !serverVoiceDown && navigator.onLine) {
     try {
       const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) });
       if (my !== seq) return; // a newer reply took over while this one was loading
-      if (r.ok) {
+      if (r.status === 503) {
+        const j = await r.json().catch(() => ({}));
+        if (j.fallback) {
+          serverVoiceDown = true;
+          onDown?.();
+        }
+      } else if (r.ok) {
         const { audio, mime } = await r.json();
         if (my !== seq) return;
         if (audio) {
