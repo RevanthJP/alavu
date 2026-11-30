@@ -49,7 +49,8 @@ same words can be typed in Home's **Type what you'd say** box.
    - `length 15, shoulder 140` → Alavu asks "Shoulder 140-aa? … 14-aa?"; answer `aamaa`
    - `sleeve 10 mukkal, boat neck, cotton`
    - `thappu` undoes the last change; tap any field to type a value instead
-   - `mudinjichu` (done)
+   - `mudinjichu` (done). Also understood on their own or at the end of a sentence: `save`, `save pannu`,
+     `save pannunga`, `mudichitten`, `mudinjathu`, `done`, `finish`, `over`, `that's all`, `avlo thaan`
 4. On **Order details** pick *Friday*, total `1500`, advance `500`; then **Next** and **Save** (or say `sari`).
 5. The saved screen shows the WhatsApp message. Back on Home the order is in today's deliveries or the
    customer's page, where you can mark it ready or add a fit note ("waist arai inch loose").

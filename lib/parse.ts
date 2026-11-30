@@ -90,6 +90,8 @@ add(["pant", "pants"], { k: "garment", v: "pant" });
 
 add(["illa", "illai", "no", "wait", "maathu", "maaththu", "mathu", "change", "sorry", "alla", "ille", "ila", "ilath", "ilaiyam", "matrum", "mattu", "matru"], { k: "correction" }); // ila..matru: Sarvam, voice test 2026-11-29
 add(["mudinjichu", "mudinjuchu", "mudinjiduchu", "mudinjidichu", "mudinjiruchu", "mudinjidhu", "mudinjathu", "mudinchu", "mudichachu", "done", "save", "save pannu", "finish"], { k: "save" });
+// "Finish and go to save", as the shop asked (2026-11-30). Counted only alone or at the end of a sentence (see below).
+add(["save pannunga", "mudichitten", "over", "that's all", "thats all", "avlo thaan"], { k: "save" });
 add(["sari", "seri", "correct", "aamaa", "aama", "ama", "aam", "yes", "yeah"], { k: "yes" });
 add(["vidunga", "vidungo", "viduga", "vidu", "vittudunga", "vittudu", "skip", "leave it", "blank"], { k: "skip" });
 add(["pazhaya alavu", "pazhaiya alavu", "palaya alavu", "pazhaya", "pazhaiya", "palaya", "old measurement", "old alavu", "same"], { k: "same" });
@@ -113,6 +115,7 @@ export const VOCAB = new Set(P.flatMap(([p]) => p.split(" ")));
 export function tokenize(text: string): string[] {
   return tamilToRoman(text) // Tamil script (Chrome's ta-IN recogniser, or typed Tamil) -> the romanised words below
     .toLowerCase()
+    .replace(/[’‘]/g, "'") // "that’s all" from speech engines -> "that's all"
     .replace(/₹\s*/g, " ")
     .replace(/(\d{4})[-_](\d{2})[-_](\d{2})/g, "$1_$2_$3")
     .replace(/(\d),(\d{3})/g, "$1$2")
@@ -294,7 +297,11 @@ export function parseUtterance(text: string, today: Date): ParseResult {
     }
     i += n;
   }
-  return { events, unknownWords, tokens };
+  // "Finish and save" words count only on their own or at the end: never when a measurement, amount, style, date or
+  // fraction follows them in the same sentence ("done, waist 28" is not a save).
+  const AFTER_SAVE_BLOCKS = new Set<ParseEvent["t"]>(["num", "orphanNumber", "text", "fieldOnly", "fraction", "delivery", "same"]);
+  const kept = events.filter((e, i) => e.t !== "save" || !events.slice(i + 1).some((x) => AFTER_SAVE_BLOCKS.has(x.t)));
+  return { events: kept, unknownWords, tokens };
 }
 
 /** Words likely to be a customer's name: unknown words, title-cased. */
