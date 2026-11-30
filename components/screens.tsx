@@ -67,8 +67,14 @@ const TOUR: [string, string, string][] = [
   ["settings", "தமிழ் | English மாற்றம் அருகில். பயிற்சியும் சுற்றுலாவும் இங்கே.", "Switch தமிழ் | English beside it. Practice and this tour are here."],
 ];
 
-export function Tour({ onDone, onSkip }: { onDone: () => void; onSkip: () => void }) {
-  const [i, setI] = useState(0);
+/** The Home hint, in the screen language. */
+export function homeHint(lang: "ta" | "en"): string {
+  return lang === "en" ? "Try saying: 'Priya, new blouse'" : "சொல்லுங்க: 'Priya, new blouse'";
+}
+
+/** Coach marks. Practice is never forced: the last step offers "Try a practice order" or "Skip" (back to Home). */
+export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSkip: () => void; startAt?: number }) {
+  const [i, setI] = useState(startAt);
   const [box, setBox] = useState<DOMRect | null>(null);
   const t = useT();
   useLayoutEffect(() => {
@@ -102,7 +108,7 @@ export function Tour({ onDone, onSkip }: { onDone: () => void; onSkip: () => voi
           <button className="textbtn" onClick={onSkip}><L ta="தவிர்" en="Skip" /></button>
           <span className="quiet small" aria-live="polite">{i + 1} / {TOUR.length}</span>
           <button className="btn primary" autoFocus onClick={() => (last ? onDone() : setI(i + 1))}>
-            {last ? <L ta="பயிற்சி தொடங்கு" en="Start practice" /> : <L ta="அடுத்து" en="Next" />}
+            {last ? <L ta="பயிற்சி ஆர்டர் செய்து பார்" en="Try a practice order" /> : <L ta="அடுத்து" en="Next" />}
           </button>
         </div>
       </div>

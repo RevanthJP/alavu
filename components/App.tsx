@@ -19,7 +19,7 @@ import { ProposalSchema } from "@/lib/validate";
 import CustomerView from "./CustomerView";
 import AccuracyTest from "./AccuracyTest";
 import {
-  CustomerScreen, Delivery, DetailsScreen, FieldSheet, FitNoteSheet, GarmentScreen, GearSheet, Home, HomeMic, HomeStats, MeasureScreen, MicDock, PickCustomer,
+  CustomerScreen, Delivery, DetailsScreen, FieldSheet, FitNoteSheet, GarmentScreen, GearSheet, Home, homeHint, HomeMic, HomeStats, MeasureScreen, MicDock, PickCustomer,
   CustomersScreen, MicToggle, OrderSheet, Prompt, ReviewScreen, SavedScreen, Tour,
 } from "./screens";
 import { ChromeContext, Icon, L, LabelLang, LangContext, Sheet, Status, useOnline } from "./ui";
@@ -31,7 +31,6 @@ const MIC_TIP = "Phone-ah pakkathula vechukonga.";
 /** Noise floor stayed above the threshold (lib/vad.ts NOISY_DB). */
 const NOISY_SAY = "Romba sathama irukku, phone pakkathula pesunga.";
 /** Shown under the Home mic. */
-const HOME_HINT = "Sollunga: 'Priya, new blouse'";
 
 type Config = { stt: boolean; tts: boolean; llm: boolean };
 /** Sarvam (key set), Chrome's built-in speech (no key), or none (type instead). */
@@ -220,7 +219,7 @@ export default function App() {
         } else if (e.type === "chooseCustomer") {
           setSheet({ k: "pick", ids: e.candidateIds });
         } else if (e.type === "needOrder") {
-          setPrompt({ text: HOME_HINT, spoken: false });
+          setPrompt({ text: homeHint(langRef.current), spoken: false });
         }
       }
       setRefresh((x) => x + 1);
@@ -757,7 +756,7 @@ export default function App() {
             canHold={speech === "sarvam"}
             noise={noise}
             prompt={prompt}
-            hint={HOME_HINT}
+            hint={homeHint(lang)}
             onMic={micTap}
             onHoldStart={holdStart}
             onHoldEnd={holdEnd}
