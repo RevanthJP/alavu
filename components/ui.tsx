@@ -7,6 +7,13 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 export type LabelLang = "ta" | "en";
 export const LangContext = createContext<LabelLang>("ta");
 
+/** Starting language: a language picked with the toggle always wins; otherwise Tamil when the browser's language is
+ *  Tamil (navigator.language "ta", "ta-IN", ...), English for everything else. */
+export function startLang(saved: unknown, browserLang: string | undefined): LabelLang {
+  if (saved === "ta" || saved === "en") return saved;
+  return (browserLang ?? "").toLowerCase().startsWith("ta") ? "ta" : "en";
+}
+
 /** A label in the current screen language. */
 export function L({ ta, en }: { ta: string; en: string }) {
   const lang = useContext(LangContext);

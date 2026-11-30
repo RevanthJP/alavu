@@ -22,7 +22,7 @@ import {
   CustomerScreen, Delivery, DetailsScreen, FieldSheet, FitNoteSheet, GarmentScreen, GearSheet, Home, homeHint, HomeMic, HomeStats, MeasureScreen, MicDock, PickCustomer,
   CustomersScreen, MicToggle, OrderSheet, Prompt, ReviewScreen, SavedScreen, Tour,
 } from "./screens";
-import { ChromeContext, Icon, L, LabelLang, LangContext, Sheet, Status, useOnline } from "./ui";
+import { ChromeContext, Icon, L, LabelLang, LangContext, Sheet, startLang, Status, useOnline } from "./ui";
 
 /** Extra quiet time after a reply ends before the mic listens again (speaker tail, room echo). */
 const ECHO_TAIL_MS = 500;
@@ -134,9 +134,8 @@ export default function App() {
   useEffect(() => {
     if (!repo) return;
     (async () => {
-      // Screen language: Tamil by default; the old stacked "both" setting reads as Tamil.
-      const l = await repo.getMeta<string>("labelLang");
-      setLang(l === "en" ? "en" : "ta");
+      // Screen language: the one picked with the toggle, else the browser's language (Tamil or English).
+      setLang(startLang(await repo.getMeta<string>("labelLang"), navigator.language));
       if (!(await repo.getMeta("tourDone"))) setTour(true); // first open goes straight to the tour
       const draft = await repo.getDraft();
       if (draft && draft.mode === "live") setResume(draft);

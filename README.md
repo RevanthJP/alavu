@@ -41,7 +41,8 @@ order and goes straight to Measure; "Priya order ready", "Priya delivered", "Inn
 same words can be typed in Home's **Type what you'd say** box.
 
 1. Skip or follow the short tour, then tap the round **+ (புதிய ஆர்டர் / New order)** button.
-   Use the **தமிழ் | English** switch at the top for English labels.
+   The screens start in Tamil on a Tamil phone and in English otherwise; the **தமிழ் | English** switch at the
+   top changes it, and that choice is remembered.
 2. Type a name (e.g. *Meena*) and a 10-digit mobile number on the pad (e.g. *98765 43210*), tick
    "Send on WhatsApp?" if you like, tap **Next**, then **Blouse**.
 3. Tap the mic and say, or open **Type what you'd say** and type:
