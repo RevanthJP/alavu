@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description: "Voice measurement book for tailors",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icons/192", apple: "/icons/192" },
+  // No browser auto-translation (it turned "New order" into "புதிய ஆணை"); the app's own தமிழ் | English toggle does this.
+  other: { google: "notranslate" },
 };
 export const viewport: Viewport = {
   themeColor: "#f2f2f7", // light by default; dark is a choice in Settings
@@ -20,7 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ta" data-accent="teal" data-theme="light" className={`${ta.variable} ${en.variable}`} suppressHydrationWarning>
+    <html lang="ta" translate="no" data-accent="teal" data-theme="light" className={`${ta.variable} ${en.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply a saved dark-theme choice before the first paint (no flash). Light otherwise. */}
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("alavu-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}` }} />

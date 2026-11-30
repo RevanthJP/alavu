@@ -70,3 +70,11 @@ describe("readability rules", () => {
     expect(STEPS.map((s) => s[1])).toEqual(["Customer", "Garment", "Measure", "Details", "Review"]);
   });
 });
+
+describe("no browser auto-translation", () => {
+  it("the page opts out (the app's own language toggle handles Tamil)", () => {
+    const layout = readFileSync("app/layout.tsx", "utf8");
+    expect(layout).toMatch(/<html [^>]*translate="no"/);
+    expect(layout).toMatch(/other: \{ google: "notranslate" \}/);
+  });
+});

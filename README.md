@@ -9,6 +9,14 @@ wrong ("Shoulder 140-aa? Romba adhigama irukku. 14-aa?"), takes the delivery dat
 customer their order on WhatsApp. Everything is stored on the phone and works offline; only speech uses
 the internet.
 
+<p>
+  <img src="screenshots/current/01-home.jpg" width="250" alt="Home: a large mic with the hint “Try saying: 'Priya, new blouse'”, then Due today, To stitch and Ready counts and today's deliveries">
+  <img src="screenshots/current/03-measure.jpg" width="250" alt="Measure: step indicator, a large “Heard” line, and the measurement list with Length 15, Chest 34½, Waist 29, Shoulder 14, Sleeve length 10¾">
+  <img src="screenshots/current/05-review.jpg" width="250" alt="Review: the order read back with measurements and a full-width Save button">
+</p>
+
+More screens (customer, order details, saved) are in [`screenshots/current/`](screenshots/current/).
+
 ## Run it (one command)
 
 ```bash
@@ -25,7 +33,7 @@ Without Docker: `npm ci && npm run build && npm start` (Node 22), then open http
 |---|---|---|
 | Speech to text | Chrome's built-in speech recognition (`ta-IN`). The app shows "Demo mode: basic speech (no Sarvam key)". | Sarvam `saaras` (Tanglish), with noise handling and hold-to-talk |
 | Spoken replies | The browser's own voice (`speechSynthesis`) | Sarvam `bulbul` Tamil voice |
-| Typing | The **Type what you'd say** box on the Measure screen always works. If the browser has no speech at all, it opens by default and the app says "Speech key not set". | Same |
+| Typing | The **Type what you'd say** box (Home, and the **Type** button on Measure) always works. If the browser has no speech at all, it opens by default and the app says "Speech key not set". | Same |
 | Everything else | Customers, orders, measurements, fit notes, deliveries, WhatsApp messages: all on the phone (IndexedDB) | Same |
 
 Chrome's recogniser needs internet and a microphone permission. Firefox and Safari have no Tamil speech
@@ -40,21 +48,27 @@ browser voice for the rest of the visit and shows a small "Basic speech mode" no
 order and goes straight to Measure; "Priya order ready", "Priya delivered", "Innaiku delivery enna?". The
 same words can be typed in Home's **Type what you'd say** box.
 
-1. Skip or follow the short tour, then tap the round **+ (புதிய ஆர்டர் / New order)** button.
+1. A short tour opens the first time. Its last step offers **Try a practice order** or **Skip**; practice is
+   optional (it is also in Settings ⚙), and Skip goes straight to Home. Then tap the round
+   **+ New order** button in the bottom bar.
    The screens start in Tamil on a Tamil phone and in English otherwise; the **தமிழ் | English** switch at the
-   top changes it, and that choice is remembered.
+   top changes it, and that choice is remembered. Browser auto-translation is turned off so it can't garble
+   the labels; the switch does the translating.
 2. Type a name (e.g. *Meena*) and a 10-digit mobile number on the pad (e.g. *98765 43210*), tick
-   "Send on WhatsApp?" if you like, tap **Next**, then **Blouse**.
-3. Tap the mic and say, or open **Type what you'd say** and type:
+   "Send on WhatsApp?" if you like, tap **Next: garment**, then **Blouse**. The steps (Customer, Garment,
+   Measure, Details, Review) show under the title, and each step's main button is at the bottom.
+3. Tap the mic and say, or tap **Type** (beside the mic) and type:
    - `chest 34 arai, waist 28, illa 29` → chest 34½, waist 29 (the correction wins)
    - `length 15, shoulder 140` → Alavu asks "Shoulder 140-aa? … 14-aa?"; answer `aamaa`
    - `sleeve 10 mukkal, boat neck, cotton`
    - `thappu` undoes the last change; tap any field to type a value instead
    - `mudinjichu` (done). Also understood on their own or at the end of a sentence: `save`, `save pannu`,
      `save pannunga`, `mudichitten`, `mudinjathu`, `done`, `finish`, `over`, `that's all`, `avlo thaan`
-4. On **Order details** pick *Friday*, total `1500`, advance `500`; then **Next** and **Save** (or say `sari`).
-5. The saved screen shows the WhatsApp message. Back on Home the order is in today's deliveries or the
-   customer's page, where you can mark it ready or add a fit note ("waist arai inch loose").
+4. On **Order details** pick *Friday*, total `1500`, advance `500`; then **Next: review** and **Save**
+   (or say `sari`).
+5. The saved screen shows the WhatsApp message and a **Send on WhatsApp** button if you ticked the box.
+   Back on Home the order is in today's deliveries (when due today) and on the customer's page, where you can
+   mark it ready or add a fit note ("waist arai inch loose").
 
 Tamil script works too: `செஸ்ட் முப்பத்தி நான்கு அரை` is chest 34½.
 
@@ -101,7 +115,8 @@ notes when one needs checking, a chime on save (plus a short vibration).
 - `app/api/*`: Sarvam speech-to-text and text-to-speech, the optional Claude extractor, and `/api/config`.
 - `components/`: the screens.
 
-Tests: `npm test` (parser, engine, Tamil script, accuracy scorer, contrast, no-key mode).
+Tests: `npm test` (parser, engine, Tamil script, finish words, voice-test set and observed Sarvam spellings,
+Sarvam 402/429 fallback, language, design rules and contrast, no-key mode).
 
 ## Valid ranges (inches)
 
