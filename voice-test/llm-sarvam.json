@@ -1,0 +1,1396 @@
+{
+ "Sleeve em illa illa illave.": {
+  "ms": 438,
+  "usage": {
+   "input": 842,
+   "output": 27,
+   "cachedInput": 288
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Shoulder thirty mukkal.": {
+  "ms": 320,
+  "usage": {
+   "input": 840,
+   "output": 43,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "shoulder",
+     "value": 30.75,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Kaimeezham ten arai.": {
+  "ms": 284,
+  "usage": {
+   "input": 843,
+   "output": 44,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "sleeveLength",
+     "value": 10.5,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Pin kazhuthu naai arai.": {
+  "ms": 219,
+  "usage": {
+   "input": 845,
+   "output": 42,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "backNeck",
+     "value": 9.5,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Front neck ittu.": {
+  "ms": 161,
+  "usage": {
+   "input": 840,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "frontNeck",
+     "value": 8,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Rest muppathi rendu.": {
+  "ms": 204,
+  "usage": {
+   "input": 841,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "length",
+     "value": 32,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Arai olavu.": {
+  "ms": 241,
+  "usage": {
+   "input": 840,
+   "output": 41,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 0.5,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Arai olive.": {
+  "ms": 704,
+  "usage": {
+   "input": 839,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Maari Oliver.": {
+  "ms": 232,
+  "usage": {
+   "input": 839,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Waste ezhubathi onbadhu.": {
+  "ms": 180,
+  "usage": {
+   "input": 844,
+   "output": 41,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "waist",
+     "value": 79,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Sleeve tenukkal.": {
+  "ms": 190,
+  "usage": {
+   "input": 840,
+   "output": 45,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "sleeveLength",
+     "value": 10.75,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Sleeved blouse kaal.": {
+  "ms": 187,
+  "usage": {
+   "input": 841,
+   "output": 44,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "sleeveLength",
+     "value": 0.25,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Varunga.": {
+  "ms": 268,
+  "usage": {
+   "input": 838,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Bidunga.": {
+  "ms": 171,
+  "usage": {
+   "input": 838,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "skip",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Back neck main kaal.": {
+  "ms": 194,
+  "usage": {
+   "input": 841,
+   "output": 43,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "backNeck",
+     "value": 0.25,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Back, neck, mai, kaal.": {
+  "ms": 160,
+  "usage": {
+   "input": 844,
+   "output": 43,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "backNeck",
+     "value": 0.25,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Back Mac Mang Kaal.": {
+  "ms": 167,
+  "usage": {
+   "input": 841,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Chest thirty four, inlet thirty five.": {
+  "ms": 283,
+  "usage": {
+   "input": 843,
+   "output": 54,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 34,
+     "confident": true
+    },
+    {
+     "field": "armhole",
+     "value": 35,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Sik sweetheart neck.": {
+  "ms": 202,
+  "usage": {
+   "input": 839,
+   "output": 41,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "frontNeck",
+     "value": "sweetheart",
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "See pannu.": {
+  "ms": 163,
+  "usage": {
+   "input": 839,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Saree pannunga.": {
+  "ms": 147,
+  "usage": {
+   "input": 840,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Aidu aru irubathi onbadhu.": {
+  "ms": 176,
+  "usage": {
+   "input": 845,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "length",
+     "value": 25,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "I W twenty nine.": {
+  "ms": 231,
+  "usage": {
+   "input": 840,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "length",
+     "value": 29,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "IW twenty nine.": {
+  "ms": 822,
+  "usage": {
+   "input": 839,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "length",
+     "value": 29,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Advance on thousand.": {
+  "ms": 178,
+  "usage": {
+   "input": 839,
+   "output": 30,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": 1000,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Base thirty two, length sixteen.": {
+  "ms": 250,
+  "usage": {
+   "input": 842,
+   "output": 53,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 32,
+     "confident": true
+    },
+    {
+     "field": "length",
+     "value": 16,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Muppadhu poonam seven hundred.": {
+  "ms": 187,
+  "usage": {
+   "input": 845,
+   "output": 50,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": 730,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Mundonam seven hundred.": {
+  "ms": 225,
+  "usage": {
+   "input": 841,
+   "output": 38,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": "2026-12-05",
+   "advance": 700,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Munponam seven hundred.": {
+  "ms": 175,
+  "usage": {
+   "input": 841,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Just thirty eight and a half.": {
+  "ms": 268,
+  "usage": {
+   "input": 842,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Chest thirty four aayiruchu.": {
+  "ms": 1628,
+  "usage": {
+   "input": 844,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 34,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Chest thirty four aara?": {
+  "ms": 197,
+  "usage": {
+   "input": 841,
+   "output": 42,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 34.5,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Chest thirty four aa right.": {
+  "ms": 188,
+  "usage": {
+   "input": 841,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 34,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "yes",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Chest mukkal thiyar.": {
+  "ms": 215,
+  "usage": {
+   "input": 841,
+   "output": 43,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 30.75,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Chest mukkalai.": {
+  "ms": 205,
+  "usage": {
+   "input": 840,
+   "output": 42,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 0.75,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Chest mukkal thiyandhu.": {
+  "ms": 195,
+  "usage": {
+   "input": 843,
+   "output": 43,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 14.75,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Elbow sleeve romba tight.": {
+  "ms": 216,
+  "usage": {
+   "input": 841,
+   "output": 54,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "sleeveStyle",
+     "value": "elbow",
+     "confident": true
+    },
+    {
+     "field": "fit",
+     "value": "very tight",
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Waist twenty eight, ilak twenty nine.": {
+  "ms": 217,
+  "usage": {
+   "input": 844,
+   "output": 54,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "waist",
+     "value": 28,
+     "confident": true
+    },
+    {
+     "field": "chest",
+     "value": 29,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Rendaam.": {
+  "ms": 150,
+  "usage": {
+   "input": 839,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Boat Mac cotton.": {
+  "ms": 217,
+  "usage": {
+   "input": 839,
+   "output": 52,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "neckStyle",
+     "value": "boat",
+     "confident": true
+    },
+    {
+     "field": "fabric",
+     "value": "cotton",
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Boot Mac cotton.": {
+  "ms": 162,
+  "usage": {
+   "input": 839,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Armhole, boat neck, cotton.": {
+  "ms": 246,
+  "usage": {
+   "input": 843,
+   "output": 41,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "armhole",
+     "value": 10,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Adhu thappu.": {
+  "ms": 166,
+  "usage": {
+   "input": 841,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Aakula sixteen.": {
+  "ms": 180,
+  "usage": {
+   "input": 840,
+   "output": 41,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "armhole",
+     "value": 16,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "A kul sixteen.": {
+  "ms": 188,
+  "usage": {
+   "input": 839,
+   "output": 41,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "armhole",
+     "value": 16,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Arai sixteen.": {
+  "ms": 190,
+  "usage": {
+   "input": 839,
+   "output": 42,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 16.5,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Armhole fifteen, are matrum sixteen.": {
+  "ms": 234,
+  "usage": {
+   "input": 844,
+   "output": 43,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "armhole",
+     "value": 15.5,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Armhole fifteen array matrum sixteen.": {
+  "ms": 181,
+  "usage": {
+   "input": 843,
+   "output": 43,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "armhole",
+     "value": 15.5,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Armhole fifteen, are matru sixteen.": {
+  "ms": 179,
+  "usage": {
+   "input": 844,
+   "output": 41,
+   "cachedInput": 832
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "armhole",
+     "value": 16,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Mun kazhuthu Agni seven.": {
+  "ms": 211,
+  "usage": {
+   "input": 844,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "frontNeck",
+     "value": 7,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Off sleeve.": {
+  "ms": 228,
+  "usage": {
+   "input": 838,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Sleeve grand twelve.": {
+  "ms": 187,
+  "usage": {
+   "input": 839,
+   "output": 42,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "sleeveLength",
+     "value": 12,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Slee grand plain.": {
+  "ms": 165,
+  "usage": {
+   "input": 839,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Waist muppathu, ila irupathi anbathu.": {
+  "ms": 171,
+  "usage": {
+   "input": 848,
+   "output": 41,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "waist",
+     "value": 30,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Length pudhinannu.": {
+  "ms": 211,
+  "usage": {
+   "input": 841,
+   "output": 79,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "length",
+     "value": 15,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "New Delhi-yil.": {
+  "ms": 142,
+  "usage": {
+   "input": 840,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "New Gen G two.": {
+  "ms": 152,
+  "usage": {
+   "input": 840,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Back neck pattu.": {
+  "ms": 173,
+  "usage": {
+   "input": 840,
+   "output": 41,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "backNeck",
+     "value": 10,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Front neck seven arrive.": {
+  "ms": 191,
+  "usage": {
+   "input": 840,
+   "output": 42,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "frontNeck",
+     "value": 7.5,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Chis muppathi aaru varai.": {
+  "ms": 215,
+  "usage": {
+   "input": 844,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 36,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Chees muppathi aaru arai.": {
+  "ms": 172,
+  "usage": {
+   "input": 844,
+   "output": 42,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 36.5,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Chest naadpaddal.": {
+  "ms": 142,
+  "usage": {
+   "input": 842,
+   "output": 27,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": true
+  },
+  "model": "sarvam-105b"
+ },
+ "Chest, kaal mudinjichu.": {
+  "ms": 211,
+  "usage": {
+   "input": 844,
+   "output": 42,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "chest",
+     "value": 0.25,
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "save",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Maavu thirty four.": {
+  "ms": 173,
+  "usage": {
+   "input": 840,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "fabric",
+     "value": "maavu",
+     "confident": true
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ },
+ "Shoulder thirteen illana fourteen are.": {
+  "ms": 169,
+  "usage": {
+   "input": 842,
+   "output": 40,
+   "cachedInput": 800
+  },
+  "proposal": {
+   "fields": [
+    {
+     "field": "shoulder",
+     "value": 14,
+     "confident": false
+    }
+   ],
+   "deliveryDate": null,
+   "advance": null,
+   "total": null,
+   "command": "none",
+   "unclear": false
+  },
+  "model": "sarvam-105b"
+ }
+}

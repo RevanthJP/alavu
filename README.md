@@ -80,7 +80,8 @@ Copy `.env.example` to `.env` and fill in what you have. Placeholder values coun
 |---|---|---|
 | `SARVAM_API_KEY` | Sarvam speech-to-text and Tamil voice | Chrome speech + browser voice, or typing |
 | `SARVAM_STT_MODEL`, `SARVAM_STT_MODE`, `SARVAM_TTS_MODEL`, `SARVAM_TTS_SPEAKER` | Sarvam model choices | Defaults: `saaras:v4`, `translit`, `bulbul:v3`, `kavitha` |
-| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Optional: Claude reads a sentence the on-device parser could not | Only the on-device Tanglish parser is used |
+| `LLM_PROVIDER`, `SARVAM_LLM_MODEL`, `SARVAM_LLM_REASONING` | An LLM (Sarvam `sarvam-105b` by default, with the Sarvam key) reads a sentence the on-device rules did not fully understand; the validator checks every value it proposes | Only the on-device Tanglish rules are used |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Optional: Claude as the LLM instead (`LLM_PROVIDER=claude`) | Sarvam's LLM, or rules only |
 
 ## Measuring recognition accuracy
 
@@ -112,7 +113,7 @@ notes when one needs checking, a chime on save (plus a short vibration).
 - `lib/recorder.ts` + `lib/vad.ts`: the Sarvam mic path (voice activity detection, echo pause, noise meter).
   `lib/webspeech.ts`: the no-key Chrome fallback with the same pause/stop behaviour.
 - `lib/repo.ts` + `lib/idb.ts`: IndexedDB storage; the open order is autosaved after every step.
-- `app/api/*`: Sarvam speech-to-text and text-to-speech, the optional Claude extractor, and `/api/config`.
+- `app/api/*`: Sarvam speech-to-text and text-to-speech, the LLM extractor (`lib/llm.ts`; Sarvam or Claude), and `/api/config`.
 - `components/`: the screens.
 
 Tests: `npm test` (parser, engine, Tamil script, finish words, voice-test set and observed Sarvam spellings,

@@ -41,7 +41,7 @@ export const ProposalSchema = z.object({
   deliveryDate: z.string().nullable().default(null),
   advance: z.number().nullable().default(null),
   total: z.number().nullable().default(null),
-  command: z.enum(["none", "save", "cancel", "yes"]).default("none"),
+  command: z.enum(["none", "save", "cancel", "yes", "no", "undo", "skip", "same"]).default("none"),
   unclear: z.boolean().default(false),
 });
 export type Proposal = z.infer<typeof ProposalSchema>;

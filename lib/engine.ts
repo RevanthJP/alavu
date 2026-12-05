@@ -1075,6 +1075,10 @@ export function proposalToText(p: import("./validate").Proposal): string {
   if (p.command === "save") parts.push("save");
   if (p.command === "cancel") parts.push("cancel");
   if (p.command === "yes") parts.push("sari");
+  if (p.command === "undo") parts.push("thappu");
+  if (p.command === "skip") parts.push("skip");
+  if (p.command === "same") parts.push("same");
+  if (p.command === "no") parts.push("no");
   if (note) parts.push(`note ${note}`);
   return parts.join(" ");
 }

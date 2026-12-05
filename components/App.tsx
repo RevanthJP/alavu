@@ -16,6 +16,7 @@ import { toISO } from "@/lib/dates";
 import { readyMessage, waLink } from "@/lib/whatsapp";
 import { Customer, FieldKey, NUMERIC_FIELDS, NumericField, Order, Session } from "@/lib/types";
 import { ProposalSchema } from "@/lib/validate";
+import { checkProposal, mergeWithRules, ruleUnderstanding } from "@/lib/understand";
 import CustomerView from "./CustomerView";
 import AccuracyTest from "./AccuracyTest";
 import {
@@ -278,8 +279,13 @@ export default function App() {
         const before = stRef.current;
         let r = await handle(before, text, ctx());
         const last = r.state.session?.log.at(-1);
-        // Fallback: rules understood nothing -> ask Claude, then apply its validated JSON through the same rules.
-        if (cfg?.llm && navigator.onLine && last?.kind === "ignored" && /[a-z஀-௿]{3}/i.test(text)) {
+        // Rules first. If they did not fully understand (an unknown word, a value out of range, a field with no
+        // value, a number with no field, or nothing at all), ask the LLM. It only proposes: the validator drops
+        // anything out of range, and what is left goes through the same engine as speech.
+        const stage = before.session?.stage;
+        const measuring = !!before.session?.garmentChosen && (stage === "measure" || stage === "details") && !customerStep(before.session);
+        const gaps = ruleUnderstanding(text);
+        if (cfg?.llm && navigator.onLine && measuring && (!gaps.full || last?.kind === "ignored") && /[a-z஀-௿]{2}/i.test(text)) {
           try {
             const resp = await fetch("/api/extract", {
               method: "POST",
@@ -289,9 +295,10 @@ export default function App() {
             const { proposal } = await resp.json();
             const ok = ProposalSchema.safeParse(proposal);
             if (ok.success && !ok.data.unclear) {
-              const canon = proposalToText(ok.data);
+              const checked = checkProposal(mergeWithRules(text, ok.data)).proposal; // re-validated on the device too
+              const canon = proposalToText(checked);
               if (canon) {
-                const lowConf = ok.data.fields.some((f) => !f.confident);
+                const lowConf = checked.fields.some((f) => !f.confident);
                 r = await handle(before, canon, ctx(lowConf ? { confidence: 0.5 } : {}));
                 r.state.session?.log.push({ kind: "heard", text: `(AI read "${text}" as) ${canon}` });
               }

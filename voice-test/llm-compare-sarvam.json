@@ -1,0 +1,118 @@
+{
+ "provider": "sarvam",
+ "model": "sarvam-105b",
+ "fields": 435,
+ "rulesOnly": "78.9%",
+ "rulesPlusLlm": "82.8%",
+ "clipsAsked": 86,
+ "distinctCalls": 65,
+ "llmMs": {
+  "median": 191,
+  "p90": 283,
+  "min": 142,
+  "max": 1628
+ },
+ "avgTokens": {
+  "input": 841,
+  "output": 39
+ },
+ "rupeesPerCall": 0.002,
+ "spentRupees": 0.13,
+ "groups": {
+  "fractions": {
+   "fields": 42,
+   "rulesOnly": "57.1%",
+   "rulesPlusLlm": "71.4%",
+   "asked": 18
+  },
+  "corrections": {
+   "fields": 36,
+   "rulesOnly": "77.8%",
+   "rulesPlusLlm": "72.2%",
+   "asked": 14
+  },
+  "numbers": {
+   "fields": 48,
+   "rulesOnly": "83.3%",
+   "rulesPlusLlm": "83.3%",
+   "asked": 7
+  },
+  "tamil-fields": {
+   "fields": 24,
+   "rulesOnly": "50.0%",
+   "rulesPlusLlm": "75.0%",
+   "asked": 11
+  },
+  "tamil-numbers": {
+   "fields": 39,
+   "rulesOnly": "76.9%",
+   "rulesPlusLlm": "84.6%",
+   "asked": 9
+  },
+  "commands": {
+   "fields": 36,
+   "rulesOnly": "69.4%",
+   "rulesPlusLlm": "72.2%",
+   "asked": 11
+  },
+  "home": {
+   "fields": 36,
+   "rulesOnly": "58.3%",
+   "rulesPlusLlm": "58.3%",
+   "asked": 0
+  },
+  "design": {
+   "fields": 42,
+   "rulesOnly": "88.1%",
+   "rulesPlusLlm": "88.1%",
+   "asked": 10
+  },
+  "order": {
+   "fields": 42,
+   "rulesOnly": "85.7%",
+   "rulesPlusLlm": "92.9%",
+   "asked": 6
+  },
+  "diag-translit": {
+   "fields": 30,
+   "rulesOnly": "100.0%",
+   "rulesPlusLlm": "100.0%",
+   "asked": 0
+  },
+  "diag-transcribe": {
+   "fields": 30,
+   "rulesOnly": "100.0%",
+   "rulesPlusLlm": "100.0%",
+   "asked": 0
+  },
+  "diag-codemix": {
+   "fields": 30,
+   "rulesOnly": "100.0%",
+   "rulesPlusLlm": "100.0%",
+   "asked": 0
+  }
+ },
+ "changed": [
+  "+ u055-noisy: \"Kaimeezham ten arai.\" -> sleeve length 10.5 (want sleeveLength=10.5)",
+  "+ u058-fast: \"Pin kazhuthu naai arai.\" -> back neck 9.5 (want backNeck=9.5)",
+  "+ u058-noisy: \"Pin kazhuthu naai arai.\" -> back neck 9.5 (want backNeck=9.5)",
+  "+ u020-noisy: \"Front neck ittu.\" -> front neck 8 (want frontNeck=8)",
+  "+ u027-normal: \"Sleeve tenukkal.\" -> sleeve length 10.75 (want sleeveLength=10.75)",
+  "+ u027-fast: \"Sleeve tenukkal.\" -> sleeve length 10.75 (want sleeveLength=10.75)",
+  "+ u093-noisy: \"Bidunga.\" -> skip (want cmd:skip)",
+  "+ u074-normal: \"Advance on thousand.\" -> advance 1000 (want advance=1000)",
+  "+ u074-fast: \"Advance on thousand.\" -> advance 1000 (want advance=1000)",
+  "+ u074-noisy: \"Advance on thousand.\" -> advance 1000 (want advance=1000)",
+  "+ u025-fast: \"Chest thirty four aara?\" -> chest 34.5 (want chest=34.5)",
+  "+ u056-normal: \"Aakula sixteen.\" -> armhole 16 (want armhole=16)",
+  "+ u056-fast: \"A kul sixteen.\" -> armhole 16 (want armhole=16)",
+  "- u044-normal: \"Armhole fifteen, are matrum sixteen.\" -> armhole 15.5 (want armhole=16)",
+  "- u044-fast: \"Armhole fifteen array matrum sixteen.\" -> armhole 15.5 (want armhole=16)",
+  "+ u057-noisy: \"Mun kazhuthu Agni seven.\" -> front neck 7 (want frontNeck=7)",
+  "+ u015-noisy: \"Length pudhinannu.\" -> length 15 (want length=15)",
+  "+ u021-normal: \"Back neck pattu.\" -> back neck 10 (want backNeck=10)",
+  "+ u030-normal: \"Front neck seven arrive.\" -> front neck 7.5 (want frontNeck=7.5)",
+  "+ u030-noisy: \"Front neck seven arrive.\" -> front neck 7.5 (want frontNeck=7.5)",
+  "+ u033-fast: \"Chees muppathi aaru arai.\" -> chest 36.5 (want chest=36.5)"
+ ]
+}
