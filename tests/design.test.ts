@@ -78,3 +78,28 @@ describe("no browser auto-translation", () => {
     expect(layout).toMatch(/other: \{ google: "notranslate" \}/);
   });
 });
+
+describe("mobile layout", () => {
+  const css = readFileSync("app/globals.css", "utf8");
+  const layout = readFileSync("app/layout.tsx", "utf8");
+  it("the phone frame appears only on a desktop (wide screen with a mouse), never on a phone", () => {
+    expect(css).toMatch(/@media \(min-width: 600px\) and \(hover: hover\) and \(pointer: fine\) \{\s*\.app \{ max-width: 440px;[^}]*border-radius: 38px/);
+    const base = css.slice(css.indexOf(".app {"), css.indexOf(".app[data-lang"));
+    expect(base).not.toMatch(/max-width|border-radius/);
+  });
+  it("full height uses the dynamic viewport, not 100vh", () => {
+    expect(css).toMatch(/height: 100dvh/);
+    expect(css).not.toMatch(/100vh/);
+  });
+  it("viewport-fit=cover and every safe area is used", () => {
+    expect(layout).toMatch(/viewportFit: "cover"/);
+    for (const side of ["top", "bottom", "left", "right"]) expect(css).toContain(`env(safe-area-inset-${side}`);
+    for (const v of ["--safe-t", "--safe-b", "--safe-l", "--safe-r"]) expect(css.split(`var(${v})`).length).toBeGreaterThan(2);
+  });
+  it("compact bars keep their size when system text is larger (caps equal the normal sizes)", () => {
+    for (const sel of [".tabs button {", ".stepper li {", ".langswitch button {", ".micword {", ".statrow span {"]) {
+      const rule = css.slice(css.indexOf(sel), css.indexOf("}", css.indexOf(sel)));
+      expect(rule, sel).toMatch(/font-size: min\(/);
+    }
+  });
+});
