@@ -142,3 +142,7 @@ length, sleeve length) must be filled before saving.
 | Armhole | 10 | 26 |
 | Front neck depth | 3 | 14 |
 | Back neck depth | 3 | 16 |
+
+## Product docs
+
+- [User stories and acceptance criteria](docs/alavu-user-stories.md)
