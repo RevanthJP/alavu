@@ -183,6 +183,11 @@ export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSk
     ro?.observe(el);
     ro?.observe(app);
     if (coach.current) ro?.observe(coach.current);
+    // Page content that moves without any resize or scroll (a notice appearing or going above the mic).
+    const main = scroller?.firstElementChild;
+    if (main) ro?.observe(main);
+    const mo = scroller && typeof MutationObserver !== "undefined" ? new MutationObserver(place) : null;
+    mo?.observe(scroller!, { childList: true, subtree: true, characterData: true });
     window.addEventListener("resize", place);
     window.addEventListener("scroll", place, true);
     window.addEventListener("orientationchange", place);
@@ -192,6 +197,7 @@ export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSk
     return () => {
       cancelAnimationFrame(raf);
       ro?.disconnect();
+      mo?.disconnect();
       window.removeEventListener("resize", place);
       window.removeEventListener("scroll", place, true);
       window.removeEventListener("orientationchange", place);

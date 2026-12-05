@@ -92,6 +92,7 @@ describe("tour wiring", () => {
     for (const ev of ['addEventListener("resize", place)', 'addEventListener("scroll", place, true)', 'vv?.addEventListener("resize", place)', 'vv?.addEventListener("scroll", place)'])
       expect(src).toContain(ev);
     expect(src).toContain("window.visualViewport");
+    expect(src).toContain("new MutationObserver(place)"); // content moving under the tour without a scroll
   });
   it("marks the mic and 'Type what you'd say' as controls the card keeps clear", () => {
     expect(src).toContain("data-tour-keep");
