@@ -21,6 +21,7 @@
   --accent-ink: #ffffff;
   --scrim: rgba(0, 0, 0, 0.32);
   --frosted: rgba(242, 242, 247, 0.95);
+  --bar: rgb(242, 242, 247); /* bottom bars: opaque, so scrolled content never shows through */
   --page: #e8e8ed;       /* desktop background around the phone frame */
   --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
   --r: 22px;
@@ -49,7 +50,7 @@
 :root[data-theme="dark"] {
   --bg: #000000; --surface: #1c1c1e; --ink: #f2f2f7; --ink-2: #a1a1a8; --line: #38383a; --hair: rgba(255, 255, 255, 0.1);
   --done: #8db7ff; --done-soft: #16243d; --check: #ffb27a; --check-soft: #3a2412; --check-line: #e08a3c;
-  --scrim: rgba(0, 0, 0, 0.6); --frosted: rgba(18, 18, 20, 0.95); --page: #000000;
+  --scrim: rgba(0, 0, 0, 0.6); --frosted: rgba(18, 18, 20, 0.95); --bar: rgb(18, 18, 20); --page: #000000;
   color-scheme: dark;
 }
 :root[data-accent="teal"][data-theme="dark"] { --accent: #5eead4; --accent-soft: #10302f; --mark-a: #5eead4; --mark-b: #7dd3fc; --mark-c: #99f6e4; }
@@ -102,7 +103,7 @@ ul, ol { padding: 0; }
   .app { max-width: 440px; height: min(calc(100dvh - 48px), 900px); margin-top: max(24px, calc((100dvh - 900px) / 2)); border-radius: 38px; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.45), 0 0 0 10px #1d1d1f; }
 }
 .scroll { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-.wrap { padding: 0 18px 170px; animation: fade 0.35s var(--ease) both; } /* fade only: a transform here would capture the fixed docks */
+.wrap { padding: 0 18px 170px; animation: fade 0.35s var(--ease); } /* fade only: a transform here would capture the fixed docks; no fill, or the finished fade keeps the page in its own stacking layer and the tour cannot lift a section above its dim */
 .wrap.withtabs { padding-bottom: var(--s-6); }
 .wrap.measure { padding-bottom: 240px; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -213,7 +214,7 @@ ul, ol { padding: 0; }
 .inline-ico { display: inline-flex; vertical-align: -3px; color: var(--done); margin-right: 4px; }
 
 /* ---- Tab bar with the raised centre button ---- */
-.tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; padding: 6px var(--s-2) calc(6px + var(--safe-b)); background: var(--frosted); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--hair); z-index: 4; }
+.tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; padding: 6px var(--s-2) calc(6px + var(--safe-b)); background: var(--bar); border-top: 1px solid var(--hair); z-index: 4; }
 .tabs button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; padding: 4px 0; font-size: min(calc(var(--base) * 0.76), var(--cap-tab), 3.95vw); white-space: nowrap; /* Tamil labels shrink a little below 390px wide so three fit */ font-weight: 500; color: var(--ink-2); line-height: 1.2; transition: color 0.2s; }
 .tabs button svg { transition: transform 0.3s var(--ease); }
 .tabs button.on { color: var(--accent); font-weight: 700; }
@@ -305,7 +306,7 @@ textarea.input { resize: vertical; font-size: var(--t-md); }
 @keyframes fillin { from { background: var(--done-soft); opacity: 0.3; transform: translateY(4px); } to { background: transparent; opacity: 1; transform: none; } }
 
 /* ---- Bottom dock: the step's main action always sits here, full width, in the thumb zone ---- */
-.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px calc(18px + var(--safe-r)) calc(var(--s-3) + var(--safe-b)) calc(18px + var(--safe-l)); background: var(--frosted); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--hair); }
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px calc(18px + var(--safe-r)) calc(var(--s-3) + var(--safe-b)) calc(18px + var(--safe-l)); background: var(--bar); border-top: 1px solid var(--hair); }
 .dock .in { display: grid; gap: 6px; }
 .dockrow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--s-2); }
 .dockrow > :first-child { justify-self: start; }
@@ -372,9 +373,14 @@ textarea.input { resize: vertical; font-size: var(--t-md); }
 .sheet .pill { background: var(--surface); }
 
 /* ---- Guided tour: highlight and fade only ---- */
-.tour { position: fixed; inset: 0; z-index: 30; animation: fade 0.3s var(--ease); }
-.spot { position: absolute; border-radius: 22px; box-shadow: 0 0 0 9999px var(--scrim); outline: 3px solid #fff; transition: top 0.35s var(--ease), left 0.35s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease); pointer-events: none; }
-.coach { position: absolute; left: calc(18px + var(--safe-l)); right: calc(18px + var(--safe-r)); background: var(--surface); border-radius: var(--r); padding: var(--s-4); display: grid; gap: var(--s-3); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5); animation: rise 0.35s var(--ease) both; }
+.tour { position: absolute; inset: 0; } /* no z-index of its own: its layers stack with the lifted target in the app */
+.tourscrim { position: absolute; inset: 0; z-index: 30; background: var(--scrim); animation: fade 0.3s var(--ease); }
+/* The target itself is lifted above the scrim (components/screens.tsx); inside a bar that has its own stacking
+   layer, a veil dims the rest of the bar. */
+.tourveil { position: absolute; inset: 0; z-index: 1000; background: var(--scrim); animation: fade 0.3s var(--ease); }
+[data-tour-lit], [data-tour-lit] * { pointer-events: none !important; }
+.tour .spot { position: absolute; z-index: 40; border-radius: 22px; outline: 3px solid #fff; transition: top 0.35s var(--ease), left 0.35s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease); pointer-events: none; }
+.coach { position: absolute; z-index: 41; left: calc(18px + var(--safe-l)); right: calc(18px + var(--safe-r)); background: var(--surface); border-radius: var(--r); padding: var(--s-4); display: grid; gap: var(--s-3); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5); animation: rise 0.35s var(--ease) both; }
 .coachline { font-size: min(var(--t-lg), var(--cap-coach)); font-weight: 600; }
 .coachrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); }
 .coachrow > span { white-space: nowrap; }

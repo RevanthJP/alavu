@@ -74,6 +74,31 @@ export function homeHint(lang: "ta" | "en"): string {
 }
 
 /** Coach marks. Practice is never forced: the last step offers "Try a practice order" or "Skip" (back to Home). */
+/** Does this element paint as its own stacking layer (so a z-index inside it cannot rise above the tour's dim)? */
+function makesLayer(e: HTMLElement): boolean {
+  const s = getComputedStyle(e);
+  const parent = e.parentElement ? getComputedStyle(e.parentElement).display : "";
+  const backdrop = s.backdropFilter || (s as CSSStyleDeclaration & { webkitBackdropFilter?: string }).webkitBackdropFilter || "none";
+  return (
+    (s.zIndex !== "auto" && (s.position !== "static" || /flex|grid/.test(parent))) ||
+    s.position === "fixed" || s.position === "sticky" ||
+    Number(s.opacity) < 1 || s.transform !== "none" || s.filter !== "none" || backdrop !== "none" ||
+    s.isolation === "isolate" || (s.clipPath && s.clipPath !== "none") || s.mixBlendMode !== "normal" ||
+    /paint|strict|content/.test(s.contain || "") || /transform|opacity|filter/.test(s.willChange || "")
+  );
+}
+
+/** The first background behind (or on) an element that is not transparent, made fully opaque. */
+function solidBackground(e: HTMLElement | null): string {
+  for (; e; e = e.parentElement) {
+    const m = getComputedStyle(e).backgroundColor.match(/rgba?\(([^)]+)\)/);
+    if (!m) continue;
+    const [r, g, b, al = "1"] = m[1].split(/[ ,/]+/).filter(Boolean);
+    if (Number(al) > 0) return `rgb(${r}, ${g}, ${b})`;
+  }
+  return "var(--bg)";
+}
+
 export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSkip: () => void; startAt?: number }) {
   const [i, setI] = useState(startAt);
   const [at, setAt] = useState<TourPlacement | null>(null);
@@ -104,6 +129,41 @@ export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSk
     const probe = document.createElement("div");
     probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;inset:0 auto auto 0;padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l)";
     app.appendChild(probe);
+
+    // Lift the target itself above the dim layer. A see-through cutout also showed whatever was scrolled behind it
+    // (the + rises above its bar, so page text showed round it). Every stacking layer between the target and the
+    // app is lifted too, with a veil inside it that dims the rest of that layer (the other tabs, the top bar).
+    const restore: [HTMLElement, string][] = [];
+    const layers: HTMLElement[] = [];
+    for (let p = el.parentElement; p && p !== app; p = p.parentElement) if (makesLayer(p)) layers.unshift(p);
+    const veils = layers.map((layer, k) => {
+      restore.push([layer, layer.style.cssText]);
+      if (getComputedStyle(layer).position === "static") layer.style.position = "relative";
+      layer.style.zIndex = k === 0 ? "31" : "1001";
+      const v = document.createElement("div");
+      v.className = "tourveil";
+      v.setAttribute("aria-hidden", "true");
+      // Over the layer's border too (the bar's top hairline), not only inside it.
+      const ls = getComputedStyle(layer);
+      v.style.inset = [ls.borderTopWidth, ls.borderRightWidth, ls.borderBottomWidth, ls.borderLeftWidth].map((w) => `-${w}`).join(" ");
+      layer.appendChild(v);
+      return v;
+    });
+    restore.push([el, el.style.cssText]);
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    el.style.zIndex = layers.length ? "1001" : "31";
+    // Solid, so nothing behind the target shows through it.
+    el.style.backgroundColor = solidBackground(el);
+    if (parseFloat(getComputedStyle(el).borderTopLeftRadius) === 0) el.style.borderRadius = "14px";
+    el.setAttribute("data-tour-lit", "");
+    /** Clip the lifted target to the highlight: a long list or one partly under the top bar shows only inside it. */
+    const clipTo = (spot: Box) => {
+      const a = app.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      const x1 = spot.left + a.left - r.left, x2 = spot.right + a.left - r.left;
+      const y1 = spot.top + a.top - r.top, y2 = spot.bottom + a.top - r.top;
+      el.style.clipPath = `polygon(${x1}px ${y1}px, ${x2}px ${y1}px, ${x2}px ${y2}px, ${x1}px ${y2}px)`;
+    };
 
     /** Everything placeTour needs, as if the page were scrolled by `shift` more px (keeps in the page move up). */
     const measure = (shift = 0): TourInput => {
@@ -171,9 +231,10 @@ export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSk
     const place = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const p = placeTour(measure());
-        if (!clearKeys(p.covered)) setAt(p);
-        else setAt(placeTour(measure()));
+        let p = placeTour(measure());
+        if (clearKeys(p.covered)) p = placeTour(measure());
+        clipTo(p.spot);
+        setAt(p);
       });
     };
     place();
@@ -204,6 +265,9 @@ export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSk
       vv?.removeEventListener("resize", place);
       vv?.removeEventListener("scroll", place);
       probe.remove();
+      veils.forEach((v) => v.remove());
+      for (const [e, css] of restore) e.style.cssText = css;
+      el.removeAttribute("data-tour-lit");
     };
   }, [i]);
   useEffect(() => {
@@ -215,6 +279,7 @@ export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSk
   const s = at?.spot;
   return (
     <div className="tour" role="dialog" aria-modal="true" aria-label={t("வழிகாட்டி", "Guided tour")}>
+      <div className="tourscrim" />
       {s && <div className="spot" style={{ top: s.top, left: s.left, width: s.right - s.left, height: s.bottom - s.top }} />}
       <div ref={coach} key={`c${i}`} className="coach" style={at ? { top: at.cardTop } : { top: "40%", opacity: missing ? undefined : 0 }}>
         <p className="coachline"><L ta={TOUR[i][1]} en={TOUR[i][2]} /></p>

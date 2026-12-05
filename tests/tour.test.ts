@@ -98,7 +98,31 @@ describe("tour wiring", () => {
     expect(src).toContain("data-tour-keep");
     expect(fs.readFileSync(path.join(__dirname, "..", "components", "App.tsx"), "utf8")).toContain('data-tour-keep="2"');
   });
+  it("lifts the target itself above the dim instead of cutting a see-through hole", () => {
+    expect(src).toContain('el.setAttribute("data-tour-lit", "")');
+    expect(src).toContain("el.style.backgroundColor = solidBackground(el)"); // nothing shows through the target
+    expect(src).toContain('v.className = "tourveil"'); // the rest of a lifted bar stays dimmed
+    expect(src).toContain("el.style.clipPath"); // and nothing outside the white ring is lifted
+    expect(css).not.toMatch(/box-shadow: 0 0 0 9999px/);
+    expect(css).toMatch(/\.tour \{ position: absolute; inset: 0; \}/); // no z-index: its layers stack with the lifted target
+    expect(css).toMatch(/\.tour \.spot \{[^}]*outline: 3px solid #fff/);
+  });
+  it("keeps the page fade from trapping a section under the dim", () => {
+    expect(css).toMatch(/\.wrap \{[^}]*animation: fade 0\.35s var\(--ease\);/);
+  });
+  it("draws the bottom bars fully opaque", () => {
+    expect(css).toMatch(/--bar: rgb\(242, 242, 247\)/);
+    expect(css).toMatch(/--bar: rgb\(18, 18, 20\)/);
+    for (const bar of ["tabs", "dock"]) expect(css).toMatch(new RegExp(`\\.${bar} \\{[^}]*background: var\\(--bar\\);`));
+  });
   it("caps the card text so large text still leaves room for the highlight", () => {
     expect(css).toMatch(/\.coachline \{ font-size: min\(var\(--t-lg\), var\(--cap-coach\)\)/);
+  });
+});
+
+describe("first load", () => {
+  it("shows no speech note until /api/config answers, so nothing above the mic appears and vanishes", () => {
+    const app = fs.readFileSync(path.join(__dirname, "..", "components", "App.tsx"), "utf8");
+    expect(app).toMatch(/const speechNote =\s*!cfg \? null :/);
   });
 });

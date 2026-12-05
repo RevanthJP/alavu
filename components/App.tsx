@@ -578,8 +578,10 @@ export default function App() {
   const orderScreen = s ? (customerStep(s) ? "customer" : !s.garmentChosen ? "garment" : s.stage ?? "measure") : null;
   const status = <Status saved={!!s && saved} online={online} />;
   const micEnabled = speech !== "none" && online;
+  // Nothing until /api/config says which voice is set up: before it answers, the app cannot tell "no Sarvam key"
+  // from "not loaded yet", and a note that shows then vanishes moves the mic.
   const speechNote =
-    sarvamDown ? (
+    !cfg ? null : sarvamDown ? (
       <p className="speechnote">{Icon.info(16)} {speech === "none" ? <L ta="சாதாரண பேச்சு முறை — கீழே டைப் செய்யுங்கள்" en="Basic speech mode — type what you'd say below" /> : <L ta="சாதாரண பேச்சு முறை" en="Basic speech mode" />}</p>
     ) : speech === "browser" ? (
       <p className="speechnote">{Icon.info(16)} <L ta="டெமோ: சாதாரண பேச்சு (Sarvam key இல்லை)" en="Demo mode: basic speech (no Sarvam key)" /></p>
