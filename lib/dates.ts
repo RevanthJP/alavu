@@ -1,12 +1,6 @@
-const WEEKDAYS: Record<string, number> = {
-  sunday: 0, sun: 0, gnayiru: 0, nyayiru: 0, nyaayiru: 0, gnayiru_kizhamai: 0,
-  monday: 1, mon: 1, thingal: 1, thingakizhamai: 1,
-  tuesday: 2, tue: 2, tues: 2, sevvai: 2, chevvai: 2,
-  wednesday: 3, wed: 3, budhan: 3, bhudhan: 3, puthan: 3, budhankizhamai: 3,
-  thursday: 4, thu: 4, thurs: 4, viyazhan: 4, vyazhan: 4, viyalan: 4,
-  friday: 5, fri: 5, velli: 5, vellikizhamai: 5,
-  saturday: 6, sat: 6, sani: 6, sanikizhamai: 6,
-};
+import { DATE_WORDS, DAY_AFTER_PHRASES, DAY_AFTER_WORDS as DAY_AFTER, DAYS_WORDS, NEXT_STARTS_DATE, NEXT_WORDS, ONE_WORDS, TODAY_WORDS as TODAY, TOMORROW_WORDS as TOMORROW, WEEK_WORDS, WEEKDAY_SUFFIX, WEEKDAYS } from "./lang";
+
+// Date words (weekdays, today, tomorrow, "next", "naal", "thethi"...) come from the language packs (lib/lang).
 
 export function toISO(d: Date): string {
   const y = d.getFullYear();
@@ -30,12 +24,8 @@ export function isWeekdayWord(tok: string): boolean {
   return tok in WEEKDAYS;
 }
 
-const TODAY = new Set(["today", "innaiku", "inniki", "innaikku", "indru", "inaiku"]);
-const TOMORROW = new Set(["tomorrow", "naalaikku", "nalaiku", "naalaiku", "naalai", "nalaikku"]);
-const DAY_AFTER = new Set(["naalanniki", "naalannaikku", "nalanniki", "maruNaal"]);
-
 export function isDateStartWord(tok: string): boolean {
-  return TODAY.has(tok) || TOMORROW.has(tok) || DAY_AFTER.has(tok) || tok in WEEKDAYS || tok === "next";
+  return TODAY.has(tok) || TOMORROW.has(tok) || DAY_AFTER.has(tok) || tok in WEEKDAYS || NEXT_STARTS_DATE.has(tok);
 }
 
 /**
@@ -56,11 +46,10 @@ export function parseDateAt(
   if (TODAY.has(t)) return { iso: toISO(today), len: 1 };
   if (TOMORROW.has(t)) return { iso: toISO(addDays(today, 1)), len: 1 };
   if (DAY_AFTER.has(t)) return { iso: toISO(addDays(today, 2)), len: 1 };
-  if (t === "day" && tokens[i + 1] === "after" && tokens[i + 2] === "tomorrow")
-    return { iso: toISO(addDays(today, 2)), len: 3 };
+  for (const ph of DAY_AFTER_PHRASES) if (ph.every((w, k) => tokens[i + k] === w)) return { iso: toISO(addDays(today, 2)), len: ph.length };
   let len = 0;
   let w = t;
-  if (t === "next" || t === "this" || t === "varra" || t === "adutha") {
+  if (NEXT_WORDS.has(t)) {
     w = tokens[i + 1];
     len = 1;
   }
@@ -69,7 +58,7 @@ export function parseDateAt(
     let diff = (target - today.getDay() + 7) % 7;
     if (diff === 0) diff = 7;
     // consume trailing "kizhamai"
-    const extra = tokens[i + len + 1] === "kizhamai" ? 1 : 0;
+    const extra = WEEKDAY_SUFFIX.has(tokens[i + len + 1]) ? 1 : 0;
     return { iso: toISO(addDays(today, diff)), len: len + 1 + extra };
   }
   // "3 days", "3 naal", "one week", "oru vaaram"
@@ -77,18 +66,18 @@ export function parseDateAt(
   if (m) {
     const n = parseInt(m[1], 10);
     const next = tokens[i + 1];
-    if (next === "days" || next === "day" || next === "naal" || next === "naala" || next === "naalil")
+    if (DAYS_WORDS.has(next))
       return { iso: toISO(addDays(today, n)), len: 2 };
-    if (m[2] || next === "date" || next === "thethi" || allowBareNumber) {
+    if (m[2] || DATE_WORDS.has(next) || allowBareNumber) {
       if (n >= 1 && n <= 31) {
         let d = new Date(today.getFullYear(), today.getMonth(), n);
         if (d <= today || d.getDate() !== n) d = new Date(today.getFullYear(), today.getMonth() + 1, n);
-        const consumed = next === "date" || next === "thethi" ? 2 : 1;
+        const consumed = DATE_WORDS.has(next) ? 2 : 1;
         return { iso: toISO(d), len: consumed };
       }
     }
   }
-  if ((t === "one" || t === "oru") && (tokens[i + 1] === "week" || tokens[i + 1] === "vaaram"))
+  if (ONE_WORDS.has(t) && WEEK_WORDS.has(tokens[i + 1]))
     return { iso: toISO(addDays(today, 7)), len: 2 };
   return null;
 }

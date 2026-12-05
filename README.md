@@ -106,8 +106,13 @@ notes when one needs checking, a chime on save (plus a short vibration).
 
 ## How it fits together
 
-- `lib/parse.ts`, `lib/numbers.ts`, `lib/tamil.ts`: the on-device parser. Tanglish and Tamil-script words,
-  Tamil and English numbers, kaal/arai/mukkal, corrections ("illa"), dates and commands become events.
+- `lib/lang/`: one language pack per language (`en.ts`, `ta.ts`) holding every word Alavu recognises: numbers,
+  fractions, field names, style words, commands, confirmations, dates, Home words and Tamil script. To add a
+  language (Hindi next), write `lib/lang/hi.ts` with the same shape (`lib/lang/types.ts`) and add it to `PACKS`.
+- `lib/parse.ts`, `lib/numbers.ts`, `lib/dates.ts`: the on-device rules. They know no words of their own; they
+  read the packs and turn a transcript into events.
+- `lib/understand.ts` + `lib/llm.ts`: when the rules did not fully understand a sentence, an LLM (Sarvam
+  `sarvam-105b`) proposes the fields; the validator checks every value before anything is applied.
 - `lib/engine.ts`: the order state machine: customer, garment, measure, details, review, save; range
   checks with the ÷10 suggestion; required fields; undo; fit notes. Pure and tested.
 - `lib/recorder.ts` + `lib/vad.ts`: the Sarvam mic path (voice activity detection, echo pause, noise meter).
@@ -116,7 +121,7 @@ notes when one needs checking, a chime on save (plus a short vibration).
 - `app/api/*`: Sarvam speech-to-text and text-to-speech, the LLM extractor (`lib/llm.ts`; Sarvam or Claude), and `/api/config`.
 - `components/`: the screens.
 
-Tests: `npm test` (parser, engine, Tamil script, finish words, voice-test set and observed Sarvam spellings,
+Tests: `npm test` (parser, engine, language packs, LLM step and validator, Tamil script, finish words, voice-test set and observed Sarvam spellings,
 Sarvam 402/429 fallback, language, design rules and contrast, no-key mode).
 
 ## Valid ranges (inches)

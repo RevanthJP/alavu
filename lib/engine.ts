@@ -1,4 +1,5 @@
 // Session engine: (state, utterance) -> (new state, what to say, effects). No UI, no audio.
+import { HOME, TODAY_WORDS } from "./lang";
 import { parseUtterance, extractName, CANNED, ParseEvent, ParseResult } from "./parse";
 import { parseDateAt, speakDate, toISO } from "./dates";
 import { inRange, roundQuarter, validMoney } from "./validate";
@@ -226,8 +227,8 @@ async function handleUtterance(state: EngineState, text: string, ctx: Ctx): Prom
 
 export function isTodayQuery(p: ParseResult) {
   const t = p.tokens;
-  const todayWord = t.some((w) => ["innaiku", "inniki", "innaikku", "today", "indru", "inaiku"].includes(w));
-  const deliv = t.some((w) => w.startsWith("deliver"));
+  const todayWord = t.some((w) => TODAY_WORDS.has(w));
+  const deliv = t.some((w) => HOME.deliveriesPrefix.some((d) => w.startsWith(d)));
   return todayWord && deliv && !p.events.some((e) => e.t === "num" || e.t === "orphanNumber");
 }
 
@@ -235,19 +236,19 @@ export function detectGlobal(p: ParseResult): GlobalIntent | null {
   const name = extractName(p.unknownWords);
   if (!name) return null;
   const t = p.tokens;
-  if (t.includes("ready")) return { k: "ready", name };
-  if (t.includes("delivered")) return { k: "delivered", name };
+  if (t.some((w) => HOME.ready.has(w))) return { k: "ready", name };
+  if (t.some((w) => HOME.delivered.has(w))) return { k: "delivered", name };
   const garment = (p.events.find((e) => e.t === "garment") as { value: string } | undefined)?.value;
   const hasNums0 = p.events.some((e) => e.t === "num" || e.t === "orphanNumber");
   // "Priya, new blouse" or "Priya blouse alavu": a new order for her, straight to Measure.
-  if (garment && !hasNums0 && (t.includes("new") || t.includes("pudhu") || t.includes("alavu"))) return { k: "newOrder", name, garment };
+  if (garment && !hasNums0 && t.some((w) => HOME.newOrder.has(w))) return { k: "newOrder", name, garment };
   const fit = p.events.find((e) => e.t === "text" && e.field === "fit") as Extract<ParseEvent, { t: "text" }> | undefined;
   const num = p.events.find((e) => e.t === "num" && isNumeric(e.target)) as Extract<ParseEvent, { t: "num" }> | undefined;
   if (fit && num && /loose|tight/.test(fit.value) && isNumeric(num.target)) {
     const g = p.events.find((e) => e.t === "garment") as { value: string } | undefined;
     return { k: "trial", name, field: num.target, value: roundQuarter(num.value), dir: fit.value, garment: g?.value };
   }
-  const asks = t.some((w) => ["alavu", "measurement", "measurements", "size"].includes(w));
+  const asks = t.some((w) => HOME.recall.has(w));
   const hasNums = p.events.some((e) => e.t === "num" || e.t === "orphanNumber");
   if (asks && !hasNums) return { k: "recall", name };
   return null;
@@ -692,7 +693,7 @@ async function customerStage(s: Session, p: ParseResult, text: string, ctx: Ctx)
         if (c?.phone?.endsWith(digits.slice(-4))) return customerReady(s, c, ctx);
       }
     }
-    if (p.tokens.some((w) => ["pudhu", "puthu", "new"].includes(w))) {
+    if (p.tokens.some((w) => HOME.newCustomer.has(w))) {
       s.customerName = aw.name;
       s.awaiting = { k: "phone" };
       return shown({ session: s }, CANNED.askPhone);

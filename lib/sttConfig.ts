@@ -1,5 +1,7 @@
 // Sarvam speech-to-text settings, shared by /api/stt and the voice test, so both call Sarvam the same way.
-export const STT_KEYTERMS = ["chest", "waist", "shoulder", "sleeve", "armhole", "arai", "kaal", "mukkal", "mudinjichu", "illa", "blouse", "advance", "total", "delivery"];
+import { KEYTERMS } from "./lang";
+
+export const STT_KEYTERMS = KEYTERMS; // from the language packs
 
 export function sttForm(env: Record<string, string | undefined>) {
   return {
