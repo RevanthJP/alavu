@@ -623,7 +623,7 @@ export default function App() {
   // Home: the same typed fallback as Measure (open by default when the browser has no speech at all).
   const homeTyped = (
     <div className="debug">
-      <button className="textbtn small" onClick={() => setDebug((x) => !x)} aria-expanded={debug}>
+      <button className="textbtn small" onClick={() => setDebug((x) => !x)} aria-expanded={debug} data-tour-keep="2">
         {Icon.keyboard(20)} <L ta="டைப் செய்யுங்கள்" en="Type what you'd say" /> <span aria-hidden="true">{debug ? "▾" : "▸"}</span>
       </button>
       {debug && (

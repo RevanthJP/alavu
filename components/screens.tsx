@@ -7,6 +7,7 @@ import { NOISY_DB } from "@/lib/vad";
 import { BLOUSE_FIELDS, Customer, FIELD_LABELS, FieldKey, isCore, NUMERIC_FIELDS, Order, Session } from "@/lib/types";
 import { fmtPhone, Icon, L, PhonePad, Sheet, SpeakButton, TopBar, useT } from "./ui";
 import { fmtFraction } from "@/lib/feedback";
+import { Box, placeTour, TourInput, TourPlacement } from "@/lib/tourLayout";
 
 export const PRACTICE_SCRIPT = [
   "chest 34 arai",
@@ -75,21 +76,129 @@ export function homeHint(lang: "ta" | "en"): string {
 /** Coach marks. Practice is never forced: the last step offers "Try a practice order" or "Skip" (back to Home). */
 export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSkip: () => void; startAt?: number }) {
   const [i, setI] = useState(startAt);
-  const [box, setBox] = useState<DOMRect | null>(null);
+  const [at, setAt] = useState<TourPlacement | null>(null);
+  const [missing, setMissing] = useState(false);
+  const coach = useRef<HTMLDivElement>(null);
   const t = useT();
+  // While the tour is open the page gets a screen of extra scroll room (hidden by the scrim), so any section can
+  // come up under the top bar and the mic and typing can scroll out of the card's way.
+  useLayoutEffect(() => {
+    const scroller = document.querySelector(".app .scroll") as HTMLElement | null;
+    if (!scroller) return;
+    const was = scroller.style.paddingBottom;
+    scroller.style.paddingBottom = `${scroller.clientHeight}px`;
+    return () => {
+      scroller.style.paddingBottom = was;
+      scroller.scrollTop = 0;
+    };
+  }, []);
   useLayoutEffect(() => {
     const el = document.querySelector(`[data-tour="${TOUR[i][0]}"]`) as HTMLElement | null;
-    if (!el) return setBox(null);
-    el.scrollIntoView({ block: "center" });
-    // Overlay lives inside the phone frame (.app), so measure relative to it.
+    const app = document.querySelector(".app") as HTMLElement | null;
+    setMissing(!el);
+    if (!el || !app) return setAt(null);
+    const inBar = !!el.closest(".tabs, .dock");
+    const scroller = app.querySelector(".scroll") as HTMLElement | null;
+    const inPage = !!scroller?.contains(el) && !el.closest(".top");
+    // Safe-area insets in px, from the same variables the layout uses.
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;inset:0 auto auto 0;padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l)";
+    app.appendChild(probe);
+
+    /** Everything placeTour needs, as if the page were scrolled by `shift` more px (keeps in the page move up). */
+    const measure = (shift = 0): TourInput => {
+      // The overlay lives inside .app (a containing block on desktop too), so measure relative to it.
+      const a = app.getBoundingClientRect();
+      const ps = getComputedStyle(probe);
+      const safe = { t: parseFloat(ps.paddingTop) || 0, r: parseFloat(ps.paddingRight) || 0, b: parseFloat(ps.paddingBottom) || 0, l: parseFloat(ps.paddingLeft) || 0 };
+      // What is really visible: the app box, cut by the visual viewport (Safari's toolbar, the keyboard).
+      const vv = window.visualViewport;
+      const vTop = vv ? vv.offsetTop : 0;
+      const vBottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      const vLeft = vv ? vv.offsetLeft : 0;
+      const vRight = vv ? vv.offsetLeft + vv.width : window.innerWidth;
+      const rel = (r: DOMRect | Box): Box => ({ top: r.top - a.top, left: r.left - a.left, right: r.right - a.left, bottom: r.bottom - a.top });
+      const area: Box = rel({ top: Math.max(a.top + safe.t, vTop), left: Math.max(a.left + safe.l, vLeft), right: Math.min(a.right - safe.r, vRight), bottom: Math.min(a.bottom - safe.b, vBottom) });
+      const parts = [el, ...el.querySelectorAll("*")].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0).map(rel);
+      // Page content shows between the sticky top bar and the bottom of the scroller.
+      let clip: Box | undefined;
+      if (scroller) {
+        const c = rel(scroller.getBoundingClientRect());
+        const top = scroller.querySelector(".top");
+        clip = top ? { ...c, top: Math.max(c.top, rel(top.getBoundingClientRect()).bottom) } : c;
+      }
+      const keep = [...document.querySelectorAll<HTMLElement>("[data-tour-keep]")]
+        .filter((k) => !el.contains(k))
+        .map((k) => {
+          const moves = !!scroller?.contains(k) && !k.closest(".top");
+          const r = rel(k.getBoundingClientRect());
+          const b = moves ? { ...r, top: r.top - shift, bottom: r.bottom - shift } : r;
+          // Scrolled out of sight (under the top bar or below the fold): nothing to cover.
+          const hidden = b.right - b.left <= 0 || b.bottom - b.top <= 0 || (moves && clip && (b.bottom <= clip.top || b.top >= clip.bottom));
+          return hidden ? null : { ...b, weight: Number(k.dataset.tourKeep) || 1 };
+        })
+        .filter((k): k is Box & { weight: number } => !!k);
+      return { parts, area, clip: inPage ? clip : undefined, keep, cardH: coach.current?.offsetHeight ?? 160, bar: inBar };
+    };
+
+    if (scroller) {
+      const max = scroller.scrollHeight - scroller.clientHeight;
+      if (inPage) {
+        // Bring the target up under the top bar: the card then sits below it and the mic and typing stay clear.
+        const topBar = scroller.querySelector(".top")?.getBoundingClientRect().bottom ?? scroller.getBoundingClientRect().top;
+        scroller.scrollTop = Math.min(max, Math.max(0, scroller.scrollTop + el.getBoundingClientRect().top - topBar - 12));
+      }
+    }
+    // Target in a fixed bar: scroll the page to the nearest position where the card covers no key control.
+    // Run again whenever the card grows (fonts arriving, larger text) or Safari's bars move.
+    const clearKeys = (covered: number): boolean => {
+      if (!scroller || inPage || covered === 0) return false;
+      const max = scroller.scrollHeight - scroller.clientHeight;
+      const now = scroller.scrollTop;
+      let best = { to: now, covered };
+      for (let d = 8; best.covered > 0 && d <= max + 8; d += 8)
+        for (const to of [now + d, now - d]) {
+          if (to < 0 || to > max) continue;
+          const c = placeTour(measure(to - now)).covered;
+          if (c < best.covered) best = { to, covered: c };
+        }
+      if (best.to === now) return false;
+      scroller.scrollTop = best.to;
+      return true;
+    };
+
+    let raf = 0;
     const place = () => {
-      const r = el.getBoundingClientRect();
-      const a = document.querySelector(".app")?.getBoundingClientRect() ?? new DOMRect(0, 0, window.innerWidth, window.innerHeight);
-      setBox(new DOMRect(r.left - a.left, r.top - a.top, r.width, r.height));
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const p = placeTour(measure());
+        if (!clearKeys(p.covered)) setAt(p);
+        else setAt(placeTour(measure()));
+      });
     };
     place();
+    // Safari's bars slide in and out as the page moves: follow every viewport change.
+    const vv = window.visualViewport;
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(place) : null;
+    ro?.observe(el);
+    ro?.observe(app);
+    if (coach.current) ro?.observe(coach.current);
     window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("orientationchange", place);
+    vv?.addEventListener("resize", place);
+    vv?.addEventListener("scroll", place);
+    document.fonts?.ready.then(place);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("orientationchange", place);
+      vv?.removeEventListener("resize", place);
+      vv?.removeEventListener("scroll", place);
+      probe.remove();
+    };
   }, [i]);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onSkip();
@@ -97,12 +206,11 @@ export function Tour({ onDone, onSkip, startAt = 0 }: { onDone: () => void; onSk
     return () => window.removeEventListener("keydown", esc);
   }, [onSkip]);
   const last = i === TOUR.length - 1;
-  const frameH = typeof document !== "undefined" ? document.querySelector(".app")?.clientHeight ?? window.innerHeight : 800;
-  const below = box ? box.bottom + 190 < frameH : true;
+  const s = at?.spot;
   return (
     <div className="tour" role="dialog" aria-modal="true" aria-label={t("வழிகாட்டி", "Guided tour")}>
-      {box && <div key={i} className="spot" style={{ top: box.top - 8, left: box.left - 8, width: box.width + 16, height: box.height + 16 }} />}
-      <div key={`c${i}`} className="coach" style={box ? (below ? { top: box.bottom + 18 } : { top: Math.max(12, box.top - 178) }) : { top: "40%" }}>
+      {s && <div className="spot" style={{ top: s.top, left: s.left, width: s.right - s.left, height: s.bottom - s.top }} />}
+      <div ref={coach} key={`c${i}`} className="coach" style={at ? { top: at.cardTop } : { top: "40%", opacity: missing ? undefined : 0 }}>
         <p className="coachline"><L ta={TOUR[i][1]} en={TOUR[i][2]} /></p>
         <div className="coachrow">
           <button className="textbtn" onClick={onSkip}><L ta="தவிர்" en="Skip" /></button>
@@ -250,6 +358,7 @@ export function HomeMic(props: {
         aria-pressed={props.listening}
         aria-label={t(word[0], word[1])}
         aria-describedby="homehint"
+        data-tour-keep
       >
         {live ? Icon.listening(56) : props.listening && props.mode === "hold" ? Icon.hand(56) : Icon.mic(56)}
       </button>

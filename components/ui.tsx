@@ -37,7 +37,7 @@ export function LangToggle() {
   const lang = useContext(LangContext);
   const { setLang } = useContext(ChromeContext);
   return (
-    <div className="langswitch" role="group" aria-label="Screen language / திரை மொழி">
+    <div className="langswitch" role="group" aria-label="Screen language / திரை மொழி" data-tour-keep>
       <button type="button" lang="ta" aria-pressed={lang === "ta"} className={lang === "ta" ? "on" : ""} onClick={() => setLang("ta")}>தமிழ்</button>
       <button type="button" lang="en" aria-pressed={lang === "en"} className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>English</button>
     </div>
@@ -102,7 +102,7 @@ export function TopBar({ title, onBack, status, step, brand, below }: { title: R
         <div className="toolright">
           {status}
           <LangToggle />
-          <button className="iconbtn gear" onClick={onSettings} aria-label={t("அமைப்பு", "Settings")} title={t("அமைப்பு", "Settings")} data-tour="settings">
+          <button className="iconbtn gear" onClick={onSettings} aria-label={t("அமைப்பு", "Settings")} title={t("அமைப்பு", "Settings")} data-tour="settings" data-tour-keep>
             {Icon.gear(24)}
           </button>
         </div>
