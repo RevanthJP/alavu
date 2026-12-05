@@ -21,7 +21,9 @@ export function ruleUnderstanding(text: string, today = new Date()): Understandi
   if (p.unknownWords.length) gaps.add("unknown-word");
   p.events.forEach((e, i) => {
     if (e.t === "num" && (NUMERIC_FIELDS as readonly string[]).includes(e.target) && !inRange(e.target as NumericField, e.value)) gaps.add("out-of-range");
-    if (e.t === "fieldOnly" && !p.events.slice(i + 1).some((n) => n.t === "num" && n.target === e.field)) gaps.add("field-without-value");
+    // "elbow sleeve": the style word, then "sleeve" as part of it, not a field waiting for a value.
+    const partOfStyle = e.t === "fieldOnly" && p.events[i - 1]?.t === "text" && (p.events[i - 1] as { field: string }).field === "sleeveStyle";
+    if (e.t === "fieldOnly" && !partOfStyle && !p.events.slice(i + 1).some((n) => n.t === "num" && n.target === e.field)) gaps.add("field-without-value");
     if (e.t === "orphanNumber") gaps.add("number-without-field");
   });
   return { full: gaps.size === 0, gaps: [...gaps] };

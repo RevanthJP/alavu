@@ -18,7 +18,7 @@ import { Customer, FieldKey, NUMERIC_FIELDS, NumericField, Order, Session } from
 import { ProposalSchema } from "@/lib/validate";
 import { checkProposal, mergeWithRules, ruleUnderstanding } from "@/lib/understand";
 import CustomerView from "./CustomerView";
-import AccuracyTest from "./AccuracyTest";
+import AccuracyTest, { AccuracyHeard } from "./AccuracyTest";
 import {
   CustomerScreen, Delivery, DetailsScreen, FieldSheet, FitNoteSheet, GarmentScreen, GearSheet, Home, homeHint, HomeMic, HomeStats, MeasureScreen, MicDock, PickCustomer,
   CustomersScreen, MicToggle, OrderSheet, Prompt, ReviewScreen, SavedScreen, Tour,
@@ -33,7 +33,7 @@ const MIC_TIP = "Phone-ah pakkathula vechukonga.";
 const NOISY_SAY = "Romba sathama irukku, phone pakkathula pesunga.";
 /** Shown under the Home mic. */
 
-type Config = { stt: boolean; tts: boolean; llm: boolean };
+type Config = { stt: boolean; tts: boolean; llm: boolean; llmProvider?: string | null; llmProviders?: { sarvam: boolean; claude: boolean } };
 /** Sarvam (key set), Chrome's built-in speech (no key), or none (type instead). */
 /** What the app needs from either listener. */
 type Listener = { paused: boolean; mode: "auto" | "hold"; held: boolean; stop(): void };
@@ -106,7 +106,7 @@ export default function App() {
   const dictRef = useRef<Listener | null>(null);
   const recRef = useRef<Listener | null>(null);
   /** When the accuracy test is open, recognised text goes to it instead of the order. */
-  const sinkRef = useRef<((text: string) => void) | null>(null);
+  const sinkRef = useRef<((heard: AccuracyHeard) => void) | null>(null);
   const [browserSpeech, setBrowserSpeech] = useState(false);
   /** Sarvam said 402 (credits) or 429 (rate limit): Chrome speech and the browser voice for the rest of the visit. */
   const [sarvamDown, setSarvamDown] = useState(false);
@@ -313,9 +313,10 @@ export default function App() {
   );
 
   /* ---------- mic ---------- */
-  const transcribe = async (blob: Blob): Promise<{ transcript?: string; error?: string; fallback?: boolean }> => {
+  const transcribe = async (blob: Blob, mode?: string): Promise<{ transcript?: string; error?: string; fallback?: boolean; ms?: number }> => {
     const fd = new FormData();
     fd.append("audio", blob, "chunk.wav");
+    if (mode) fd.append("mode", mode);
     const r = await fetch("/api/stt", { method: "POST", body: fd });
     return r.json();
   };
@@ -327,7 +328,10 @@ export default function App() {
     view.k === "accuracy" ? (accEngine === "sarvam" ? (cfg?.stt && !sarvamDown ? "sarvam" : "none") : browserSpeech ? "browser" : "none") : baseSpeech;
 
   /** Recognised text goes to the accuracy test when it is open, otherwise to the order. */
-  const deliver = useCallback((text: string) => (sinkRef.current ? sinkRef.current(text) : processText(text)), [processText]);
+  const deliver = useCallback(
+    (text: string, extra?: Omit<AccuracyHeard, "text">) => (sinkRef.current ? sinkRef.current({ text, ...extra }) : processText(text)),
+    [processText],
+  );
 
   const startMic = useCallback(async () => {
     if (speech === "none") return;
@@ -351,7 +355,15 @@ export default function App() {
         async (blob) => {
           if (gen !== micGen.current) return; // mic was turned off: discard
           try {
-            const { transcript, error, fallback } = await transcribe(blob);
+            // Accuracy test: the same audio also goes through Sarvam's codemix mode, so one reading compares both.
+            const accuracy = !!sinkRef.current;
+            const timed = async <T,>(p: () => Promise<T>) => { const t0 = performance.now(); const v = await p(); return { v, ms: Math.round(performance.now() - t0) }; };
+            const [main, codemix] = await Promise.all([
+              timed(() => transcribe(blob)),
+              accuracy ? timed(() => transcribe(blob, "codemix")).catch(() => undefined) : Promise.resolve(undefined),
+            ]);
+            const { transcript, error, fallback } = main.v;
+            const sttMs = main.ms; // round trip from this phone, as the tailor waits for it
             if (gen !== micGen.current) return; // turned off while this was being transcribed: discard
             if (fallback) {
               // Out of Sarvam credit or rate limited: switch to Chrome speech (the effect below restarts the mic).
@@ -360,7 +372,7 @@ export default function App() {
               setSarvamDown(true);
               setPrompt({ text: "Basic speech mode – thirumba sollunga.", spoken: false });
             } else if (error) setPrompt({ text: `Speech error: ${error}`, spoken: false });
-            else deliver(transcript ?? "");
+            else deliver(transcript ?? "", accuracy ? { sttMs, codemix: codemix?.v.transcript, codemixMs: codemix?.ms, audioSec: Math.max(0, (blob.size - 44) / 32000) } : undefined /* 16 kHz 16-bit mono WAV */);
           } catch {
             if (gen === micGen.current) setPrompt({ text: "Network illa – tap a field to type.", spoken: false });
           }
@@ -717,6 +729,7 @@ export default function App() {
         engineChoice={accEngine}
         sarvamAvailable={!!cfg?.stt && !sarvamDown}
         chromeAvailable={browserSpeech}
+        llmAvailable={{ sarvam: !!cfg?.llmProviders?.sarvam, claude: !!cfg?.llmProviders?.claude }}
         onEngine={(e) => { stopMic(); setAccEngine(e); }}
         mic={mic}
         listening={listening}

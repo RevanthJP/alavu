@@ -16,7 +16,11 @@ export async function POST(req: NextRequest) {
   const out = new FormData();
   const ext = /mpeg|mp3/.test(audio.type) ? "mp3" : /wav/.test(audio.type) ? "wav" : /ogg/.test(audio.type) ? "ogg" : /mp4|m4a|aac/.test(audio.type) ? "m4a" : "webm";
   out.append("file", audio, `chunk.${ext}`);
-  for (const [k, v] of Object.entries(sttForm(process.env))) out.append(k, v);
+  // The accuracy test may ask for another Sarvam mode for the same audio ("codemix", "transcribe"); only these.
+  const mode = String(form.get("mode") ?? "");
+  const cfg = { ...sttForm(process.env), ...(["translit", "codemix", "transcribe"].includes(mode) ? { mode } : {}) };
+  for (const [k, v] of Object.entries(cfg)) out.append(k, v);
+  const t0 = performance.now();
   const r = await fetch("https://api.sarvam.ai/speech-to-text", {
     method: "POST",
     headers: { "api-subscription-key": key },
@@ -27,5 +31,5 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(f.body, { status: f.status });
   }
   const data = await r.json();
-  return NextResponse.json({ transcript: String(data.transcript ?? "") });
+  return NextResponse.json({ transcript: String(data.transcript ?? ""), ms: Math.round(performance.now() - t0) });
 }

@@ -85,11 +85,13 @@ Copy `.env.example` to `.env` and fill in what you have. Placeholder values coun
 
 ## Measuring recognition accuracy
 
-Gear (⚙) → **Accuracy test** shows 20 realistic lines one at a time (fractions, corrections, Tamil and
-English numbers, commands), records what the speech engine heard, and reports how many fields came out right.
-Type the **speaker's name**, pick the engine (**Sarvam** or **Chrome (free)**) and *Quiet* or *Background
-noise*; each run is saved on the phone per speaker and engine, so several people can each read the lines with
-each engine. The script and scorer are in `lib/accuracy.ts`.
+Gear (⚙) → **Accuracy test** shows 30 Tanglish lines one at a time: English field names with "inch",
+Tamil and English numbers, kaal/arai/mukkal, Tamil field names, corrections, commands and natural phrasing.
+It records what the speech engine heard. Each reading is scored **rules only** and **rules + each LLM**
+(Sarvam's LLM; Claude Haiku if a key is set) from the same transcript. With Sarvam, the same audio is also sent
+through Sarvam's codemix mode, so one reading compares both modes. Runs are saved on the phone per speaker, and
+**Download all runs** exports them as JSON for `scripts/accuracy-report.ts`. How to record:
+[`docs/accuracy-test.md`](docs/accuracy-test.md).
 
 **Recorded voice test.** `voice-test/` holds 300 clips (100 tailor utterances × normal / 1.25× faster / noisy,
 in 46 voices: every Sarvam Tamil voice plus the Mac's Tamil and Indian-English voices, some pitch-shifted), with

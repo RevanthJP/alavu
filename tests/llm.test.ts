@@ -9,7 +9,7 @@ const P = (o: Partial<Proposal>): Proposal => ({ fields: [], deliveryDate: null,
 
 describe("when the rules have not fully understood", () => {
   it("fully understood lines never go to the LLM", () => {
-    for (const t of ["shoulder 14 inch", "chest 34 arai inch", "waist irupathi ezhu", "sleeve length 10 mukkal", "waist 28, illa 29", "mudinjichu", "boat neck, cotton"])
+    for (const t of ["shoulder 14 inch", "chest 34 arai inch", "waist irupathi ezhu", "sleeve length 10 mukkal", "waist 28, illa 29", "mudinjichu", "boat neck, cotton", "elbow sleeve, romba tight"])
       expect(ruleUnderstanding(t), t).toEqual({ full: true, gaps: [] });
   });
   it("a value out of the field's range is a gap (the 'then mukkaal' case before the fix)", () => {
