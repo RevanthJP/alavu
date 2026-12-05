@@ -50,7 +50,7 @@ const add = (phrases: string[], kind: Kind) => phrases.forEach((p) => P.push([p,
 
 add(["blouse length", "full length", "length", "neelam", "height"], { k: "field", v: "length" });
 add(["chest round", "chest", "bust", "maarbu", "marbu", "malbo", "maalbo"], { k: "field", v: "chest" }); // malbo, maalbo: Sarvam, voice test
-add(["waist round", "waist", "idupu", "iduppu", "waste", "iruppu"], { k: "field", v: "waist" }); // "waste", "iruppu": Sarvam's spellings in testing
+add(["waist round", "waist", "idupu", "iduppu", "waste", "iruppu", "west"], { k: "field", v: "waist" }); // "waste", "iruppu", "west": Sarvam's spellings in testing (west: Tanglish diagnosis 2026-12-05)
 add(["shoulder", "tholpattai", "thol"], { k: "field", v: "shoulder" });
 add(["sleeve length", "kai neelam", "sleeve", "sleeves", "kai", "cleve", "cleave"], { k: "field", v: "sleeveLength" }); // cleve, cleave: Sarvam, voice test
 add(["sleeve round", "arm round", "kai suthu", "kai round", "sleeve width", "bicep"], { k: "field", v: "sleeveRound" });
@@ -176,7 +176,12 @@ export function parseUtterance(text: string, today: Date): ParseResult {
 
     const ph = matchPhrase(tokens, i);
     // Numbers (a fraction word like "arai" also parses as a number).
-    const num = ph && ph.kind.k !== "alt" && !FRACTION_WORD.test(tok) ? null : parseNumberAt(tokens, i);
+    // "sleeve length then mukkaal": Sarvam heard "ten" as "then" (Tanglish diagnosis 2026-12-05). Read as ten only
+    // right after a field name with no value yet and right before a fraction word.
+    const thenTen = tok === "then" && FRACTION_WORD.test(tokens[i + 1] ?? "") && events.at(-1)?.t === "fieldOnly";
+    const num = thenTen
+      ? parseNumberAt([...tokens.slice(0, i), "ten", ...tokens.slice(i + 1)], i)
+      : ph && ph.kind.k !== "alt" && !FRACTION_WORD.test(tok) ? null : parseNumberAt(tokens, i);
     if (num) {
       const value = num.value;
       const target: Target | null = cur ?? (correction ? lastAssigned : null);
